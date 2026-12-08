@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 
 # 所有路径相对脚本自身解析，换机器 / 换目录后无需改代码
 HERE   = os.path.dirname(os.path.abspath(__file__))
-ROOT   = os.path.dirname(os.path.dirname(HERE))   # 仓库根：tools/promo -> tools -> .
+SITE   = os.path.dirname(os.path.dirname(HERE))   # docs/（站点根）：docs/tools/promo -> docs/tools -> docs
+ROOT   = os.path.dirname(SITE)                    # 仓库根：docs/ -> .
 WORK   = HERE
 DSHOT  = ROOT + '/demo/shots'          # 现有干净截图(31-44)
 NSHOT  = WORK + '/shots'               # 新截干净截图(p01-p16)
@@ -17,7 +18,7 @@ AUD    = WORK + '/audio'
 FGD    = WORK + '/fg'
 BGD    = WORK + '/bg'
 SEG    = WORK + '/segs'
-MEDIA  = ROOT + '/media'               # 成片交付目录
+MEDIA  = SITE + '/media'               # 成片交付目录 docs/media/
 FONT   = '/System/Library/Fonts/STHeiti Medium.ttc'
 FIDX   = 1                              # Heiti SC Medium
 EDGE_VOICE = 'zh-CN-XiaoxiaoNeural'       # 微软神经语音·晓晓(流畅自然)

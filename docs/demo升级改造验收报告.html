@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>demo 升级改造 · 验收报告</title>
+<style>
+  :root{--bg:#eef3fb;--ink:#0f172a;--ink-2:#334155;--ink-3:#64748b;--line:#e2e8f0;
+    --card:rgba(255,255,255,.72);--brand:#0ea5e9;--brand-2:#6366f1;--green:#10b981;--rose:#f43f5e;--amber:#f59e0b;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.7;
+    background:radial-gradient(1200px 600px at 85% -10%,rgba(99,102,241,.18),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(20,184,166,.16),transparent 55%),linear-gradient(180deg,#f5f8ff,#eef3fb);}
+  main{max-width:1040px;margin:0 auto;padding:34px 34px 80px}
+  .hero{padding:32px 34px;border-radius:22px;color:#fff;background:linear-gradient(120deg,rgba(16,185,129,.95),rgba(14,165,233,.92) 60%,rgba(99,102,241,.92));box-shadow:0 18px 40px rgba(49,46,129,.22);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%)}
+  .hero h1{margin:0 0 8px;font-size:25px}
+  .hero .tag{display:inline-block;font-size:12.5px;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  .hero p{margin:0;color:rgba(255,255,255,.94);font-size:14.5px}
+  .badge-ok{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;margin-top:14px}
+  section{margin:28px 0}
+  h2{font-size:19px;font-weight:800;margin:0 0 12px;padding-left:12px;border-left:5px solid var(--brand)}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:18px 20px;box-shadow:0 4px 14px rgba(15,23,42,.06);margin:12px 0}
+  .grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi .num{font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpi .lbl{font-size:12px;color:var(--ink-3)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.4px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:linear-gradient(180deg,#f1f5ff,#e8eefb);font-size:12.4px;color:var(--ink-2)}
+  tr:last-child td{border-bottom:none}
+  .ok{color:#0f9d63;font-weight:700}
+  .muted{color:var(--ink-3);font-size:13px}
+  code{background:rgba(100,116,139,.12);padding:1px 6px;border-radius:6px;font-size:12.3px;font-family:"SF Mono",Menlo,Consolas,monospace}
+  pre{background:#0d1b2e;color:#cfe3f5;border-radius:12px;padding:16px 18px;font-size:12.4px;overflow-x:auto;line-height:1.7}
+  .callout{border-left:4px solid var(--green);background:rgba(16,185,129,.08);padding:12px 16px;border-radius:0 12px 12px 0;font-size:13.5px}
+  .callout.warn{border-left-color:var(--amber);background:rgba(245,158,11,.08)}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="tag">demo v1.6 → v2.0 · 验收报告</div>
+    <h1>AI 精确微波消融仪全周期管理平台 · 演示系统升级改造</h1>
+    <p>依据《demo 升级改造详细计划》执行：七步闭环、12 项技能演示、数据口径 v2、localStorage 持久化、权限双重校验。</p>
+    <div class="badge-ok">✓ 验收通过 · 全部检查项绿灯</div>
+  </header>
+
+  <section>
+    <h2>关键指标</h2>
+    <div class="grid g4">
+      <div class="kpi"><div class="num">7 步</div><div class="lbl">闭环叙事（原六步）</div></div>
+      <div class="kpi"><div class="num">+7</div><div class="lbl">新增页面</div></div>
+      <div class="kpi"><div class="num">26</div><div class="lbl">权限点（原 19）</div></div>
+      <div class="kpi"><div class="num">0</div><div class="lbl">异常 / 对外请求 / 禁用词</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>改造前 / 后</h2>
+    <table>
+      <thead><tr><th>指标</th><th>改造前</th><th>改造后</th></tr></thead>
+      <tbody>
+        <tr><td>文件体积</td><td>278 KB / 4,043 行</td><td>306 KB / 约 4,350 行</td></tr>
+        <tr><td>页面数</td><td>14</td><td>21（新增 7）</td></tr>
+        <tr><td>闭环叙事</td><td>六步</td><td class="ok">七步</td></tr>
+        <tr><td>演示动线</td><td>11 站（运维叙事）</td><td>16 站（全周期 + 12 技能）</td></tr>
+        <tr><td>口径版本</td><td>dict-v1.3</td><td class="ok">dict-v2.0</td></tr>
+        <tr><td>持久化</td><td>无（刷新即复位）</td><td class="ok">localStorage + 一键复位</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>新增页面（对应 12 项技能）</h2>
+    <table>
+      <thead><tr><th>页面</th><th>技能</th><th>关键内容</th></tr></thead>
+      <tbody>
+        <tr><td>筛查档案</td><td>七步第 1 步</td><td>移动 CT 筛查车、人次/阳性/转诊、数据域隔离</td></tr>
+        <tr><td>CT 精准建模</td><td>技能 5</td><td>五步流水线、Dice/误差/规划时间、路径示意（非真实影像）</td></tr>
+        <tr><td>治疗方案</td><td>技能 6</td><td>靶区/边界/路径/功率/备选、医师确认（辅助参考）</td></tr>
+        <tr><td>安全与校准</td><td>技能 7–9</td><td>五查一记录 / 水冷 / 功率三档校准（缺数据拒答）</td></tr>
+        <tr><td>故障定位</td><td>技能 10</td><td>连通性 + 功能性、一板一档</td></tr>
+        <tr><td>创新成果</td><td>价值验证</td><td>67 台/28 家/677 例、68 万元、就业率 100%</td></tr>
+        <tr><td>平台部署</td><td>技能 1</td><td>8 技能点、协议与模块、90 秒告警确认</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">元件更换（M11）与再确认（M12）按决策列为 P2，界面已显式标注「阶段能力」，本期未实现。</div>
+  </section>
+
+  <section>
+    <h2>验收结果</h2>
+    <h3 style="font-size:15px;margin:14px 0 8px">静态检查</h3>
+    <table>
+      <tbody>
+        <tr><td>JS 语法（node --check）</td><td class="ok">✅ 通过</td></tr>
+        <tr><td>界面禁用词（演示/demo/示例/占位/演练/快照/PRD/§）</td><td class="ok">✅ 0 命中</td></tr>
+        <tr><td>口径版本残留 dict-v1.3</td><td class="ok">✅ 0（统一 dict-v2.0）</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:15px;margin:14px 0 8px">运行时验收（Node + Chrome CDP）</h3>
+    <table>
+      <tbody>
+        <tr><td>页面加载 / 运行时异常</td><td class="ok">✅ 0 / 0</td></tr>
+        <tr><td>控制台错误日志</td><td class="ok">✅ 0</td></tr>
+        <tr><td>新增 7 页面渲染</td><td class="ok">✅ 7/7</td></tr>
+        <tr><td>七步闭环元素</td><td class="ok">✅ 7</td></tr>
+        <tr><td>对外网络请求</td><td class="ok">✅ 0</td></tr>
+        <tr><td>角色菜单数 = 权限点期望</td><td class="ok">✅ 11/11 一致</td></tr>
+        <tr><td>越权拦截（11 角色 × 7 新路由）</td><td class="ok">✅ 全部正确</td></tr>
+        <tr><td>持久化往返（刷新后）</td><td class="ok">✅ user=A2 恢复、persist=true</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:15px;margin:14px 0 8px">交互验收</h3>
+    <table>
+      <thead><tr><th>场景</th><th>期望</th><th>实际</th></tr></thead>
+      <tbody>
+        <tr><td>电气五查全过</td><td>合格放行</td><td class="ok">判定：合格 · 允许上机</td></tr>
+        <tr><td>功率校准（偏差内）</td><td>合格</td><td class="ok">判定：合格 · 贴「校准合格」标签</td></tr>
+        <tr><td>功率校准（超差）</td><td>超差锁机</td><td class="ok">判定：超差 · 锁机待修</td></tr>
+        <tr><td>功率校准（缺数据）</td><td>无法判定</td><td class="ok">无法判定 · 缺测量值</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>复现方式</h2>
+    <pre>cd demo && python3 -m http.server 8789 --directory .
+
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+  --remote-debugging-port=9333 --user-data-dir=/tmp/mwa-chrome-t2 about:blank &amp;
+
+node demo/test/verify.js 9333 8789</pre>
+    <div class="muted">验收脚本：<code>demo/test/verify.js</code>（零依赖，Node ≥ 18，使用内置 WebSocket）。</div>
+  </section>
+
+  <section>
+    <h2>边界与后续</h2>
+    <div class="card"><ul style="margin:0">
+      <li>本期不含：真实设备采集、云端多租户、移动端、真实影像三维重建、AI 诊断资质声称。</li>
+      <li>P2 待做：元件更换（M11）、维修后再确认（M12）——界面已留入口与标注。</li>
+      <li>CT 建模/治疗方案为参数级示意，页面已标注「非真实影像 / 辅助参考」。</li>
+      <li>演示数据与生产数据隔离，对外引用须带口径版本 <code>dict-v2.0</code>。</li>
+    </ul></div>
+    <div class="muted" style="margin-top:16px">本报告由产品管理专家（产品通）整理，验收脚本可重复执行。</div>
+  </section>
+</main>
+</body>
+</html>
