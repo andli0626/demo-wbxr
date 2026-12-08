@@ -408,6 +408,18 @@
   /* ---------------------------------------------------------------------
      7. SDK 加载与数据访问
      --------------------------------------------------------------------- */
+  // 云服务按 Origin 精确校验：非登记域名既不读也不写，先讲清原因
+  function originNotice() {
+    if (location.protocol === 'file:') {
+      return '本地文件方式打开时不启用评审面板，请从登记域名访问';
+    }
+    var o = location.origin || '';
+    if (o && o !== CFG.endpoint) {
+      return '当前域名 ' + o + ' 未登记在云服务中，评审面板仅在其登记域名下可用';
+    }
+    return '';
+  }
+
   function loadSDK(force) {
     if (state.ready) {
       if (state.rows === null && !state.fetching) fetchRows();
@@ -415,6 +427,10 @@
     }
     if (state.loading) return;
     if (state.failed && !force) return;
+
+    // 服务端按 Origin 精确校验，非登记域名不可能写入 —— 先给出明确原因，避免看起来像故障
+    var mismatch = originNotice();
+    if (mismatch) { onFail(mismatch); return; }
 
     // 页面上已存在 SDK 全局（例如已缓存或被宿主注入）时直接复用，不重复加载
     if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) {
