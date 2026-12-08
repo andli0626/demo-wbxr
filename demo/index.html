@@ -1546,7 +1546,7 @@ function vDash(){
       +kpi('工单按时完成率','88.6','%','平均闭环 5.2 h')
     +'</div>'
 
-    +'<div class="dsec"><div class="dsec-t">六步闭环 · 本期数据<span class="sp">前两步为阶段五内容，需取得三类证后上线</span></div>'
+    +'<div class="dsec"><div class="dsec-t">六步闭环 · 本期数据<span class="sp">前两步为阶段五内容，需取得三类证；未上线，故不展示例数</span></div>'
       +'<div class="flow">'+flow+'</div></div>'
 
     +'<div class="dsec dgrid d2">'
@@ -3227,13 +3227,14 @@ function qcRead(){
     {q:'R-05 测温偏差 &gt; 1.0', c:temp===null?'—':temp+' ℃',
       st:temp===null?'skip':(temp>1.0?'warn':'pss'), rs:temp===null?'未执行':(temp>1.0?'超差':'未触发')},
     {q:'R-03 衰减超标时看驻波比 &gt; 1.5', c:rootSkip?'—':String(vswr),
-      st:rootSkip?'skip':(vswr>1.5?'hit':'pss'),
+      st:rootSkip?'skip':'path',
       rs:rootSkip?'未触发':(vswr>1.5?'匹配失谐':'微波源衰减')}
   ];
 
   let verdict='无法判定', lvl=-1, root='', hits=[];
   const rulesHit=['R-01'];
   if(complete){
+    lvl=0;  /* 必须在完成态内归零：否则「恰好 10.0%」这类不命中任何阈值的输入会停在 -1 */
     if(decay>20){ lvl=2; hits.push('功率衰减 '+decay.toFixed(1)+'% 超过 20% 阈值'); rulesHit.push('R-02','R-03'); }
     else if(decay>10){ lvl=1; hits.push('功率衰减 '+decay.toFixed(1)+'%，超出 ±10% 允差'); rulesHit.push('R-02'); }
     if(vswr>2.0){ lvl=2; hits.push('驻波比 '+vswr+' 超过 2.0，天线严重失配'); if(rulesHit.indexOf('R-04')<0) rulesHit.push('R-04'); }
