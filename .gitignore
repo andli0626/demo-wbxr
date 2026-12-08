@@ -3,4 +3,5 @@
 *~
 *.log
 .workbuddy/
+.wbapp_*.genie
 node_modules/

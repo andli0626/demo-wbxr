@@ -618,6 +618,7 @@ textarea.inp{height:auto;padding:9px 11px;line-height:1.7;resize:vertical;font-f
 .pt-l li.skip .q,.pt-l li.skip .c{color:var(--tx3)}
 .pt-l .rs{font-size:11.3px;color:var(--tx3);width:76px;text-align:right;flex:none}
 .pt-l li.hit .rs{color:var(--dan)}
+#qcL4{padding:11px 18px;border-top:1px solid var(--line);background:#fbfcfe;flex:0 0 auto}
 .vt-box{margin-top:12px;padding:11px 13px;border:1px dashed var(--line);border-radius:9px;background:#fbfcfe}
 .vt-box .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .vt-box .row .inp{flex:1;min-width:170px}
@@ -3073,6 +3074,7 @@ function drawQcForm(){
         +'<div class="note warn" style="font-size:11.8px">提交后记录<b>仅追加</b>。判定为超标时，可直接生成整改工单并锁定 SLA。</div>'
       +'</div>'
     +'</div>'
+    +'<div id="qcL4" style="display:none"></div>'
     +'<div class="mdl-f"><span class="sp" id="qcTip">第 1 / 3 步 · 前置检查</span>'
       +'<button class="btn gho" data-act="qcClose">取消</button>'
       +'<button class="btn gho" id="qcPrev" data-act="qcNav" data-d="-1" disabled>上一步</button>'
@@ -3110,6 +3112,26 @@ function qcTreeHtml(){
     +'</div>';
   return h;
 }
+/* L4 权责条固定在弹窗底部：判定内容再长，签署与改判也始终可见 */
+function qcL4Html(g){
+  return '<div style="display:flex;align-items:center;gap:9px">'
+      +'<span class="tag t-gray" style="flex:none">L4 权责</span>'
+      +'<span class="small" style="flex:1;line-height:1.6">系统只给判定与建议，<b>须由执行人签署才生效</b>；改判须填理由，两者都写审计</span>'
+      +(g.complete
+        ? '<button class="btn sm gho" data-act="qcVeto" style="flex:none">改判</button>'
+        : '<button class="btn sm gho" disabled style="flex:none">数据不足</button>')
+    +'</div>'
+    +'<div id="qcVetoBox" style="display:none;margin-top:9px">'
+      +'<div style="display:flex;gap:8px;align-items:center">'
+        +'<select class="inp" id="qcVetoTo" style="flex:none;width:116px">'
+          +['合格','关注','超标','无法判定'].map(function(x){return '<option'+(x===g.verdict?' disabled':'')+'>'+x+'</option>'}).join('')
+        +'</select>'
+        +'<input class="inp" id="qcVetoWhy" style="flex:1;min-width:120px" placeholder="改判理由（必填，≥4 字，写入审计）">'
+        +'<button class="btn sm pri" data-act="qcVetoOk" style="flex:none">提交改判</button>'
+        +'<button class="btn sm gho" data-act="qcVetoCancel" style="flex:none">取消</button>'
+      +'</div>'
+    +'</div>';
+}
 function qcReportHtml(g){
   const cls=qcHClass(g);
   const head = g.lvl===2?'bad':(g.lvl===1?'warn':(g.lvl<0?'na':'ok'));
@@ -3144,26 +3166,7 @@ function qcReportHtml(g){
     +'</ul>'
     +'<div class="note '+(g.lvl===2?'dan':(g.lvl===1?'warn':'ok'))+'" style="margin-top:12px">'
       +'<b>处置建议：</b>'+g.advice+'</div>'
-    +'<div class="sec-t" style="margin-top:15px">L4 权责 · 谁签字生效</div>'
-    +'<div class="vt-box">'
-      +'<div class="small" style="line-height:1.75">系统只输出判定与建议，<b>须由执行人签署才生效</b>。采纳即沿用系统结论；改判须填写理由。两者都写入审计，改判会同时保留系统原判。</div>'
-      +'<div class="row">'
-        +(g.complete
-          ? '<button class="btn sm pri" data-act="qcSubmit">采纳系统判定并提交</button>'
-          : '<button class="btn sm pri" disabled>数据不足，无法采纳</button>')
-        +'<button class="btn sm gho" data-act="qcVeto">改判</button>'
-      +'</div>'
-      +'<div id="qcVetoBox" style="display:none">'
-        +'<div class="row">'
-          +'<select class="inp" id="qcVetoTo" style="flex:none;width:120px">'
-            +['合格','关注','超标','无法判定'].map(function(x){return '<option'+(x===g.verdict?' disabled':'')+'>'+x+'</option>'}).join('')
-          +'</select>'
-          +'<input class="inp" id="qcVetoWhy" placeholder="改判理由（必填，至少 4 字，将写入审计）">'
-        +'</div>'
-        +'<div class="row"><button class="btn sm pri" data-act="qcVetoOk">提交改判</button>'
-          +'<button class="btn sm gho" data-act="qcVetoCancel">取消</button></div>'
-      +'</div>'
-    +'</div>';
+    ;
 }
 function qcPanel(n){
   S.qcStep=n;
@@ -3178,8 +3181,18 @@ function qcPanel(n){
   });
   const prev=document.getElementById('qcPrev'), next=document.getElementById('qcNext'), tip=document.getElementById('qcTip');
   if(prev) prev.disabled=n===1;
-  if(next){ next.textContent=n===3?'采纳并提交':'下一步'; next.classList.toggle('teal',n===3); next.classList.toggle('pri',n!==3); }
+  if(next){
+    next.textContent=n===3?'采纳并提交':'下一步';
+    next.classList.toggle('teal',n===3); next.classList.toggle('pri',n!==3);
+    /* 证据不全时不允许在第 3 步直接提交：必须回到第 2 步补齐 */
+    next.disabled = n===3 ? !qcRead().complete : false;
+  }
   if(tip) tip.textContent='第 '+n+' / 3 步 · '+['前置检查','测量录入','结果确认'][n-1];
+  const l4=document.getElementById('qcL4');
+  if(l4){
+    if(n===3){ const g=qcRead(); l4.innerHTML=qcL4Html(g); l4.style.display='block'; }
+    else{ l4.style.display='none'; l4.innerHTML=''; }
+  }
   if(n===3){
     const box=document.getElementById('qcSummary');
     if(box) box.innerHTML=qcReportHtml(qcRead());
