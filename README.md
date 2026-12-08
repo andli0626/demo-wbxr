@@ -2,26 +2,28 @@
 
 产品需求分析阶段的完整交付物集合，包含产品需求文档、平台能力概览、可交互演示系统与 PRD 编写过程说明。
 
-四个页面的**正文均为单文件自包含 HTML**（样式、脚本、截图全部内嵌），无外部依赖，可离线打开；右下角的**评审意见**面板接入云数据库，供评审人逐条留言、跨设备同步，断网时自动降级为提示，不影响正文阅读。
+门户、概览、编写过程三页为**单文件自包含 HTML**（样式、脚本、截图全部内嵌）；`prd.html` 的正文与样式同样内嵌，44 张截图则以相对路径引用同仓库的 `demo/shots/`，按需加载，首屏更快。全部页面无外部依赖，可离线打开。右下角的**评审意见**面板接入云数据库，供评审人逐条留言、跨设备同步，断网时自动降级为提示，不影响正文阅读。
 
 ## 在线预览
 
+- **分享链接**：https://microwave-ablation-prd.app.workbuddy.host/?sharecode=DHCR6JG5YK
 - GitHub Pages：https://andli0626.github.io/demo-wbxr/
-- 分享链接（含云服务）：https://microwave-ablation-prd.app.workbuddy.host/?sharecode=DHCR6JG5YK
+
+两处内容一致。分享链接走国内节点，打开即可访问全部页面；GitHub Pages 为跨境线路，大页面（如 1 MB 的概览页）加载较慢，建议优先用分享链接。
 
 ## 目录结构
 
 ```
 .
 ├── index.html          门户导航页（站点入口）
-├── prd.html            产品需求文档（完整 PRD，含 30 张界面截图）
+├── prd.html            产品需求文档（完整 PRD，含 44 张界面截图）
 ├── overview.html       平台能力概览（汇报型单页）
 ├── prd-process.html    PRD 编写过程说明
 ├── assets/
 │   └── review.js       评审意见面板（云服务接入，自注入样式）
 ├── demo/
 │   ├── index.html      可交互演示系统（纯前端，可点击操作）
-│   └── shots/          演示系统界面截图（30 张）
+│   └── shots/          演示系统界面截图（44 张）
 └── docs/
     ├── PRD-AI精确微波消融仪全周期管理平台.md   PRD Markdown 源文档
     └── 云服务接入与部署计费说明.md             改动详情 + 云部署全流程 + 计费口径
