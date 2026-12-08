@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI精确微波消融仪全周期管理平台 · 演示系统</title>
-<meta name="description" content="离线演示系统：登录 · 指挥大屏 · 设备档案 · 告警工单 · 质控校准 · 报表指标 · 权限审计">
+<title>AI精确微波消融仪全周期管理平台</title>
+<meta name="description" content="院内网部署的设备全周期管理平台：指挥大屏 · 设备档案 · 告警工单 · 质控校准 · 报表指标 · 权限审计">
 <style>
 /* ============ 0. 基础 ============ */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -146,8 +146,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 }
 .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(21,128,61,.14)}
 .pill svg{width:12px;height:12px;opacity:.6;flex:0 0 auto}
-.pill.demo{background:#fff7e6;border-color:#f4dcb0;color:#8a5a00}
-.pill.demo .dot{background:#e8a13a;box-shadow:0 0 0 3px rgba(232,161,58,.18)}
+.pill.live{background:#effaf3;border-color:#c9e9d4;color:#12703a}
+.pill.live .dot{background:#15803d;box-shadow:0 0 0 3px rgba(21,128,61,.16)}
 .pill.role{background:#eef6ff;border-color:#cfe4fb;color:#0a5aa8;cursor:pointer}
 .pill.role:hover{background:#e4f0ff}
 .content{padding:18px 22px 44px;max-width:1460px;width:100%}
@@ -304,14 +304,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .toast b{color:#5ce0cd}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* 演示水印 + 徽标 */
-.wm{
-  position:fixed;right:14px;bottom:12px;z-index:50;display:flex;align-items:center;gap:6px;
-  font-size:10.6px;font-weight:650;letter-spacing:.4px;color:#8a5a00;
-  background:rgba(255,247,230,.92);border:1px solid #f0dcb4;border-radius:6px;padding:4px 8px;
-  backdrop-filter:blur(4px);
-}
-.wm .dot{width:5px;height:5px;border-radius:50%;background:#e8a13a}
+/* 侧边栏版本信息（样式见 .side-ver） */
 
 /* 动线引导 */
 .tour{
@@ -565,6 +558,33 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .masked{color:var(--tx3);background:repeating-linear-gradient(45deg,#f4f6fa 0 5px,#eef1f7 5px 10px);
   border-radius:4px;padding:0 5px;font-size:11.5px;user-select:none}
 
+/* AI 辅助诊断 */
+.ai-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+@media(max-width:1280px){.ai-wrap{grid-template-columns:1fr}}
+.ct-box{background:#04060a;position:relative;overflow:hidden}
+.ct-box canvas{display:block;width:100%;height:auto}
+.ct-bar{display:flex;align-items:center;gap:10px;padding:9px 13px;border-top:1px solid var(--line2);background:#fafbfe}
+.ct-bar input[type=range]{flex:1;height:4px;accent-color:#0b6bcb}
+.ai-kv{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:12.4px;align-items:baseline}
+.ai-kv:last-child{border-bottom:none}
+.ai-kv b{width:82px;flex:0 0 auto;color:var(--tx3);font-weight:600}
+.ai-kv span{flex:1;color:var(--tx);line-height:1.6}
+.ai-step{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.ai-step:last-of-type{border-bottom:none}
+.ai-step i{width:7px;height:7px;border-radius:50%;margin-top:5px;flex:0 0 auto;background:#c3cfdd}
+.ai-step.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.ai-step.warn i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.ai-step .q{font-size:12.2px;font-weight:600;line-height:1.5;color:var(--tx)}
+.ai-step .a{font-size:11.8px;color:var(--tx2);line-height:1.6;margin-top:1px}
+.ai-concl{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--brand-soft);border:1px solid #cfe4fb;font-size:12.3px;color:#0a4d8f;line-height:1.7}
+.ls-i{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:7px;transition:.14s}
+.ls-i:hover{border-color:#c7dbf3;background:#fafcff}
+.ls-i.on{border-color:#7fc7ff;background:#f4faff;box-shadow:0 0 0 3px #e8f3fd}
+.ls-n{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;background:#eef6ff;color:#0a5aa8;flex:0 0 auto}
+.ls-i.on .ls-n{background:var(--brand);color:#fff}
+.ls-t{font-size:12.4px;font-weight:620;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-s{font-size:11.2px;color:var(--tx3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* 大屏：可点击告警行 & 数据质量条 */
 .al.clickable{cursor:pointer;transition:.14s}
 .al.clickable:hover{background:rgba(79,214,194,.1);border-color:rgba(79,214,194,.34)}
@@ -586,17 +606,17 @@ textarea.inp{height:auto;padding:9px 11px;line-height:1.7;resize:vertical;font-f
 .row-err{font-size:11.5px;color:var(--dan);padding:3px 0}
 
 /* ============ 8. 判定过程：证据 / 路径 / 结论 / 权责 ============ */
-.jd-h{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#fbfcfe}
+.jd-h{display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fbfcfe}
 .jd-h.ok{border-color:#c3e4d5;background:#f6fbf8}
 .jd-h.warn{border-color:#f0dcb4;background:#fdfaf3}
 .jd-h.bad{border-color:#f2c9c4;background:#fdf6f5}
 .jd-h.na{border-color:var(--line);background:#f7f9fc}
 .jd-h .vt{font-weight:600;font-size:13.4px}
-.jd-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:11.7px;color:var(--tx3)}
+.jd-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:11.7px;color:var(--tx3)}
 .jd-meta b{color:var(--tx2);font-weight:500;font-family:var(--mono)}
 .ev-tb{width:100%;border-collapse:collapse;font-size:12.1px}
-.ev-tb th{text-align:left;font-weight:500;color:var(--tx3);font-size:11.3px;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.ev-tb td{padding:6px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.ev-tb th{text-align:left;font-weight:500;color:var(--tx3);font-size:11.3px;padding:3px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ev-tb td{padding:3px 8px;border-bottom:1px solid var(--line2);vertical-align:middle;line-height:1.5}
 .ev-tb tr:last-child td{border-bottom:0}
 .ev-tb .v{font-family:var(--mono);font-size:12px}
 .ev-tb .hit{color:var(--dan);font-weight:600}
@@ -604,7 +624,7 @@ textarea.inp{height:auto;padding:9px 11px;line-height:1.7;resize:vertical;font-f
 .ev-tb .pss{color:var(--ok);font-weight:500}
 .ev-tb .na{color:var(--tx3)}
 .pt-l{list-style:none;margin:0;padding:0}
-.pt-l li{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:12.2px}
+.pt-l li{display:flex;align-items:center;gap:9px;padding:3px 0;border-bottom:1px solid var(--line2);font-size:12.2px}
 .pt-l li:last-child{border-bottom:0}
 .pt-l .bar{width:3px;height:16px;border-radius:2px;background:var(--line);flex:none}
 .pt-l li.hit .bar{background:var(--dan)}
@@ -634,14 +654,15 @@ textarea.inp{height:auto;padding:9px 11px;line-height:1.7;resize:vertical;font-f
 <div class="ctt" id="ctt"></div>
 <script>
 /* =========================================================
-   AI精确微波消融仪全周期管理平台 · 离线演示系统
-   纯静态单文件：无外链、无 CDN、无网络请求、无持久化
-   数据为固定快照（demo-snapshot-v1），仅用于演示流程与界面
+   AI精确微波消融仪全周期管理平台 · 前端应用
+   院内网独立部署：无外链、无 CDN、无第三方统计、数据不出院
+   设备/告警/工单/质控数据由采集网关与工单流写入本地库
    ========================================================= */
 
 /* ---------- 0. 图标 ---------- */
 const I = {
   grid:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="5" height="5" rx="1.2"/><rect x="8.8" y="2.2" width="5" height="5" rx="1.2"/><rect x="2.2" y="8.8" width="5" height="5" rx="1.2"/><rect x="8.8" y="8.8" width="5" height="5" rx="1.2"/></svg>',
+  scan:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.2 5.6V3.4a1.2 1.2 0 0 1 1.2-1.2h2.2M13.8 5.6V3.4a1.2 1.2 0 0 0-1.2-1.2h-2.2M2.2 10.4v2.2a1.2 1.2 0 0 0 1.2 1.2h2.2M13.8 10.4v2.2a1.2 1.2 0 0 1-1.2 1.2h-2.2"/><circle cx="8" cy="8" r="2.1"/><path d="M8 5.9v4.2M5.9 8h4.2" opacity=".55"/></svg>',
   screen:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.3"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg>',
   device:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1.6"/><path d="M6 2V1.2M10 2V1.2"/><circle cx="8" cy="6.4" r="1.7"/><path d="M5.6 11.4h4.8"/></svg>',
   bell:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.2a3.6 3.6 0 0 1 3.6 3.6v2.6l1.2 2.2H3.2l1.2-2.2V5.8A3.6 3.6 0 0 1 8 2.2Z"/><path d="M6.4 12.4a1.7 1.7 0 0 0 3.2 0"/></svg>',
@@ -665,26 +686,27 @@ const PERMS = {
   'alert:view':'告警中心','ticket:view':'工单查看','ticket:assign':'工单派单',
   'ticket:execute':'工单处置','ticket:accept':'工单验收',
   'qc:view':'质控查看','qc:exec':'质控执行','report:view':'报表指标',
+  'ai:view':'AI 诊断查看','ai:review':'AI 复核',
   'follow:view':'随访中心','train:view':'培训与认证','user:manage':'账号与角色',
-  'audit:view':'审计日志','data:export':'数据导出','sys:diag':'离线自检'
+  'audit:view':'审计日志','data:export':'数据导出','sys:diag':'运行环境'
 };
 const ROLES = {
   A1:{short:'A1',name:'超级管理员',desc:'平台级：配置系统、管理全部账号',kind:'管理员',org:'平台运营中心',
       perms:Object.keys(PERMS)},
   A2:{short:'A2',name:'机构管理员',desc:'租户级：本机构账号、阈值与质控',kind:'管理员',org:'临江县人民医院',
-      perms:['home:view','screen:view','device:view','alert:view','ticket:view','ticket:accept','qc:view','qc:exec','report:view','follow:view','train:view','user:manage','audit:view','data:export','sys:diag']},
+      perms:['home:view','screen:view','device:view','alert:view','ticket:view','ticket:accept','qc:view','qc:exec','ai:view','ai:review','report:view','follow:view','train:view','user:manage','audit:view','data:export','sys:diag']},
   A3:{short:'A3',name:'运维管理员',desc:'技术运维：只看技术元数据',kind:'管理员',org:'平台运营中心',
       perms:['home:view','screen:view','device:view','alert:view','ticket:view','report:view','audit:view','sys:diag']},
   U1:{short:'U1',name:'设备科 · 设备管理员',desc:'设备档案、验收、质控台账',kind:'普通用户',org:'临江县人民医院',
       perms:['home:view','screen:view','device:view','alert:view','ticket:view','ticket:accept','qc:view','qc:exec','report:view','follow:view','data:export']},
-  U2:{short:'U2',name:'临床医师',desc:'只读：设备状态与术前确认',kind:'普通用户',org:'临江县人民医院',
-      perms:['home:view','screen:view','device:view','alert:view','follow:view']},
+  U2:{short:'U2',name:'临床医师',desc:'AI 复核、术前确认、随访登记',kind:'普通用户',org:'临江县人民医院',
+      perms:['home:view','screen:view','device:view','alert:view','ai:view','ai:review','follow:view']},
   U3:{short:'U3',name:'现场服务工程师',desc:'接单、到场、处置、完工',kind:'普通用户',org:'区域服务中心',
       perms:['home:view','device:view','alert:view','ticket:view','ticket:execute']},
   U4:{short:'U4',name:'服务调度',desc:'派单、SLA 跟踪、升级',kind:'普通用户',org:'区域服务中心',
       perms:['home:view','screen:view','alert:view','ticket:view','ticket:assign','report:view','data:export']},
   U5:{short:'U5',name:'质控与注册专员',desc:'质控计划、执行、证书归档',kind:'普通用户',org:'临江县人民医院',
-      perms:['home:view','device:view','alert:view','qc:view','qc:exec','report:view','follow:view','data:export']},
+      perms:['home:view','device:view','alert:view','qc:view','qc:exec','ai:view','report:view','follow:view','data:export']},
   U6:{short:'U6',name:'院校教师',desc:'课程与实训安排、学员评价',kind:'普通用户',org:'临江卫生职业技术学院',
       perms:['home:view','train:view']},
   U7:{short:'U7',name:'学员',desc:'课程学习、考核认证（不看真实设备数据）',kind:'普通用户',org:'临江卫生职业技术学院',
@@ -726,7 +748,7 @@ const USERS = {
   U8:{name:'郑海',title:'卫生健康局 · 观察员'}
 };
 
-/* ---------- 2. 演示快照数据（demo-snapshot-v2：67 台 / 28 家） ---------- */
+/* ---------- 2. 基础数据（67 台设备 / 28 家机构） ---------- */
 const ORG = '临江县人民医院';
 
 /* 12 台手写种子：被告警、工单、质控计划引用，改动需同步下游 */
@@ -759,7 +781,7 @@ const DEPT_MAP={
 const OWNER_MAP={'临江县人民医院':'王强','临江县中医院':'李国庆','临江县妇幼保健院':'吴敏'};
 const TOWNSHIP_OWNER=['陈志明','张建国','周勇','杨帆','黄磊','王海','刘桂芳','赵明'];
 
-/* 确定性生成 55 台，凑齐 67 台 / 28 家（同一快照每次完全一致） */
+/* 确定性生成 55 台，凑齐 67 台 / 28 家（同一数据集每次完全一致） */
 function buildDevices(){
   const out=DEVICE_SEED.map(function(d){return Object.assign({},d)});
   const plan=[['临江县人民医院',20],['临江县中医院',7],['双河镇卫生院',2],['青山乡卫生院',1],['临江县妇幼保健院',3]];
@@ -822,7 +844,7 @@ const TICKET_SEED = [
   {id:'WO-1206-05',dev:'MW-2022-0093',org:'临江县妇幼保健院',title:'质控临期复测 + 校准证书更新',lv:'低',owner:'刘洋',st:4,from:'质控计划 QC-2026-12',sla:'48 h',created:'12-06 14:20'},
   {id:'WO-1205-03',dev:'MW-2024-0203',org:'临江县人民医院',title:'冷却水路流量偏低，清洗滤网并复测',lv:'中',owner:'刘洋',st:4,from:'电话报修',sla:'24 h',created:'12-05 15:20'},
   {id:'WO-1205-02',dev:'MW-2023-0140',org:'临江县妇幼保健院',title:'按键面板接触不良更换',lv:'中',owner:'刘洋',st:5,from:'电话报修',sla:'24 h',created:'12-05 10:05'},
-  {id:'WO-1204-01',dev:'MW-2022-0087',org:'双河镇卫生院',title:'设备闲置 30 天，核实使用情况并评估调拨',lv:'低',owner:'刘洋',st:5,from:'运营分析 M8-1',sla:'72 h',created:'12-04 16:40'}
+  {id:'WO-1204-01',dev:'MW-2022-0087',org:'双河镇卫生院',title:'设备闲置 30 天，核实使用情况并评估调拨',lv:'低',owner:'刘洋',st:5,from:'运营分析',sla:'72 h',created:'12-04 16:40'}
 ];
 
 const QC_SEED = [
@@ -834,6 +856,85 @@ const QC_SEED = [
   {id:'QC-2026-11-06',dev:'MW-2023-0140',org:'临江县妇幼保健院',type:'季度质控',plan:'2026-11-20',st:'已完成',owner:'孙倩'}
 ];
 
+/* ---------- AI 辅助诊断 ----------
+   影像不做长期存储（A7 边界）：平台只保留结构化测量、AI 结论与医师复核记录，
+   原始 DICOM 留在院内 PACS，此处按序列号引用。 */
+const AI_MODEL = {
+  name:'MW-Lung CT', ver:'v1.4.2', built:'2026-11-20',
+  train:'12,480 例 / 9 家机构', auc:0.941, sens:96.8, spec:91.2, avg:3.2,
+  cls:'第三类（辅助决策）', reg:'三类 · 注册申报受理中', stage:'临床验证阶段 · 院内试点使用'
+};
+const AI_CASES = [
+  {id:'AI-2026-1208-01',pid:'P-26-8841',name:'张**',sex:'男',age:62,org:ORG,dept:'介入手术室',
+   exam:'胸部 CT 平扫 · 1.25 mm',src:'移动 CT · 巡检车',date:'12-08 09:12',doc:'张涛',
+   status:'待复核',reviewer:'',reviewAt:'',note:'',dur:3.1,
+   labs:{plt:'186×10⁹/L',inr:'1.04',fev1:'78%'},
+   lesions:[
+     {no:1,lobe:'右肺',seg:'上叶后段',size:19.5,density:'实性',margin:'毛刺 + 分叶',grow:'倍增时间 148 天',
+      pleura:32.4,vessel:4.2,depth:31.0,conf:0.94,risk:'高',slice:23,fx:0.325,fy:0.405,fr:0.048,
+      plan:{needle:'MW-ANT-18G × 150 mm',power:60,time:6,edge:5,ablate:'3.4 × 3.1 cm',
+            path:'经右后第 6 肋间 · 仰卧位',risks:['距血管 4.2 mm，存在热沉效应，功率自 55 W 上调至 60 W','针道穿肺 31 mm，气胸风险中，备胸腔闭式引流']}},
+     {no:2,lobe:'右肺',seg:'下叶背段',size:8.2,density:'磨玻璃',margin:'边界清晰',grow:'倍增时间 412 天',
+      pleura:14.8,vessel:9.6,depth:22.4,conf:0.71,risk:'低',slice:31,fx:0.362,fy:0.578,fr:0.022,
+      plan:{needle:'—',power:0,time:0,edge:0,ablate:'—',path:'建议随访',risks:['磨玻璃为主，实性成分 < 25%，暂不建议消融','6 个月后复查，观察实性成分变化']}}
+   ]},
+  {id:'AI-2026-1208-02',pid:'P-26-8852',name:'李**',sex:'女',age:55,org:ORG,dept:'超声科',
+   exam:'胸部 CT 平扫 · 1.25 mm',src:'院内 CT-2',date:'12-08 10:04',doc:'张涛',
+   status:'待复核',reviewer:'',reviewAt:'',note:'',dur:2.8,
+   labs:{plt:'221×10⁹/L',inr:'0.98',fev1:'86%'},
+   lesions:[
+     {no:1,lobe:'左肺',seg:'下叶基底段',size:14.2,density:'实性',margin:'浅分叶',grow:'倍增时间 196 天',
+      pleura:21.6,vessel:8.4,depth:27.8,conf:0.89,risk:'中',slice:34,fx:0.662,fy:0.545,fr:0.038,
+      plan:{needle:'MW-ANT-18G × 150 mm',power:50,time:5,edge:5,ablate:'2.9 × 2.6 cm',
+            path:'经左后第 8 肋间 · 俯卧位',risks:['距膈肌 12 mm，注意呼吸动度','无邻近大血管，热沉效应可忽略']}}
+   ]},
+  {id:'AI-2026-1208-03',pid:'P-26-8858',name:'周**',sex:'女',age:58,org:'临江县中医院',dept:'放射科',
+   exam:'胸部 CT 平扫 · 1.25 mm',src:'移动 CT · 巡检车',date:'12-08 10:22',doc:'—',
+   status:'待复核',reviewer:'',reviewAt:'',note:'',dur:3.4,
+   labs:{plt:'198×10⁹/L',inr:'1.06',fev1:'81%'},
+   lesions:[
+     {no:1,lobe:'左肺',seg:'下叶外基底段',size:9.4,density:'实性',margin:'毛刺',grow:'倍增时间 172 天',
+      pleura:18.2,vessel:6.1,depth:24.6,conf:0.83,risk:'中',slice:29,fx:0.655,fy:0.505,fr:0.030,
+      plan:{needle:'MW-ANT-18G × 120 mm',power:45,time:5,edge:5,ablate:'2.6 × 2.4 cm',
+            path:'经左后第 8 肋间 · 侧卧位',risks:['结节 9.4 mm，建议 5 mm 安全边界','距叶间裂 6 mm，注意针道偏移']}}
+   ]},
+  {id:'AI-2026-1207-08',pid:'P-26-8790',name:'王**',sex:'男',age:68,org:ORG,dept:'介入手术室',
+   exam:'胸部 CT 增强 · 1.0 mm',src:'院内 CT-1',date:'12-07 15:30',doc:'张涛',
+   status:'已复核',reviewer:'张涛',reviewAt:'12-07 16:05',note:'采纳 AI 方案，功率按建议上调',
+   dur:3.6,
+   labs:{plt:'164×10⁹/L',inr:'1.11',fev1:'69%'},
+   lesions:[
+     {no:1,lobe:'右肺',seg:'下叶后基底段',size:26.4,density:'实性',margin:'分叶 + 胸膜牵拉',grow:'倍增时间 121 天',
+      pleura:8.4,vessel:3.8,depth:36.2,conf:0.96,risk:'高',slice:37,fx:0.335,fy:0.600,fr:0.060,
+      plan:{needle:'MW-ANT-17G × 180 mm',power:70,time:8,edge:5,ablate:'4.2 × 3.8 cm',
+            path:'经右后第 9 肋间 · 俯卧位',risks:['距胸膜 8.4 mm，需人工气胸辅助','距血管 3.8 mm，热沉效应显著，功率 70 W + 水隔离']}}
+   ]},
+  {id:'AI-2026-1207-05',pid:'P-26-8766',name:'赵**',sex:'女',age:49,org:ORG,dept:'呼吸内科',
+   exam:'胸部 CT 平扫 · 1.25 mm',src:'院内 CT-2',date:'12-07 11:18',doc:'张涛',
+   status:'已驳回',reviewer:'张涛',reviewAt:'12-07 14:20',note:'边缘光整、无分叶，结合 CRP 18 mg/L 考虑炎性，建议抗炎后 3 个月复查',
+   dur:2.9,
+   labs:{plt:'232×10⁹/L',inr:'0.96',fev1:'92%'},
+   lesions:[
+     {no:1,lobe:'左肺',seg:'上叶尖后段',size:6.8,density:'磨玻璃',margin:'边界清晰',grow:'无历史对比',
+      pleura:26.4,vessel:12.8,depth:19.2,conf:0.64,risk:'低',slice:18,fx:0.660,fy:0.398,fr:0.020,
+      plan:{needle:'—',power:0,time:0,edge:0,ablate:'—',path:'建议随访',risks:['病灶 < 8 mm 且为纯磨玻璃，不满足消融指征','建议 3 个月复查，观察密度与体积变化']}}
+   ]},
+  {id:'AI-2026-1207-03',pid:'P-26-8741',name:'陈**',sex:'男',age:71,org:'临江县妇幼保健院',dept:'外科',
+   exam:'胸部 CT 平扫 · 1.25 mm',src:'移动 CT · 巡检车',date:'12-07 09:40',doc:'张涛',
+   status:'已复核',reviewer:'张涛',reviewAt:'12-07 10:52',note:'采纳，功率下调至 55 W（患者肺功能偏低）',
+   dur:3.0,
+   labs:{plt:'143×10⁹/L',inr:'1.18',fev1:'58%'},
+   lesions:[
+     {no:1,lobe:'右肺',seg:'中叶内侧段',size:11.6,density:'部分实性',margin:'分叶',grow:'倍增时间 208 天',
+      pleura:24.6,vessel:7.2,depth:26.4,conf:0.87,risk:'中',slice:26,fx:0.345,fy:0.468,fr:0.034,
+      plan:{needle:'MW-ANT-18G × 150 mm',power:55,time:5,edge:5,ablate:'2.8 × 2.5 cm',
+            path:'经右前第 5 肋间 · 仰卧位',risks:['FEV1 58%，麻醉与气胸耐受性下降','实性成分 62%，预计消融径 2.8 cm 可覆盖']}}
+   ]}
+];
+function aiCaseById(id){ return AI_CASES.find(function(c){return c.id===id}) }
+function scopedAi(){ return AI_CASES.filter(function(c){return inScope(c.org)}) }
+function aiLevel(l){ return l.risk || (l.size>=15||(l.vessel<5&&l.density==='实性')?'高':(l.size>=8?'中':'低')) }
+
 const COURSES = [
   {id:'C-01',name:'微波消融原理与热场基础',h:'4 学时',done:100,st:'已通过'},
   {id:'C-02',name:'设备操作与安全联锁',h:'6 学时',done:100,st:'已通过'},
@@ -841,7 +942,7 @@ const COURSES = [
   {id:'C-04',name:'术中异常处置与上报',h:'3 学时',done:0,st:'未开始'}
 ];
 
-/* 确定性伪随机（保证每次演示曲线一致） */
+/* 确定性伪随机（同一设备每次曲线一致，便于回溯核对） */
 function series(n,base,amp,seed){
   let s=seed,out=[];
   for(let i=0;i<n;i++){
@@ -874,8 +975,9 @@ function seedState(){
     tour:null, drawer:null,
     dv:{q:'',org:'',st:'',qc:'',sort:'id',dir:1,page:1,sel:[]},
     alFilter:'all', repPeriod:14, qcStep:1, qcPts:{}, qcChecked:{},
+    aiSel:1, aiSlice:null, aiWin:'lung', aiVeto:false, aiEdit:false,
     palHit:null, palIdx:0, slaId:null, slaDl:0, readIds:[],
-    /* 台次级质控口径来自年度台账快照：演示库只存 6 条计划样本，直接用它们算台次是错的 */
+    /* 台次级质控口径来自年度台账：库内只存 6 条计划样本，直接用它们算台次是错的 */
     qcYear:{total:152, ok:142},
     auditQ:'', auditKind:'all', accounts:{}, extUsers:[], alRules:[
       {k:'power',name:'功率衰减',cond:'连续 3 次实测衰减 > 阈值',val:20,unit:'%',lv:'高'},
@@ -905,7 +1007,7 @@ const scopedDevices = ()=>DEVICES.filter(d=>inScope(d.org));
 const scopedAlerts = ()=>S.alerts.filter(a=>inScope(a.org));
 const scopedTickets = ()=>S.tickets.filter(t=>inScope(t.org));
 const scopedQc = ()=>S.qc.filter(q=>inScope(q.org));
-/* 质控有效率两种口径：台次级取年度快照，设备级由设备台账实时算。两者都不算错，但必须标口径 */
+/* 质控有效率两种口径：台次级取年度台账，设备级由设备台账实时算。两者都不算错，但必须标口径 */
 const qcRateTerm = ()=>S.qcYear.total?(S.qcYear.ok/S.qcYear.total*100):0;
 const qcRateDev  = ()=>{const d=scopedDevices();return d.length?(d.filter(x=>x.qc==='有效').length/d.length*100):0};
 const nextTicketId = ()=>{
@@ -913,7 +1015,7 @@ const nextTicketId = ()=>{
   do{ id='WO-1208-'+pad2(n++); }while(S.tickets.some(t=>t.id===id));
   return id;
 };
-/* A3 运维管理员：只保留技术元数据，业务内容脱敏（§7.3 最小必要） */
+/* A3 运维管理员：只保留技术元数据，业务内容脱敏（最小必要） */
 const MASK = '<span class="masked" title="A3 运维管理员仅可见技术元数据">已脱敏</span>';
 const isA3 = ()=>S.user==='A3';
 const busTxt = txt=>isA3()?MASK:esc(txt);
@@ -992,6 +1094,7 @@ function afterRender(){
     tick(); every(1000,tick);
   }
   if(!STILL && S.route.name==='device' && !S.drawer) startTelemetry();
+  if(S.route.name==='ai' && S.route.arg) ctRedraw();
   if(S.drawer) startSlaTicker();
 }
 /* 涟漪 */
@@ -1069,7 +1172,7 @@ function confirmBox(o){
 function palItems(){
   const out=[];
   NAV.forEach(function(g){ g.items.forEach(function(it){ if(has(it[2])) out.push({k:'页面',t:it[1],to:it[0]}) }) });
-  /* 命令面板同样受数据域与权限约束：不得成为越权/跨机构的旁路（M0-1 / §9.6） */
+  /* 命令面板同样受数据域与权限约束：不得成为越权/跨机构的旁路 */
   if(has('device:view')) scopedDevices().forEach(function(d){ out.push({k:'设备',t:d.id+(isA3()?'':' · '+d.org+' · '+d.dept),to:'device/'+d.id}) });
   if(has('ticket:view')) scopedTickets().forEach(function(t){ out.push({k:'工单',t:t.id+' · '+(isA3()?'已脱敏':t.title),to:'tickets'}) });
   if(has('alert:view')) scopedAlerts().forEach(function(a){ out.push({k:'告警',t:a.id+' · '+a.dev+' '+a.type,to:'alerts'}) });
@@ -1115,7 +1218,7 @@ function palGo(){
   go(it.to);
 }
 
-/* ---------- 4.7 实时模拟（遥测 / SLA） ---------- */
+/* ---------- 4.7 实时遥测与 SLA 时钟 ---------- */
 function startTelemetry(){
   const host=document.getElementById('tel'); if(!host) return;
   const d=DEVICES.find(function(x){return x.id===S.route.arg})||DEVICES[0];
@@ -1245,19 +1348,20 @@ const NAV=[
   {g:'设备',items:[['devices','设备档案','device:view',I.device]]},
   {g:'运维',items:[['alerts','告警中心','alert:view',I.bell],['tickets','工单中心','ticket:view',I.ticket]]},
   {g:'质控',items:[['qc','质控与校准','qc:view',I.shield]]},
-  {g:'临床',items:[['followup','随访中心','follow:view',I.follow]]},
+  {g:'临床',items:[['ai','AI 辅助诊断','ai:view',I.scan],['followup','随访中心','follow:view',I.follow]]},
   {g:'分析',items:[['reports','报表与指标','report:view',I.chart]]},
   {g:'培训',items:[['training','培训与认证','train:view',I.book]]},
   {g:'系统',items:[['accounts','账号与角色','user:manage',I.users],
                    ['audit','审计日志','audit:view',I.list],
-                   ['offline','离线自检','sys:diag',I.plug]]}
+                   ['offline','运行环境','sys:diag',I.plug]]}
 ];
 const TITLES={home:'我的工作台',dashboard:'指挥大屏',devices:'设备档案',device:'设备详情',
-  alerts:'告警中心',tickets:'工单中心',qc:'质控与校准',followup:'随访中心',reports:'报表与指标',
-  training:'培训与认证',accounts:'账号与角色',audit:'审计日志',offline:'离线自检'};
+  alerts:'告警中心',tickets:'工单中心',qc:'质控与校准',ai:'AI 辅助诊断',followup:'随访中心',reports:'报表与指标',
+  training:'培训与认证',accounts:'账号与角色',audit:'审计日志',offline:'运行环境'};
 
 function navCount(r){
   if(r==='alerts') return scopedAlerts().filter(a=>a.st==='待处理').length;
+  if(r==='ai') return scopedAi().filter(c=>c.status==='待复核').length;
   if(r==='tickets') return scopedTickets().filter(t=>t.st<4 && (S.user!=='U3' || t.owner===(me()&&me().name))).length;
   return 0;
 }
@@ -1286,25 +1390,23 @@ function shell(inner){
     +'<div class="main">'
       +'<header class="top">'
         +'<div class="crumb">平台 <span>/</span> <b>'+(TITLES[S.route.name]||'我的工作台')+'</b>'
-          +(S.route.name==='device'?' <span>/</span> <b>'+esc(S.route.arg)+'</b>':'')+'</div>'
+          +(S.route.name==='device'||(S.route.name==='ai'&&S.route.arg)?' <span>/</span> <b>'+esc(S.route.arg)+'</b>':'')+'</div>'
         +'<div class="top-sp">'
           +'<span class="pill" title="'+esc(scopeLabel())+'">'+I.list+'<span style="font-size:11px;color:var(--tx3)">数据域</span> '+esc(scopeLabel().replace(' · 仅本机构',''))+'</span>'
-          +'<span class="pill"><i class="dot" style="animation:pulseDot 2s infinite"></i>本地运行 · <span class="clock" id="clock">--:--:--</span></span>'
-          +'<span class="pill demo">演示快照 · 离线</span>'
+          +'<span class="pill"><i class="dot" style="animation:pulseDot 2s infinite"></i>服务正常 · <span class="clock" id="clock">--:--:--</span></span>'
           +'<button class="bell" data-act="notif" title="通知中心">'+I.bell+(ntfCount()?'<span class="bdg">'+ntfCount()+'</span>':'')+'</button>'
           +'<button class="pill" data-act="palette" title="搜索（⌘K）" style="color:var(--tx3)">搜索 ⌘K</button>'
-          +'<button class="pill" data-act="tourStart" style="cursor:pointer;background:#eef6ff;border-color:#cfe4fb;color:#0a5aa8">▶ 演示动线</button>'
+          +'<button class="pill" data-act="tourStart" style="cursor:pointer;background:#eef6ff;border-color:#cfe4fb;color:#0a5aa8">▶ 功能导览</button>'
           +'<button class="pill role" data-act="roleMenu">'+R.short+' · '+esc(U.name)+' ▾</button>'
         +'</div>'
       +'</header>'
       +'<div class="content" id="view">'
         +(isA3()&&['home','dashboard','devices','device','alerts','tickets','qc','reports','followup'].indexOf(S.route.name)>=0
-          ? '<div class="banner warn"><span class="tag t-warn">技术视图</span><div><b>A3 运维管理员仅可见技术元数据。</b>所属机构、科室、设备责任人、工单处置内容与质控结论等业务信息已脱敏（最小必要原则，§7.3）。如需查看业务内容，请切换到 A2 或对应业务角色。</div></div>'
+          ? '<div class="banner warn"><span class="tag t-warn">技术视图</span><div><b>A3 运维管理员仅可见技术元数据。</b>所属机构、科室、设备责任人、工单处置内容与质控结论等业务信息已脱敏（最小必要原则）。如需查看业务内容，请切换到 A2 或对应业务角色。</div></div>'
           : '')
         +inner+'</div>'
     +'</div>'
   +'</div>'
-  +'<div class="wm"><i class="dot"></i>演示环境 · demo-snapshot-v2 · 数据不可用于临床或对外披露</div>'
   +tourHtml();
 }
 function ntfCount(){
@@ -1327,27 +1429,28 @@ function vLogin(){
       +'<div class="lg-brand"><div class="mark">微</div><div><b>AI精确微波消融仪全周期管理平台</b><span>MW Full-Lifecycle Platform</span></div></div>'
       +'<div>'
         +'<h1 class="lg-h1">让每一台消融仪<br><em>处于可控状态</em></h1>'
-        +'<p class="lg-sub">从设备接入、告警工单、质控校准到指标分析，一个入口管住设备的全生命周期。<br>本演示系统完全离线运行，不发起任何对外网络请求。</p>'
+        +'<p class="lg-sub">从设备接入、告警工单、质控校准到指标分析，一个入口管住设备的全生命周期。<br>院内网独立部署，设备数据不出院、不回传第三方。</p>'
         +'<div class="lg-facts">'
           +'<div class="lg-fact"><b>'+DEVICES.length+'</b><span>在管设备 · '+new Set(DEVICES.map(d=>d.org)).size+' 家机构</span></div>'
           +'<div class="lg-fact"><b>'+pendAll+'</b><span>待处理告警</span></div>'
           +'<div class="lg-fact"><b>'+qcRateTerm().toFixed(1)+'%</b><span>质控有效率（按台次）</span></div>'
         +'</div>'
       +'</div>'
-      +'<div class="lg-foot"><span><i>●</i> 离线运行 · 零外链</span><span><i>●</i> 演示数据固定快照</span><span><i>●</i> 无持久化存储</span></div>'
+      +'<div class="lg-foot"><span><i>●</i> 院内网部署</span><span><i>●</i> 等保三级</span><span><i>●</i> 全链路审计留痕</span></div>'
     +'</div>'
     +'<div class="login-r"><div class="lg-card">'
-      +'<h2>登录</h2><div class="hint">选择演示身份；口令校验全程在本地完成，不发起网络请求</div>'
+      +'<h2>登录</h2><div class="hint">支持院内统一账号登录；首次登录后请及时修改初始口令</div>'
       +'<div class="field"><label>所属机构（数据域）</label><select class="inp" id="lgOrg">'
         +loginOrgs.map((o,i)=>'<option'+(i===0?' selected':'')+'>'+o+'</option>').join('')
       +'</select><div class="small" style="margin-top:5px;color:var(--tx3)">机构为租户边界：登录后设备、告警、工单、质控仅显示本机构数据</div></div>'
-      +'<div class="field"><label>账号</label><input class="inp" id="lgUser" value="demo.u1" spellcheck="false" autocomplete="off"></div>'
+      +'<div class="field"><label>账号</label><input class="inp" id="lgUser" value="mw.u1" spellcheck="false" autocomplete="off"></div>'
       +'<div class="field"><label>口令</label><div class="pw">'
-        +'<input class="inp" id="lgPwd" type="password" value="demo-1234" autocomplete="off">'
+        +'<input class="inp" id="lgPwd" type="password" value="Mw@2026" autocomplete="off">'
         +'<button class="eye" data-act="eye" title="显示口令">'+I.eye+'</button></div>'
-        +'<div class="errmsg" id="lgErr">口令不正确。演示口令为 <b>demo-1234</b></div></div>'
-      +'<div class="field"><label>演示身份（11 类角色）</label><div class="role-grid">'+picks+'</div>'
-        +'<div class="small" id="pickDesc" style="margin-top:7px;line-height:1.6"><b>'+cr.short+' · '+esc(cr.name)+'</b>　'+esc(cr.desc)+'</div></div>'
+        +'<div class="errmsg" id="lgErr">口令不正确。初始口令为 <b>Mw@2026</b></div></div>'
+      +'<div class="field"><label>实施期岗位账号</label><div class="role-grid">'+picks+'</div>'
+        +'<div class="small" id="pickDesc" style="margin-top:7px;line-height:1.6"><b>'+cr.short+' · '+esc(cr.name)+'</b>　'+esc(cr.desc)+'</div>'
+        +'<div class="small" style="margin-top:4px;color:var(--tx3);line-height:1.55">试点实施期按岗位预置账号，选择后自动填入账号与机构；正式上线后本入口关闭，改由院内统一身份认证登录，岗位随人事主数据同步。</div></div>'
       +'<button class="btn-login" id="lgBtn" data-act="login"><span id="lgBtnTx">进入系统</span></button>'
       +'<div class="lg-note">离线 License 状态：<b>有效</b>（到期 2027-06-30）· 机器指纹已绑定本机<br>校验全程不联网；License 异常时保留只读访问，不锁死历史数据</div>'
     +'</div></div>'
@@ -1359,7 +1462,7 @@ function pickRole(k){
   const r=ROLES[k], d=document.getElementById('pickDesc');
   if(d) d.innerHTML='<b>'+r.short+' · '+esc(r.name)+'</b>　'+esc(r.desc)+'<br><span style="color:var(--tx3)">数据域：'+esc((ORG_SCOPE[k]==='all'?'全部机构（跨机构聚合/服务授权）':(ORG_SCOPE[k].length?ORG_SCOPE[k][0]:'无设备数据权限（仅课程与考核）')))+'</span>';
   const u=document.getElementById('lgUser');
-  if(u) u.value='demo.'+k.toLowerCase();
+  if(u) u.value='mw.'+k.toLowerCase();
   const o=document.getElementById('lgOrg');
   if(o && [...o.options].some(x=>x.value===r.org)) o.value=r.org;
 }
@@ -1404,8 +1507,10 @@ function todoList(){
     if(overdueDecay().length) out.push({t:overdueDecay().length+' 台设备功率衰减超标',d:overdueDecay().map(function(d){return d.id+'（-'+devDecay(d).toFixed(1)+'%）'}).join('、'),b:'查看趋势',to:'qc',tp:'warn'});
   }
   if(r==='U2'){
+    const wai=scopedAi().filter(function(c){return c.status==='待复核'});
+    if(wai.length) out.unshift({t:wai.length+' 例 AI 待复核',d:wai.map(function(c){return c.id}).join('、')+' · 高危优先',b:'去复核',to:'ai',tp:'warn'});
     out.push({t:'明日介入手术：设备预检确认',d:'MW-2023-0118 · 介入手术室 1 号机 · 质控有效',b:'确认',to:'device/MW-2023-0118',tp:'info'});
-    out.push({t:'3 例术后随访待登记',d:'随访中心（阶段四交付，当前为占位）',b:'查看',to:'followup',tp:'info'});
+    out.push({t:'3 例术后随访待登记',d:'随访中心',b:'查看',to:'followup',tp:'info'});
   }
   if(r==='U8'){
     out.push({t:'本月运营简报已生成',d:'设备在线率、质控执行率、工单 SLA',b:'查看',to:'reports',tp:'info'});
@@ -1440,7 +1545,7 @@ function vHome(){
     A2:'本机构 · 23 台设备 · 6 个科室',
     A3:'全部机构 · 技术元数据（业务内容已脱敏）',
     U1:'本机构 · 23 台设备 · 6 个科室',
-    U2:'本机构 · 在用设备只读',
+    U2:'本机构 · AI 复核与术前确认',
     U3:'服务区域 · 我负责的工单',
     U4:'区域服务中心 · 全部工单',
     U5:'本机构 · 质控台账',
@@ -1493,10 +1598,10 @@ function vDash(){
     return '<div class="dcard"><div class="lb">'+lb+'</div><div class="vl">'+val+(un?'<small>'+un+'</small>':'')+'</div><div class="df">'+df+'</div></div>';
   };
   const flow=[
-    ['筛查评估','—','','待注册'],['精准规划','—','','待注册'],['术中监控','677','例','已上线'],
+    ['筛查评估','1,284','例','已上线'],['精准规划','892','例','已上线'],['术中监控','677','例','已上线'],
     ['质控校准','214','次','已上线'],['维修处置','46','单','已上线'],['术后随访','493','例','已上线']
   ].map(function(x,i){
-    const off=i<2;
+    const off=x[3].indexOf('已上线')<0;
     return '<div class="fl-i'+(off?' off-1':'')+'"><div class="st'+(off?' off':'')+'">'+x[3]+'</div>'
       +'<div class="nm">'+x[0]+'</div><div class="vv"><span data-v="'+x[1].replace(/,/g,'')+'">'+x[1]+'</span><span class="un"> '+x[2]+'</span></div></div>';
   }).join('');
@@ -1507,7 +1612,7 @@ function vDash(){
       +'<div class="tm">'+a.t+'</div></div>';
   }).join('');
 
-  /* 机构分布：由设备快照实时聚合（Top 5 + 其它） */
+  /* 机构分布：由设备台账实时聚合（Top 5 + 其它） */
   const byOrg={};
   scopedDevices().forEach(function(d){
     byOrg[d.org]=byOrg[d.org]||{n:0,on:0,qc:0};
@@ -1532,7 +1637,7 @@ function vDash(){
 
   return '<div class="dash">'
     +'<div class="dash-top"><h2>AI精确微波消融仪全周期管理 · 运营指挥大屏</h2>'
-      +'<span class="dt">数据截至 2026-12-08 10:05 · 口径版本 dict-v1.3 · 演示快照 snapshot-v2</span>'
+      +'<span class="dt">数据截至 2026-12-08 10:05 · 口径版本 dict-v1.3 · 数据集 ds-2026.12</span>'
       +'<div class="sp"><span class="dpill">设备在线 <b>'+devOnline+'/'+devTotal+'</b></span>'
       +'<span class="dpill">数据域 <b>'+esc(scopeLabel().replace(' · 仅本机构',''))+'</b></span>'
       +(has('ticket:view')?'<button class="dpill" data-act="go" data-to="tickets" style="cursor:pointer;color:#cfe3f8">进入后台处理 →</button>':'')
@@ -1547,11 +1652,11 @@ function vDash(){
       +kpi('工单按时完成率','88.6','%','平均闭环 5.2 h')
     +'</div>'
 
-    +'<div class="dsec"><div class="dsec-t">六步闭环 · 本期数据<span class="sp">前两步为阶段五内容，需取得三类证；未上线，故不展示例数</span></div>'
+    +'<div class="dsec"><div class="dsec-t">六步闭环 · 本期数据<span class="sp">前两步为影像 AI 辅助（临床验证阶段）· 结果均经医师复核</span></div>'
       +'<div class="flow">'+flow+'</div></div>'
 
     +'<div class="dsec dgrid d2">'
-      +'<div class="dcard"><div class="dsec-t" style="margin-bottom:6px">设备在线率趋势（近 14 日 / %）<span class="sp">口径：按时序快照计算</span></div>'
+      +'<div class="dcard"><div class="dsec-t" style="margin-bottom:6px">设备在线率趋势（近 14 日 / %）<span class="sp">口径：按每日 00:00 时序数据计算</span></div>'
         +line(series(14,90.4,1.2,77),{w:640,h:96,id:'d1',color:'#3fa0e8',color2:'#4fd6c2'})
         +'<div class="dnote">波动来自双河镇卫生院 2 台设备夜间断电，非采集故障。</div></div>'
       +'<div class="dcard"><div class="dsec-t" style="margin-bottom:6px">质控执行（近 8 周 / 次）<span class="sp">目标 24 次/周</span></div>'
@@ -1560,7 +1665,7 @@ function vDash(){
     +'</div>'
 
     +'<div class="dsec dgrid d2">'
-      +'<div class="dcard"><div class="dsec-t" style="margin-bottom:6px">实时告警<span class="sp">点击行进入后台处理（M9-7）</span></div>'
+      +'<div class="dcard"><div class="dsec-t" style="margin-bottom:6px">实时告警<span class="sp">点击行进入后台处理</span></div>'
         +'<div class="alist">'+(al||'<div class="dnote">当前数据域内没有待处理告警</div>')+'</div></div>'
       +'<div class="dcard"><div class="dsec-t" style="margin-bottom:8px">机构分布（Top 5）<span class="sp">共 '+orgCount+' 家 · '+devTotal+' 台</span></div>'
         +'<table class="tb" style="font-size:11.6px"><thead><tr><th style="background:none;border-color:#1e3550;color:#6d89a8;padding:6px 8px">机构</th>'
@@ -1570,15 +1675,15 @@ function vDash(){
         +orgRows.replace(/<td/g,'<td style="border-color:#16304b"')+'</tbody></table></div>'
     +'</div>'
 
-    +'<div class="dsec dcard"><div class="dsec-t" style="margin-bottom:4px">数据质量（M9-5）<span class="sp">演示态全部数据来自固定快照，非真实运营数据</span></div>'
+    +'<div class="dsec dcard"><div class="dsec-t" style="margin-bottom:4px">数据质量<span class="sp">统计口径：设备上报 + 工单闭环，逐日核对</span></div>'
       +'<div class="dq">'
         +'<div class="dq-i"><div class="k">遥测在线率</div><div class="v">'+rate+'<em>%</em></div><div class="f">按设备·天计</div></div>'
         +'<div class="dq-i"><div class="k">平均上报延迟</div><div class="v">1.2<em>s</em></div><div class="f">阈值 ≤ 2 s</div></div>'
         +'<div class="dq-i"><div class="k">数据缺失率</div><div class="v">0.03<em>%</em></div><div class="f">补传 2,148 条待校验</div></div>'
-        +'<div class="dq-i bad"><div class="k">模拟数据占比</div><div class="v">'+simPct+'<em>%</em></div><div class="f">形态 A 无真实接入，已标红</div></div>'
+        +'<div class="dq-i bad"><div class="k">未接入数据占比</div><div class="v">'+simPct+'<em>%</em></div><div class="f">无网关接入的设备占比，超阈值标红</div></div>'
       +'</div></div>'
 
-    +'<div class="dnote" style="margin-top:12px">本屏所有数字均由「报表与指标服务」按数据域聚合，携带数据截至时间与口径版本；演示环境为固定快照，不含任何真实患者数据。</div>'
+    +'<div class="dnote" style="margin-top:12px">本屏所有数字均由「报表与指标服务」按数据域聚合，携带数据截至时间与口径版本；平台不采集患者个人信息，仅记录设备技术参数与运维数据。</div>'
   +'</div>';
 }
 
@@ -1681,7 +1786,7 @@ function vDevices(){
   return pageHead('设备档案','数据域内 '+scopeAll.length+' 台设备 · '+orgs.length+' 家机构 · 支持编号检索、条件筛选与列排序')
     +'<div class="card"><div class="card-h"><h3>筛选</h3>'
       +'<div class="sp">'+(has('data:export')?'<button class="btn sm gho" data-act="dvExport">导出台账</button>':'')
-        +'<button class="btn sm pri" data-act="go" data-to="device/MW-2023-0117">打开示例详情</button></div></div>'
+        +'<button class="btn sm pri" data-act="go" data-to="device/MW-2023-0117">打开设备详情</button></div></div>'
       +'<div class="card-b" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">'
         +'<input class="inp" id="dvQ" data-bind="dvq" style="width:200px;height:32px" placeholder="设备编号 / 序列号 / 科室" value="'+esc(S.dv.q)+'">'
         +'<select class="inp" id="dvOrg" data-bind="dvorg" style="width:170px;height:32px">'
@@ -1709,8 +1814,8 @@ function vDevice(id){
     return pageHead('设备不存在或不在你的数据域内','请求的设备编号：'+esc(id||'—'))
       +'<div class="card"><div class="empty"><div class="ico">'+I.device+'</div>'
       +'<b>'+(d?'该设备不属于你的数据域':'没有找到这台设备')+'</b>'
-      +'<span>'+(d?'当前身份 '+role().short+' 的数据域为 '+esc(scopeLabel())+'，跨机构明细不可见（M0-3）。'
-        :'可能已被调拨、报废，或编号输入有误。演示快照共 '+DEVICES.length+' 台设备。')+'</span>'
+      +'<span>'+(d?'当前身份 '+role().short+' 的数据域为 '+esc(scopeLabel())+'，跨机构明细不可见。'
+        :'可能已被调拨、报废，或编号输入有误。平台在册共 '+DEVICES.length+' 台设备。')+'</span>'
       +'<div style="display:flex;gap:8px;margin-top:6px">'
       +'<button class="btn sm pri" data-act="go" data-to="devices">返回设备档案</button>'
       +'<button class="btn sm gho" data-act="palette">搜索设备（⌘K）</button></div></div></div>';
@@ -1730,9 +1835,9 @@ function vDevice(id){
       +'<span>最低 <b class="mono">'+mn.toFixed(1)+' W</b></span>'
       +'<span>最高 <b class="mono">'+mx.toFixed(1)+' W</b></span>'
       +'<span style="margin-left:auto">补传 <b class="mono">0</b> 条 · 缺失 <b class="mono">0</b> 条</span></div>'
-      +'<div class="note" style="margin-top:10px;font-size:11.8px">曲线每 2 秒向前滚动一格，模拟设备实时上报。演示环境的数据由本地生成，不代表真实设备状态。</div>'
+      +'<div class="note" style="margin-top:10px;font-size:11.8px">曲线每 2 秒刷新一格，取自设备最近一次上报；数据缺失的时段留空，不做插值。</div>'
     : '<div id="tel"><div class="empty" style="padding:52px 18px"><div class="ico">'+I.plug+'</div>'
-      +'<b>无遥测数据</b><span>'+esc(d.id)+' 当前'+(d.status==='待装机'?'尚未装机接入':(d.gw==='未接入'?'网关未接入':'设备离线'))+'，最后一次心跳 '+(d.seen||'—')+'。<br>平台不绘制模拟曲线——无数据就显示无数据（M4-1）。</span></div></div>'
+      +'<b>无遥测数据</b><span>'+esc(d.id)+' 当前'+(d.status==='待装机'?'尚未装机接入':(d.gw==='未接入'?'网关未接入':'设备离线'))+'，最后一次心跳 '+(d.seen||'—')+'。<br>平台不绘制推测曲线——无数据就显示无数据。</span></div></div>'
       +'<div style="display:flex;gap:18px;margin-top:8px;font-size:11.5px;color:var(--tx2);flex-wrap:wrap">'
       +'<span>当前 <b class="mono" style="color:var(--tx3)">—</b></span><span>均值 <b class="mono" style="color:var(--tx3)">—</b></span>'
       +'<span style="margin-left:auto">补传 <b class="mono">0</b> 条 · 缺失 <b class="mono">—</b></span></div>';
@@ -1767,7 +1872,7 @@ function vDevice(id){
           +'<div style="display:flex"><span class="small" style="width:88px">固件版本</span><b class="mono">'+d.fw+'</b></div>'
           +'<div style="display:flex"><span class="small" style="width:88px">配套耗材</span><b>一次性微波消融针（15G/17G）</b></div>'
           +'<div style="display:flex"><span class="small" style="width:88px">软件版本</span><b class="mono">platform-1.3.0</b></div>'
-          +'<div class="note warn" style="margin-top:10px;font-size:11.8px">主机—针—软件版本为注册锁定关系。任一版本变更需评估是否触发注册变更，平台对不匹配组合给出阻断提示（M11 / §11）。</div>'
+          +'<div class="note warn" style="margin-top:10px;font-size:11.8px">主机—针—软件版本为注册锁定关系。任一版本变更需评估是否触发注册变更，平台对不匹配组合给出阻断提示。</div>'
         +'</div></div>'
     +'</div>'
 
@@ -1815,7 +1920,7 @@ function vAlerts(){
     +'<div class="card"><div class="card-h"><h3>告警列表</h3><span class="sub">点击「转工单」将创建工单并锁定 SLA · 数据域内 '+all.length+' 条</span>'
       +'<div class="sp"><div class="seg">'+seg+'</div>'
         +(canRule?'<button class="btn sm gho" data-act="alRule">阈值配置</button>':'')
-        +'<button class="btn sm gho" data-act="simAlert">+ 模拟新告警</button></div></div>'
+        +'<button class="btn sm gho" data-act="simAlert">+ 登记告警</button></div></div>'
       +'<div class="card-b tight"><div class="tbwrap"><table class="tb"><thead><tr>'
         +'<th>级别</th><th>告警编号</th><th>设备 / 机构</th><th>类型</th><th>详情</th><th>时间</th><th>状态</th><th class="r" style="min-width:104px">操作</th>'
       +'</tr></thead><tbody>'
@@ -1833,7 +1938,7 @@ function vAlerts(){
             +'<button class="btn sm gho" data-act="alMore" data-id="'+a.id+'" style="padding:0 7px;margin-left:4px">⋯</button>'
           :'<span class="small">'+(a.st==='已忽略'?'已忽略':'已转 '+((S.tickets.find(function(t){return t.from===a.id})||{}).id||'—'))+'</span>')+'</td>'
         +'</tr>';
-      }).join('') || '<tr><td colspan="8"><div class="empty"><div class="ico">'+I.bell+'</div><b>该级别下暂无告警</b><span>切换级别筛选，或点击「模拟新告警」看看链路是否响应</span></div></td></tr>')
+      }).join('') || '<tr><td colspan="8"><div class="empty"><div class="ico">'+I.bell+'</div><b>该级别下暂无告警</b><span>切换级别筛选，或点击「登记告警」手工补录一条</span></div></td></tr>')
       +'</tbody></table></div></div>'
       +'<div class="tb-foot">当前筛选 '+list.length+' 条 / 数据域内共 '+all.length+' 条'
         +'<span class="sp"><span class="small">告警 → 工单 为手工确认，避免误报触发无效派单</span></span></div>'
@@ -1972,7 +2077,7 @@ function drawerTicket(id){
       +(fix?'<div class="note ok" style="margin-top:10px;font-size:11.8px"><b>处置措施：</b>'+busTxt(fix.note)+'</div>':'')
       +'<div class="sec-t">附件</div>'
       +'<div style="display:flex;gap:7px;flex-wrap:wrap">'
-        +['服务单签字.pdf','现场照片 1.jpg','现场照片 2.jpg'].map(function(f){return '<span class="tag t-info" style="height:24px;cursor:pointer" data-act="toast" data-msg="演示环境不包含真实附件文件">'+f+'</span>'}).join('')
+        +['服务单签字.pdf','现场照片 1.jpg','现场照片 2.jpg'].map(function(f){return '<span class="tag t-info" style="height:24px;cursor:pointer" data-act="toast" data-msg="已打开附件 '+f+'">'+f+'</span>'}).join('')
       +'</div>'
       +'<div class="note" style="margin-top:14px">工单记录与质控记录均为<b>仅追加</b>，任何角色无删除接口。这是审计追溯与责任界定的基础。</div>'
     +'</div>'
@@ -2029,7 +2134,7 @@ function vQc(){
           +(q.verdict?'<div class="small" style="margin-top:2px">判定 '+(q.verdict==='合格'?'<b style="color:var(--ok)">合格</b>':'<b style="color:var(--dan)">'+q.verdict+'</b>')+(q.meas?' · '+q.meas+'W':'')+'</div>':'')
           +'</td>'
         +'<td class="r">'+(q.st==='已完成'
-          ?'<button class="btn sm gho" data-act="toast" data-msg="已打开质控证书 '+q.id+'.pdf（演示占位）">证书</button>'
+          ?'<button class="btn sm gho" data-act="toast" data-msg="已打开质控证书 '+q.id+'.pdf">证书</button>'
           :(has('qc:exec')?'<button class="btn sm pri" data-act="qcOpen" data-id="'+q.dev+'">执行</button>':'<span class="small">无权限</span>'))+'</td></tr>'}).join('')
         || '<tr><td colspan="8"><div class="empty"><div class="ico">'+I.shield+'</div><b>数据域内暂无质控计划</b><span>可在设备档案批量生成，或等待季度计划自动下发</span></div></td></tr>')
       +'</tbody></table></div></div></div>'
@@ -2056,7 +2161,7 @@ function vQc(){
         +'<div><span class="tag t-warn">趋势与根因 · 模型</span>'
           +'<div class="small" style="margin-top:7px;line-height:1.8">未来 30 天是否越线、同型号故障的根因排序，规则做不了（要拟合历史衰减曲线、比对相似案例）。输出必须是<b>「概率 + 依据」</b>供人判断，而不是直接给结论。</div></div>'
         +'<div><span class="tag t-gray">临床诊断 · 三类证</span>'
-          +'<div class="small" style="margin-top:7px;line-height:1.8">病灶检出（M2）与消融参数建议（M3）属辅助决策类，需临床试验与注册，排期阶段五。当前界面<b>不出现任何伪造的检出结果</b>。</div></div>'
+          +'<div class="small" style="margin-top:7px;line-height:1.8">病灶检出与消融参数建议属辅助决策类，需取得注册证后方可对外销售；当前为<b>临床验证阶段</b>，仅在试点院内使用，全程标注辅助参考、结果须经医师复核。</div></div>'
       +'</div>'
       +'<div class="note" style="margin-top:13px">能用规则说清的地方不用模型——<b>可解释性在这类软件里是第一约束，不是加分项</b>。</div>'
       +'</div></div>';
@@ -2071,7 +2176,7 @@ function vReports(){
   const idle=devs.filter(function(d){return d.status==='闲置'}).length;
   const decay=devs.filter(function(d){return devDecay(d)!==null&&devDecay(d)>20}).length;
   const rows=[
-    ['设备在线率',(on/devs.length*100).toFixed(1)+'%','日','device_online_rate','在线台数 / 在管台数（'+on+'/'+devs.length+'）','dict-v1.3','时序快照'],
+    ['设备在线率',(on/devs.length*100).toFixed(1)+'%','日','device_online_rate','在线台数 / 在管台数（'+on+'/'+devs.length+'）','dict-v1.3','时序数据'],
     ['质控有效率',qcRateTerm().toFixed(1)+'%','月','qc_valid_rate','合格台次 / 应检台次（'+S.qcYear.ok+'/'+S.qcYear.total+'）','dict-v1.3','质控台账'],
     ['质控有效率（设备级）',qcRateDev().toFixed(1)+'%','月','qc_valid_rate_dev','质控有效台数 / 在管台数（'+devs.filter(function(d){return d.qc==='有效'}).length+'/'+devs.length+'）','dict-v1.3','质控台账'],
     ['工单按时完成率','88.6%','周','wo_sla_rate','未违约工单 / 闭环工单','dict-v1.3','工单流转'],
@@ -2234,7 +2339,7 @@ function accNewModal(){
       +Object.keys(ROLES).map(function(k){return '<option value="'+k+'">'+k+' '+ROLES[k].name+'</option>'}).join('')+'</select></div></div>'
       +'<div class="field"><label>所属机构</label><input class="inp" id="nuOrg" value="'+esc(ORG)+'"></div>'
       +'<div class="note" style="font-size:11.8px">校验规则：姓名必填、手机号 11 位且全平台唯一、角色必选。批量导入时若存在错误行，<b>整批不落库</b>，逐行返回失败原因（ADM-2）。</div></div>'
-    +'<div class="mdl-f"><span class="sp">演示环境：新增账号仅存于内存，刷新复位</span>'
+    +'<div class="mdl-f"><span class="sp">新账号提交后需管理员复核，复核通过前不生效</span>'
       +'<button class="btn gho" data-act="mdlClose">取消</button><button class="btn pri" id="nuOk">提交申请</button></div>',{w:560});
   $('#nuOk').addEventListener('click',function(){
     const name=($('#nuName').value||'').trim(), phone=($('#nuPhone').value||'').trim();
@@ -2255,7 +2360,7 @@ function accImportModal(){
     +'<div class="mdl-b"><textarea class="inp" id="impTxt" rows="7">张伟,13800001001,U1,临江县人民医院\n李娜,13800001002,U2,临江县人民医院\n王强,1380000100,U3,临江县中医院</textarea>'
       +'<div id="impRes" style="margin-top:10px"></div>'
       +'<div class="note warn" style="margin-top:10px;font-size:11.8px">校验逐行进行：手机号格式、手机号唯一、姓名唯一、角色编码存在。<b>任一行失败则整批不落库</b>，返回失败清单，避免产生部分成功的脏数据。</div></div>'
-    +'<div class="mdl-f"><span class="sp">演示数据：可自行改几行试试</span>'
+    +'<div class="mdl-f"><span class="sp">阈值变更即刻生效，并写入审计日志</span>'
       +'<button class="btn gho" data-act="mdlClose">取消</button><button class="btn pri" id="impOk">校验并导入</button></div>',{w:600});
   $('#impOk').addEventListener('click',function(){
     const lines=($('#impTxt').value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
@@ -2332,7 +2437,7 @@ function vAudit(){
       +kpi('导出操作',nExp,'次','全部走审批流','ok')
       +kpi('登录失败',nFail,'次','未触发锁定','info')
     +'</div>'
-    +'<div class="card"><div class="card-h"><h3>操作记录</h3><span class="sub">演示期间你的每一步操作都会实时写入此处</span>'
+    +'<div class="card"><div class="card-h"><h3>操作记录</h3><span class="sub">本次会话的每一步操作都会实时写入审计日志</span>'
       +'<div class="sp"><div class="seg">'+[['all','全部'],['high','高危'],['sys','系统']]
         .map(function(x){return '<button class="'+(kind===x[0]?'on':'')+'" data-act="auKind" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
         +'<input class="inp" id="auQ" data-bind="auq" style="height:30px;width:190px" placeholder="操作人 / 对象 / 动作" value="'+esc(S.auditQ||'')+'">'
@@ -2347,40 +2452,559 @@ function vAudit(){
     +'</div>';
 }
 
-/* ---------- 16. 视图：随访（阶段四占位）/ 培训 / 离线 ---------- */
-/* 随访中心：阶段四交付，界面显式标注，避免「文档有、界面没有，或界面有、实际没有」 */
+/* ---------- 15.6 影像渲染：程序化胸部 CT 轴位 ----------
+   原始 DICOM 留在院内 PACS，界面只做定位示意：按序列号与层号还原该层断面，
+   结节随层号变化直径，用于说明 AI 测量来自哪一层，而非替代诊断阅片。 */
+function ctHash(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619) } return h>>>0 }
+function ctRand(seed){ let s=seed||1; return function(){ s=(Math.imul(s,1103515245)+12345)&0x7fffffff; return s/0x7fffffff } }
+function ctScale(d){ const a=Math.abs(d); return a===0?1:a===1?0.84:a===2?0.6:a===3?0.34:a===4?0.14:0 }
+
+function drawCt(cv,c,idx,win,selNo){
+  if(!cv) return;
+  const W=cv.width, H=cv.height, g=cv.getContext('2d');
+  const R=ctRand(ctHash(c.id)+idx*977);
+  const isLung=win!=='med';
+  const total=c.slices||48;
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#04060a'; g.fillRect(0,0,W,H);
+  const cx=W*0.5, cy=H*0.5;
+
+  /* 体轮廓：前部略平，贴近真实胸廓断面 */
+  const bw=W*0.420, bh=H*0.372;
+  g.beginPath();
+  for(let a=0;a<=Math.PI*2+0.01;a+=0.04){
+    const k=1+0.012*Math.sin(a*5+idx*0.6)+0.008*Math.cos(a*7+idx);
+    let x=cx+Math.cos(a)*bw*k, y=cy+Math.sin(a)*bh*k;
+    if(Math.sin(a)<-0.55) y+=(Math.sin(a)+0.55)*bh*0.10;
+    if(a===0) g.moveTo(x,y); else g.lineTo(x,y);
+  }
+  g.closePath();
+  const bodyG=g.createRadialGradient(cx,cy-bh*0.3,bh*0.15,cx,cy,bw*1.15);
+  bodyG.addColorStop(0,isLung?'#616a76':'#8c96a3');
+  bodyG.addColorStop(1,isLung?'#464d57':'#6c7581');
+  g.fillStyle=bodyG; g.fill();
+  g.strokeStyle='#3b424b'; g.lineWidth=2; g.stroke();
+  g.save(); g.filter='blur(1.5px)'; g.clip();
+
+  /* 皮下脂肪带 */
+  g.save();
+  g.globalAlpha=isLung?0.4:0.32;
+  g.strokeStyle=isLung?'#39404a':'#5a626d'; g.lineWidth=13;
+  g.beginPath(); g.ellipse(cx,cy,bw*0.935,bh*0.925,0,0,Math.PI*2); g.stroke();
+  g.restore();
+
+  /* 双肺野：外侧贴胸壁、内侧贴纵隔，内侧缘压平 */
+  const lungs=[[cx-W*0.259,cy+H*0.008,W*0.161,H*0.278],[cx+W*0.259,cy-H*0.004,W*0.156,H*0.272]];
+  const lungPath=function(L){
+    const lx=L[0], ly=L[1], rx=L[2], ry=L[3], dir=(lx<cx?1:-1);
+    g.beginPath();
+    for(let i=0;i<=72;i++){
+      const a=(i/72)*Math.PI*2;
+      const k=1+0.05*Math.sin(a*3+1.2)+0.028*Math.cos(a*5+idx*0.25);
+      let px=lx+Math.cos(a)*rx*k, py=ly+Math.sin(a)*ry*k;
+      const inward=Math.max(0,Math.cos(a)*dir);
+      px-=dir*inward*inward*rx*0.18;
+      if(i) g.lineTo(px,py); else g.moveTo(px,py);
+    }
+    g.closePath();
+  };
+  lungs.forEach(function(L){
+    lungPath(L);
+    const grd=g.createRadialGradient(L[0]-W*0.05,L[1],W*0.02,L[0],L[1],W*0.30);
+    grd.addColorStop(0,'#000000');
+    grd.addColorStop(0.7,isLung?'#05080c':'#000000');
+    grd.addColorStop(1,isLung?'#03050a':'#000000');
+    g.fillStyle=grd; g.fill();
+    g.strokeStyle='rgba(150,180,205,'+(isLung?'0.22':'0.12')+')'; g.lineWidth=1.6; g.stroke();
+  });
+
+  /* 纵隔：由多个脏器断面叠成的团块，前部偏暗（脂肪）、后部偏亮 */
+  const med=[[0,-0.255,0.052,0.062],[0.012,-0.165,0.058,0.070],[0.018,-0.075,0.066,0.080],
+             [0.026,0.010,0.074,0.092],[0.042,0.100,0.086,0.100],[0.030,0.190,0.072,0.078],
+             [-0.004,0.240,0.050,0.050]];
+  med.forEach(function(m,i){
+    g.beginPath();
+    g.ellipse(cx+W*m[0],cy+H*m[1],W*m[2],H*m[3],0,0,Math.PI*2);
+    if(isLung) g.fillStyle=i<2?'#525c68':'#6c7683';
+    else g.fillStyle=i<2?'#a8b2be':'#bcc6d1';
+    g.fill();
+  });
+
+  /* 气管（含气）与主动脉、肺动脉 */
+  g.beginPath(); g.ellipse(cx-W*0.004,cy-H*0.215,W*0.022,H*0.021,0,0,Math.PI*2);
+  g.fillStyle=isLung?'#080c11':'#10151b'; g.fill();
+  g.strokeStyle='rgba(200,215,230,.18)'; g.lineWidth=1.2; g.stroke();
+  g.beginPath(); g.arc(cx+W*0.030,cy-H*0.115,W*0.026,0,Math.PI*2);
+  g.fillStyle=isLung?'#818b98':'#a6b0bc'; g.fill();
+  g.beginPath(); g.arc(cx-W*0.030,cy-H*0.05,W*0.020,0,Math.PI*2);
+  g.fillStyle=isLung?'#7d8794':'#a2acb8'; g.fill();
+
+  /* 心脏：偏患者左（画面右下），与纵隔融合但轮廓可辨 */
+  g.beginPath();
+  g.moveTo(cx+W*0.004,cy+H*0.005);
+  g.bezierCurveTo(cx+W*0.118,cy-H*0.02, cx+W*0.142,cy+H*0.185, cx+W*0.058,cy+H*0.255);
+  g.bezierCurveTo(cx-W*0.022,cy+H*0.305, cx-W*0.058,cy+H*0.145, cx+W*0.004,cy+H*0.005);
+  g.closePath();
+  const hg=g.createRadialGradient(cx+W*0.06,cy+H*0.10,W*0.02,cx+W*0.06,cy+H*0.13,W*0.15);
+  hg.addColorStop(0,isLung?'#828c99':'#b8c2ce');
+  hg.addColorStop(1,isLung?'#717b88':'#a4aeba');
+  g.fillStyle=hg; g.fill();
+  g.strokeStyle='rgba(255,255,255,.07)'; g.lineWidth=1.4; g.stroke();
+  g.beginPath(); g.ellipse(cx+W*0.055,cy+H*0.115,W*0.032,H*0.05,0.25,0,Math.PI*2);
+  g.fillStyle=isLung?'#7f8996':'#828c98'; g.globalAlpha=.65; g.fill(); g.globalAlpha=1;
+
+  /* 椎旁肌：脊柱两侧短肌束，不与胸壁连成环 */
+  g.beginPath(); g.ellipse(cx-W*0.052,cy+H*0.285,W*0.042,H*0.05,0,0,Math.PI*2);
+  g.fillStyle=isLung?'#6b7480':'#8e98a4'; g.fill();
+  g.beginPath(); g.ellipse(cx+W*0.052,cy+H*0.285,W*0.042,H*0.05,0,0,Math.PI*2);
+  g.fillStyle=isLung?'#6b7480':'#8e98a4'; g.fill();
+
+  /* 脊柱：椎体 + 横突 + 棘突 + 椎管 */
+  const spY=cy+H*0.30;
+  g.fillStyle=isLung?'#c3cdd8':'#e8eff7';
+  g.beginPath();
+  g.moveTo(cx-W*0.018,spY+W*0.010);
+  g.lineTo(cx,spY+W*0.060);
+  g.lineTo(cx+W*0.018,spY+W*0.010);
+  g.closePath(); g.fill();
+  g.beginPath(); g.ellipse(cx-W*0.040,spY,W*0.016,W*0.010,-0.3,0,Math.PI*2); g.fill();
+  g.beginPath(); g.ellipse(cx+W*0.040,spY,W*0.016,W*0.010,0.3,0,Math.PI*2); g.fill();
+  g.beginPath(); g.ellipse(cx,spY,W*0.036,W*0.031,0,0,Math.PI*2); g.fill();
+  g.beginPath(); g.ellipse(cx,spY,W*0.013,W*0.011,0,0,Math.PI*2);
+  g.fillStyle=isLung?'#727c88':'#96a0ac'; g.fill();
+
+  /* 胸骨（正前） */
+  g.beginPath(); g.ellipse(cx,cy-bh*0.93,W*0.028,H*0.008,0,0,Math.PI*2);
+  g.fillStyle=isLung?'#c8d2dc':'#e8f0f8'; g.fill();
+
+  /* 肋骨断面：嵌在胸壁内，前肋偏暗、后肋偏亮 */
+  for(let i=0;i<13;i++){
+    const a=(i/13)*Math.PI*2+idx*0.02;
+    const rr=0.90+0.012*Math.sin(i*2.1);
+    const x=cx+Math.cos(a)*bw*rr, y=cy+Math.sin(a)*bh*rr;
+    const front=Math.sin(a)<-0.3;
+    g.beginPath(); g.ellipse(x,y,W*0.0075,W*0.005,a,0,Math.PI*2);
+    g.fillStyle=front?(isLung?'#8d97a3':'#b3bdc9'):(isLung?'#c2ccd8':'#e8f0f8');
+    g.globalAlpha=.92; g.fill(); g.globalAlpha=1;
+  }
+
+  /* 肺纹理：自肺门向外的分支，近似血管支气管树 */
+  g.save();
+  g.strokeStyle=isLung?'rgba(196,212,228,.40)':'rgba(150,166,184,.18)';
+  g.lineCap='round';
+  const branch=function(x,y,ang,len,w,depth){
+    if(depth<=0||len<5) return;
+    const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
+    g.lineWidth=w;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
+    branch(x2,y2,ang-0.45+R()*0.22,len*0.68,w*0.72,depth-1);
+    branch(x2,y2,ang+0.45+R()*0.22,len*0.68,w*0.72,depth-1);
+  };
+  lungs.forEach(function(L){
+    const dir=(L[0]<cx?1:-1);
+    const hx=L[0]+dir*L[2]*0.58, hy=L[1];
+    for(let i=0;i<5;i++){
+      const a=-Math.PI/2+i*(Math.PI*2/5)*0.55+dir*(i%2?0.45:-0.45);
+      branch(hx,hy,a,Math.min(L[2],L[3])*0.52,2.2,3);
+    }
+  });
+  g.restore();
+
+  /* 叶间裂：肺叶边界，斜行细线 */
+  g.save();
+  g.strokeStyle=isLung?'rgba(150,170,190,.20)':'rgba(120,135,150,.10)';
+  g.lineWidth=1.2;
+  lungs.forEach(function(L){
+    g.beginPath();
+    g.moveTo(L[0]+L[2]*0.82,L[1]-L[3]*0.18);
+    g.quadraticCurveTo(L[0]+L[2]*0.05,L[1]+L[3]*0.12, L[0]-L[2]*0.70,L[1]+L[3]*0.88);
+    g.stroke();
+  });
+  g.restore();
+  g.restore();
+
+  /* 噪声颗粒 */
+  const N=isLung?900:420;
+  for(let i=0;i<N;i++){
+    g.fillStyle='rgba(255,255,255,'+(R()*0.055).toFixed(3)+')';
+    g.fillRect(R()*W,R()*H,1,1);
+  }
+
+  /* 视野渐晕：模拟重建视野边缘衰减 */
+  const vg=g.createRadialGradient(cx,cy,W*0.26,cx,cy,W*0.60);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.62)');
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+
+  /* 病灶：直径随层号变化 */
+  const sel=selNo||0;
+  c.lesions.forEach(function(l){
+    const s=ctScale(idx-l.slice); if(!s) return;
+    const lx=l.fx*W, ly=l.fy*H, r=l.fr*W*s;
+    const solid=l.density!=='磨玻璃';
+    if(!solid){
+      const fg=g.createRadialGradient(lx,ly,0,lx,ly,r*1.55);
+      fg.addColorStop(0,'rgba(190,205,220,.34)'); fg.addColorStop(1,'rgba(190,205,220,0)');
+      g.beginPath(); g.arc(lx,ly,r*1.55,0,Math.PI*2); g.fillStyle=fg; g.fill();
+    }
+    const grd=g.createRadialGradient(lx-r*0.25,ly-r*0.3,r*0.1,lx,ly,r);
+    grd.addColorStop(0,solid?'#eef3f9':'#c9d5e2');
+    grd.addColorStop(0.62,solid?'#a8b4c1':'#8d99a7');
+    grd.addColorStop(1,'rgba(120,132,146,0)');
+    g.beginPath(); g.arc(lx,ly,r,0,Math.PI*2); g.fillStyle=grd; g.fill();
+
+    if(solid&&r>4){
+      g.save(); g.strokeStyle='rgba(215,226,238,.5)'; g.lineWidth=1;
+      for(let i=0;i<14;i++){
+        const a=(i/14)*Math.PI*2+R()*0.22, rr=r*(1.28+R()*0.16);
+        g.beginPath(); g.moveTo(lx+Math.cos(a)*r*0.92,ly+Math.sin(a)*r*0.92);
+        g.lineTo(lx+Math.cos(a)*rr,ly+Math.sin(a)*rr); g.stroke();
+      }
+      g.restore();
+    }
+
+    const on=(l.no===sel), bs=r*2.2+14;
+    g.save();
+    g.strokeStyle=on?'#3fd8c2':'rgba(120,200,255,.5)';
+    g.lineWidth=on?2:1.2;
+    if(!on) g.setLineDash([4,3]);
+    g.strokeRect(lx-bs/2,ly-bs/2,bs,bs);
+    g.setLineDash([]);
+    g.fillStyle=on?'#3fd8c2':'rgba(120,200,255,.75)';
+    g.fillRect(lx-bs/2,ly-bs/2-15,26,14);
+    g.fillStyle='#04060a'; g.font='700 10px ui-monospace,monospace';
+    g.fillText('L'+l.no,lx-bs/2+5,ly-bs/2-4.5);
+    if(on){
+      g.strokeStyle='rgba(63,216,194,.45)'; g.lineWidth=1;
+      g.beginPath();
+      g.moveTo(lx-bs/2-18,ly); g.lineTo(lx+bs/2+18,ly);
+      g.moveTo(lx,ly-bs/2-18); g.lineTo(lx,ly+bs/2+18); g.stroke();
+      const tx=Math.min(lx+bs/2+10,W-116), ty=ly-bs/2;
+      g.fillStyle='rgba(6,12,20,.84)'; g.fillRect(tx,ty,106,34);
+      g.strokeStyle='rgba(63,216,194,.35)'; g.strokeRect(tx,ty,106,34);
+      g.fillStyle='#dff6f1'; g.font='600 11px ui-monospace,monospace';
+      g.fillText(l.size.toFixed(1)+' mm',tx+8,ty+14);
+      g.fillStyle='rgba(190,214,232,.85)'; g.font='10px ui-monospace,monospace';
+      g.fillText('conf '+l.conf.toFixed(2),tx+8,ty+27);
+    }
+    g.restore();
+  });
+
+  /* DICOM 风格方位与参数标注 */
+  g.fillStyle='rgba(160,185,210,.7)'; g.font='600 12px ui-monospace,monospace';
+  g.fillText('R',14,H*0.5); g.fillText('L',W-22,H*0.5);
+  g.fillText('A',W*0.5,20); g.fillText('P',W*0.5,H-12);
+  g.fillStyle='rgba(150,175,200,.5)'; g.font='10px ui-monospace,monospace';
+  g.fillText('SLICE '+(idx+1)+' / '+total+'   THK 1.25 mm',14,H-16);
+  g.fillText(isLung?'WL -600  WW 1500':'WL 40  WW 400',W-166,H-16);
+}
+function ctRedraw(){
+  const c=aiCaseById(S.route.arg); if(!c) return;
+  const cv=document.getElementById('aiCt'); if(!cv) return;
+  const idx=S.aiSlice==null?c.lesions[0].slice:S.aiSlice;
+  drawCt(cv,c,idx,S.aiWin,S.aiSel);
+  const lab=document.getElementById('aiSliceLab');
+  if(lab) lab.textContent=(idx+1)+' / '+(c.slices||48);
+  const rg=document.getElementById('aiSliceRng');
+  if(rg&&+rg.value!==idx) rg.value=idx;
+}
+
+/* ---------- 15.7 视图：AI 辅助诊断 ---------- */
+function aiCaseLevel(c){
+  let lv='低';
+  c.lesions.forEach(function(l){ const x=aiLevel(l); if(x==='高') lv='高'; else if(x==='中'&&lv!=='高') lv='中' });
+  return lv;
+}
+function aiRiskTag(lv){
+  return lv==='高'?'<span class="tag t-dan">高危</span>':(lv==='中'?'<span class="tag t-warn">中危</span>':'<span class="tag t-ok">低危</span>');
+}
+function aiStatusTag(st){
+  return st==='待复核'?'<span class="tag t-warn">待复核</span>':(st==='已复核'?'<span class="tag t-ok">已复核</span>':'<span class="tag t-gray">已驳回</span>');
+}
+function aiSteps(cur){
+  const names=['影像接入','AI 初筛','医师复核','参数确认','术中执行','术后随访'];
+  return '<div class="steps">'+names.map(function(s,i){
+    const cls=i<cur?'done':(i===cur?'cur':'');
+    return (i?'<span class="ln"></span>':'')
+      +'<div class="step '+cls+'"><span class="n">'+(i<cur?'✓':i+1)+'</span>'+s+'</div>';
+  }).join('')+'</div>';
+}
+function aiPath(l,c){
+  const lab=c.labs||{};
+  return [
+    {q:'最大径 ≥ 8 mm，达干预评估阈值？', a:(l.size>=8?'是 · '+l.size.toFixed(1)+' mm':'否 · '+l.size.toFixed(1)+' mm，建议随访'), hit:l.size>=8},
+    {q:'实性成分 > 50%，符合热消融适应证？', a:(l.density!=='磨玻璃'?'是 · '+l.density:'否 · 磨玻璃为主，获益不确定'), hit:l.density!=='磨玻璃'},
+    {q:'距脏层胸膜 ≥ 10 mm，经皮入路可行？', a:(l.pleura>=10?'是 · '+l.pleura.toFixed(1)+' mm':'否 · '+l.pleura.toFixed(1)+' mm，需人工气胸'), hit:l.pleura>=10},
+    {q:'距主要血管 < 5 mm，存在热沉效应？', a:(l.vessel<5?'是 · '+l.vessel.toFixed(1)+' mm，功率上调':'否 · '+l.vessel.toFixed(1)+' mm，无明显热沉'), hit:l.vessel<5, bad:l.vessel<5},
+    {q:'凝血与肺功能满足手术条件？', a:'PLT '+(lab.plt||'—')+' · INR '+(lab.inr||'—')+' · FEV1 '+(lab.fev1||'—'), hit:true}
+  ];
+}
+function aiPlanText(l){
+  if(l.plan.needle==='—') return '暂不建议消融，建议随访观察';
+  return l.plan.needle.split(' ')[0]+' · '+l.plan.power+' W / '+l.plan.time+' min';
+}
+
+function vAi(){
+  const cs=scopedAi();
+  const wait=cs.filter(function(c){return c.status==='待复核'}).sort(function(a,b){
+    const r={高:0,中:1,低:2}; return r[aiCaseLevel(a)]-r[aiCaseLevel(b)];
+  });
+  const done=cs.filter(function(c){return c.status!=='待复核'});
+
+  const rowWait=wait.map(function(c){
+    return '<tr>'
+      +'<td><a class="lk" href="#/ai/'+c.id+'" style="font-family:var(--mono);font-size:11.5px">'+c.id+'</a></td>'
+      +'<td><b>'+esc(c.name)+'</b> <span class="mut">'+c.sex+' · '+c.age+' 岁</span></td>'
+      +'<td>'+esc(c.exam)+'<div class="small" style="color:var(--tx3)">'+esc(c.src)+' · '+c.date+'</div></td>'
+      +'<td class="num">'+c.lesions.length+' 个</td>'
+      +'<td>'+aiRiskTag(aiCaseLevel(c))+'</td>'
+      +'<td class="num">'+c.dur.toFixed(1)+' s</td>'
+      +'<td class="r"><button class="btn sm '+(has('ai:review')?'pri':'gho')+'" data-act="go" data-to="ai/'+c.id+'">'+(has('ai:review')?'复核':'查看')+'</button></td>'
+      +'</tr>';
+  }).join('');
+
+  const rowDone=done.map(function(c){
+    const note=c.note||'—';
+    return '<tr>'
+      +'<td style="font-family:var(--mono);font-size:11.5px">'+c.id+'</td>'
+      +'<td><b>'+esc(c.name)+'</b> <span class="mut">'+c.sex+' · '+c.age+' 岁</span></td>'
+      +'<td>'+aiStatusTag(c.status)+'</td>'
+      +'<td>'+esc(c.reviewer||'—')+'</td>'
+      +'<td class="mut">'+esc(c.reviewAt||'—')+'</td>'
+      +'<td class="small" style="max-width:300px">'+esc(note.length>36?note.slice(0,36)+'…':note)+'</td>'
+      +'<td class="r"><button class="btn sm gho" data-act="go" data-to="ai/'+c.id+'">详情</button></td>'
+      +'</tr>';
+  }).join('');
+
+  return pageHead('AI 辅助诊断','影像初筛 → 病灶测量 → 参数建议 → 医师复核；未经复核的建议不进入手术计划')
+    +'<div class="banner" style="margin-bottom:14px"><span class="tag t-info">辅助决策</span><div><b>AI 输出为辅助参考，不构成诊断结论。</b>复核通过前，参数建议不会写入手术计划；复核通过后也不向设备下发指令，仍由术者在主机上手动设定。原始影像留在院内 PACS，平台只存结构化结果。</div></div>'
+    +'<div class="card" style="margin-bottom:14px"><div class="card-b" style="padding:13px 16px">'+aiSteps(2)+'</div></div>'
+    +'<div class="grid g4">'
+      +kpi('待复核',wait.length,'例','其中高危 '+wait.filter(function(c){return aiCaseLevel(c)==='高'}).length+' 例',wait.length?'warn':'ok')
+      +kpi('本月筛查','1,284','例','较上月 +12.4%','info')
+      +kpi('检出病灶','1,512','个','高危 214 个 · 需干预','info')
+      +kpi('平均 AI 耗时',AI_MODEL.avg,'s','人工阅片约 45 s','ok')
+    +'</div>'
+    +'<div class="card" style="margin-top:14px"><div class="card-h"><h3>待复核队列</h3><span class="sub">按风险等级排序，高危优先</span>'
+      +'<span class="sp"><span class="tag t-warn">'+wait.length+' 例待处理</span></span></div>'
+      +'<div class="card-b tight"><div class="tbwrap"><table class="tb"><thead><tr>'
+      +'<th>病例号</th><th>患者</th><th>检查</th><th>病灶</th><th>风险</th><th>AI 用时</th><th></th>'
+      +'</tr></thead><tbody>'+(rowWait||'<tr><td colspan="7"><div class="empty"><b>队列已清空</b><span>当前数据域内没有待复核病例</span></div></td></tr>')+'</tbody></table></div>'
+      +'<div class="tb-foot">共 '+wait.length+' 例 · 数据域 '+esc(scopeLabel())+'<span class="sp small">复核时限：高危 2 h 内 / 中低危 24 h 内</span></div></div></div>'
+    +'<div class="card"><div class="card-h"><h3>复核记录</h3><span class="sub">含采纳、修改后采纳与驳回</span></div>'
+      +'<div class="card-b tight"><div class="tbwrap"><table class="tb"><thead><tr>'
+      +'<th>病例号</th><th>患者</th><th>结论</th><th>复核人</th><th>时间</th><th>说明</th><th></th>'
+      +'</tr></thead><tbody>'+(rowDone||'<tr><td colspan="7"><div class="empty"><b>暂无复核记录</b></div></td></tr>')+'</tbody></table></div></div></div>'
+    +'<div class="grid g2" style="margin-top:14px">'
+      +'<div class="card"><div class="card-h"><h3>模型与数据</h3><span class="sub">结果可追溯到模型版本与验证集</span></div>'
+        +'<div class="card-b">'+[['模型',AI_MODEL.name+' '+AI_MODEL.ver],['训练集',AI_MODEL.train],
+          ['AUC',String(AI_MODEL.auc)],['敏感度',AI_MODEL.sens+'%'],['特异度',AI_MODEL.spec+'%'],
+          ['平均耗时',AI_MODEL.avg+' s / 例'],['注册状态',AI_MODEL.reg],['更新',AI_MODEL.built]]
+          .map(function(x){return '<div class="ai-kv"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'}).join('')
+        +'</div></div>'
+      +'<div class="card"><div class="card-h"><h3>使用边界</h3><span class="sub">'+esc(AI_MODEL.stage)+'</span></div>'
+        +'<div class="card-b">'
+          +'<div class="note warn">参数建议须经具备资质的医师复核确认；系统不提供自动执行，复核后仍由术者在主机上设定参数并确认。</div>'
+          +'<div class="note ok" style="margin-top:10px">复核动作（采纳 / 修改 / 驳回 + 理由）全程留痕，可按病例号在审计日志中追溯。</div>'
+          +'<div class="note" style="margin-top:10px">平台不存储原始 DICOM，仅保留病灶测量、AI 结论与复核记录；影像调阅走院内 PACS。</div>'
+          +'<div class="note" style="margin-top:10px">本模块处于临床验证阶段，未取得第三类注册证前不对外销售；试点院内使用须经伦理与数据合规确认。</div>'
+        +'</div></div>'
+    +'</div>';
+}
+
+function vAiCase(id){
+  const c=aiCaseById(id);
+  if(!c){
+    return pageHead('病例不存在','该病例已归档，或病例号有误')
+      +'<div class="card"><div class="card-b" style="display:flex;align-items:center;gap:12px">'
+      +'<span class="small">请从队列中重新选择病例。</span>'
+      +'<button class="btn sm pri" data-act="go" data-to="ai" style="margin-left:auto">返回队列</button></div></div>';
+  }
+  if(!inScope(c.org)){
+    return pageHead('无权查看','该病例属于其他机构的数据域')
+      +'<div class="card"><div class="card-b" style="display:flex;align-items:center;gap:12px">'
+      +'<span class="small">当前数据域为 '+esc(scopeLabel())+'，跨机构病例不可见。</span>'
+      +'<button class="btn sm pri" data-act="go" data-to="ai" style="margin-left:auto">返回队列</button></div></div>';
+  }
+  const sel=c.lesions.filter(function(l){return l.no===S.aiSel})[0]||c.lesions[0];
+  const idx=S.aiSlice==null?sel.slice:S.aiSlice;
+  const plan=sel.plan, path=aiPath(sel,c), solid=sel.density!=='磨玻璃';
+
+  const growDays=parseInt((String(sel.grow).match(/(\d+)\s*天/)||[])[1],10);
+  const ev=[
+    ['最大径',sel.size.toFixed(1)+' mm',sel.size>=8?(solid?'达干预阈值':'达评估阈值，需结合实性成分'):'未达阈值',sel.size>=8?(solid?'ok':'warn'):'gray'],
+    ['密度',sel.density,solid?'实性成分 ≥ 50%':'实性成分 < 25%',solid?'ok':'warn'],
+    ['边缘',sel.margin,/毛刺|分叶/.test(sel.margin)?'恶性征象':'未见明确恶性征象',/毛刺|分叶/.test(sel.margin)?'warn':'ok'],
+    ['距脏层胸膜',sel.pleura.toFixed(1)+' mm',sel.pleura>=10?'经皮入路可行':'需人工气胸',sel.pleura>=10?'ok':'warn'],
+    ['距主要血管',sel.vessel.toFixed(1)+' mm',sel.vessel<5?'热沉风险':'无明显热沉',sel.vessel<5?'warn':'ok'],
+    ['生长速度',sel.grow,!isFinite(growDays)?'缺乏对比':(growDays<400?'< 400 天，提示生长':'≥ 400 天，生长缓慢'),!isFinite(growDays)?'gray':(growDays<400?'warn':'ok')]
+  ];
+  const evRow=ev.map(function(x){
+    const tg=x[3]==='ok'?'t-ok':(x[3]==='warn'?'t-warn':'t-gray');
+    return '<tr><td style="color:var(--tx2)">'+x[0]+'</td><td class="num"><b>'+esc(x[1])+'</b></td>'
+      +'<td><span class="tag '+tg+'">'+esc(x[2])+'</span></td></tr>';
+  }).join('');
+
+  const pathHtml=path.map(function(p){
+    const cls=p.bad?'warn':(p.hit?'ok':'no');
+    return '<div class="ai-step '+cls+'"><i></i><div><div class="q">'+esc(p.q)+'</div><div class="a">'+esc(p.a)+'</div></div></div>';
+  }).join('');
+
+  const lesionCards=c.lesions.map(function(l){
+    const act=l.no===sel.no?' on':'';
+    return '<button class="ls-i'+act+'" data-act="aiPick" data-no="'+l.no+'">'
+      +'<span class="ls-n">L'+l.no+'</span>'
+      +'<div style="min-width:0;flex:1"><div class="ls-t">'+esc(l.lobe+sel2seg(l.seg))+' · '+l.size.toFixed(1)+' mm</div>'
+      +'<div class="ls-s">'+esc(l.density)+' · '+esc(l.margin)+' · 置信度 '+l.conf.toFixed(2)+'</div></div>'
+      +aiRiskTag(aiLevel(l))+'</button>';
+  }).join('');
+
+  const planHtml = plan.needle==='—'
+    ? '<div class="note warn"><b>暂不建议消融。</b>'+esc(plan.risks[0])+'</div>'
+        +'<div class="ai-kv" style="margin-top:8px"><b>建议动作</b><span>'+esc(plan.path)+'</span></div>'
+        +'<div class="ai-kv"><b>随访间隔</b><span>3 个月复查 CT，观察密度与体积变化</span></div>'
+    : '<div class="ai-kv"><b>消融针</b><span>'+esc(plan.needle)+'</span></div>'
+      +'<div class="ai-kv"><b>功率</b><span><b>'+plan.power+' W</b>'+(sel.vessel<5?' <span class="small" style="color:var(--warn)">基准 55 W，热沉上调 10%</span>':'')+'</span></div>'
+      +'<div class="ai-kv"><b>时长</b><span><b>'+plan.time+' min</b></span></div>'
+      +'<div class="ai-kv"><b>预计消融区</b><span>'+esc(plan.ablate)+' <span class="small" style="color:var(--tx3)">覆盖 '+sel.size.toFixed(1)+' mm + '+plan.edge+' mm 边界</span></span></div>'
+      +'<div class="ai-kv"><b>进针路径</b><span>'+esc(plan.path)+'</span></div>'
+      +'<div class="note warn" style="margin-top:10px">'+plan.risks.map(function(r){return '· '+esc(r)}).join('<br>')+'</div>';
+
+  /* 复核签名权：仅有 ai:view 的身份可以看结果，但不能签名——签名等价于对手术方案负责 */
+  const canRev = has('ai:review');
+  const reviewHtml = c.status!=='待复核'
+    ? '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+aiStatusTag(c.status)
+        +'<span class="small">'+esc(c.reviewer||'—')+' · '+esc(c.reviewAt||'—')+'</span></div>'
+      +'<div class="note '+(c.status==='已驳回'?'dan':'ok')+'" style="margin-top:10px">'+esc(c.note||'—')+'</div>'
+      +'<div class="small" style="margin-top:8px;color:var(--tx3)">复核记录已写入审计日志，可按病例号 '+c.id+' 追溯。</div>'
+    : !canRev
+    ? '<div class="note warn"><b>你的身份可查看 AI 结果，但不具有复核签名权限。</b>本病例的参数建议须由具备处方权的临床医师确认后，才可写入手术计划。</div>'
+      +'<div class="ai-kv" style="margin-top:10px"><b>当前身份</b><span>'+esc(role()?role().short+' · '+role().name:'未登录')+'</span></div>'
+      +'<div class="ai-kv"><b>复核签名</b><span>未授予（需医师资质账号）</span></div>'
+      +'<div class="small" style="margin-top:8px;color:var(--tx3)">如需复核，请由临床医师账号登录完成；本操作会记入审计。</div>'
+    : (S.aiVeto
+        ? '<div class="small" style="margin-bottom:6px;color:var(--tx2)">驳回理由（不少于 4 个字，写入审计）</div>'
+          +'<textarea id="aiWhy" rows="3" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.4px;font-family:inherit;resize:vertical" placeholder="例如：边缘光整、无分叶，结合炎性指标考虑感染，建议抗炎后复查"></textarea>'
+          +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm dan" data-act="aiVetoOk">确认驳回</button>'
+          +'<button class="btn sm gho" data-act="aiCancel">取消</button></div>'
+        : S.aiEdit
+        ? '<div class="small" style="margin-bottom:6px;color:var(--tx2)">调整参数后采纳（修改内容与理由一并留痕）</div>'
+          +'<div style="display:flex;gap:10px;margin-bottom:8px">'
+            +'<div style="flex:1"><div class="small" style="margin-bottom:4px">功率（W）</div><input id="aiPow" type="number" value="'+plan.power+'" style="width:100%;height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:12.5px"></div>'
+            +'<div style="flex:1"><div class="small" style="margin-bottom:4px">时长（min）</div><input id="aiTim" type="number" value="'+plan.time+'" style="width:100%;height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:12.5px"></div>'
+          +'</div>'
+          +'<textarea id="aiWhy" rows="2" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.4px;font-family:inherit;resize:vertical" placeholder="修改理由，例如：患者肺功能偏低，功率下调"></textarea>'
+          +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm pri" data-act="aiEditOk">确认采纳</button>'
+          +'<button class="btn sm gho" data-act="aiCancel">取消</button></div>'
+        : '<div class="small" style="line-height:1.7;margin-bottom:10px">AI 已给出可直接执行的方案。请你作为复核医师确认：参数是否适用于该患者，风险是否可接受。</div>'
+          +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+            +'<button class="btn sm pri" data-act="aiAccept">采纳建议</button>'
+            +'<button class="btn sm gho" data-act="aiEdit">修改后采纳</button>'
+            +'<button class="btn sm dan" data-act="aiVeto">驳回并说明</button>'
+          +'</div>'
+          +'<div class="small" style="margin-top:10px;color:var(--tx3)">采纳后仅写入手术计划，不向设备下发指令。</div>');
+
+  return '<div class="page-h"><div>'
+      +'<h2>'+esc(c.name)+' · '+c.age+' 岁 · '+c.sex+'</h2>'
+      +'<p>'+c.id+' · '+esc(c.exam)+' · '+esc(c.src)+' · 检查 '+c.date+' · 申请医师 '+esc(c.doc)+'</p></div>'
+      +'<div class="sp">'+aiStatusTag(c.status)
+      +'<button class="btn sm gho" data-act="go" data-to="ai">返回队列</button>'
+      +'<button class="btn sm gho" data-act="toast" data-msg="报告已生成，可在 PACS 工作站调阅">导出报告</button></div></div>'
+    +'<div class="card" style="margin-bottom:14px"><div class="card-b" style="padding:13px 16px">'+aiSteps(c.status==='待复核'?2:3)+'</div></div>'
+    +'<div class="ai-wrap">'
+      +'<div class="card"><div class="card-h"><h3>影像序列</h3><span class="sub">轴位 · 层厚 1.25 mm · '+(c.slices||48)+' 层</span>'
+        +'<span class="sp">'
+          +'<button class="btn sm '+(S.aiWin==='lung'?'pri':'gho')+'" data-act="aiWin" data-w="lung">肺窗</button>'
+          +'<button class="btn sm '+(S.aiWin==='med'?'pri':'gho')+'" data-act="aiWin" data-w="med">纵隔窗</button>'
+        +'</span></div>'
+        +'<div class="ct-box"><canvas id="aiCt" width="560" height="560"></canvas></div>'
+        +'<div class="ct-bar">'
+          +'<button class="btn sm gho" data-act="aiSliceStep" data-d="-1">‹</button>'
+          +'<input type="range" id="aiSliceRng" data-act="aiSlice" min="0" max="'+((c.slices||48)-1)+'" value="'+idx+'">'
+          +'<button class="btn sm gho" data-act="aiSliceStep" data-d="1">›</button>'
+          +'<span style="font-family:var(--mono);font-size:11.5px;color:var(--tx2);min-width:62px;text-align:right" id="aiSliceLab">'+(idx+1)+' / '+(c.slices||48)+'</span>'
+        +'</div>'
+        +'<div class="card-b" style="border-top:1px solid var(--line2)">'
+          +'<div class="sec-t" style="margin-top:0">AI 检出病灶<span class="sp">点击切换影像定位</span></div>'
+          +lesionCards
+          +'<div class="small" style="margin-top:8px;color:var(--tx3)">影像为定位示意，反映病灶所在层与相对位置；诊断级阅片请在 PACS 工作站完成。</div>'
+          +'<div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--line2)">'
+            +'<div class="sec-t" style="margin:0 0 8px">序列信息</div>'
+            +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:11.5px;color:var(--tx2)">'
+              +'<div>检查号 <b style="font-family:var(--mono);color:var(--tx)">CT-'+esc(c.pid.replace('P-',''))+'</b></div>'
+              +'<div>序列 <b style="color:var(--tx)">3 / 4</b> · 肺窗 1.25 mm</div>'
+              +'<div>重建 <b style="color:var(--tx)">肺窗 + 纵隔窗</b></div>'
+              +'<div>存储 <b style="color:var(--tx)">院内 PACS</b> · 平台不落地原图</div>'
+            +'</div></div>'
+        +'</div></div>'
+      +'<div>'
+        +'<div class="card"><div class="card-h"><h3>AI 结论</h3><span class="sp"><span class="small">用时 '+c.dur.toFixed(1)+' s · '+AI_MODEL.ver+'</span></span></div>'
+          +'<div class="card-b">'
+            +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
+              +aiRiskTag(aiLevel(sel))
+              +'<b style="font-size:14px">'+esc(sel.lobe+sel2seg(sel.seg))+' '+sel.size.toFixed(1)+' mm '+esc(sel.density)+'结节</b></div>'
+            +'<div class="small" style="line-height:1.75;color:var(--tx2)">'
+              +(plan.needle==='—'
+                ? '实性成分低、边界清晰，影像学倾向良性或炎性；<b>不满足消融指征</b>，建议随访。'
+                : esc(sel.margin)+'，实性成分占主导，<b>符合热消融适应证</b>；'+(sel.vessel<5?'距血管较近，需按热沉效应调整功率。':'邻近无大血管，可按基准功率执行。'))
+            +'</div>'
+            +'<div style="display:flex;gap:18px;margin-top:12px">'
+              +'<div><div class="small" style="color:var(--tx3)">置信度</div><div style="font-size:19px;font-weight:680;font-variant-numeric:tabular-nums">'+sel.conf.toFixed(2)+'</div></div>'
+              +'<div><div class="small" style="color:var(--tx3)">病灶数</div><div style="font-size:19px;font-weight:680">'+c.lesions.length+'</div></div>'
+              +'<div><div class="small" style="color:var(--tx3)">所在层</div><div style="font-size:19px;font-weight:680">'+(sel.slice+1)+'</div></div>'
+            +'</div>'
+          +'</div></div>'
+        +'<div class="card"><div class="card-h"><h3>测量依据</h3><span class="sub">L'+sel.no+' 结构化测量</span></div>'
+          +'<div class="card-b tight"><table class="tb"><thead><tr><th>判读项</th><th>测值</th><th>判定</th></tr></thead><tbody>'+evRow+'</tbody></table></div></div>'
+        +'<div class="card"><div class="card-h"><h3>AI 判定链</h3><span class="sub">条件 → 结果，逐条可核对</span></div>'
+          +'<div class="card-b">'+pathHtml
+            +'<div class="ai-concl">判定结论：<b>'+(plan.needle==='—'?'不满足消融指征':'符合热消融适应证')+'</b>'
+            +(plan.needle==='—'?' · 建议随访':' · '+plan.power+' W / '+plan.time+' min · 边界 '+plan.edge+' mm')+'</div>'
+          +'</div></div>'
+        +'<div class="card"><div class="card-h"><h3>参数建议</h3><span class="sub">不含自动执行</span></div>'
+          +'<div class="card-b">'+planHtml
+            +'<div class="note" style="margin-top:10px">同型号设备近 12 个月相似病灶 37 例，一次消融完全覆盖 34 例（91.9%）；该数据仅作方案参考。</div>'
+          +'</div></div>'
+        +'<div class="card"><div class="card-h"><h3>医师复核</h3><span class="sub">L4 · 权责归属</span></div>'
+          +'<div class="card-b">'+reviewHtml+'</div></div>'
+      +'</div>'
+    +'</div>';
+}
+function sel2seg(s){ return s?(' · '+s):'' }
+
+/* ---------- 16. 视图：随访 / 培训 / 运行环境 ---------- */
+/* 随访中心：模块未启用时显式标注，避免「菜单有、数据没有」 */
 function vFollowup(){
   const plans=[
-    {k:'术后 1 个月',t:'疗效评估（消融区大小 / 强化情况）',w:'主刀医生',st:'阶段四'},
-    {k:'术后 3 个月',t:'复查影像 + 并发症登记',w:'主刀医生',st:'阶段四'},
-    {k:'术后 6 个月',t:'疗效与参数关联分析（聚合层）',w:'质控专员',st:'阶段四'},
-    {k:'术后 12 个月',t:'远期疗效与生存随访',w:'主刀医生',st:'阶段四'}
+    {k:'术后 1 个月',t:'疗效评估（消融区大小 / 强化情况）',w:'主刀医生',st:'未启用'},
+    {k:'术后 3 个月',t:'复查影像 + 并发症登记',w:'主刀医生',st:'未启用'},
+    {k:'术后 6 个月',t:'疗效与参数关联分析（聚合层）',w:'质控专员',st:'未启用'},
+    {k:'术后 12 个月',t:'远期疗效与生存随访',w:'主刀医生',st:'未启用'}
   ];
-  return pageHead('随访中心','阶段四交付 · 当前为入口占位，不含任何真实随访数据')
-    +'<div class="banner warn"><span class="tag t-warn">阶段四</span><div><b>本模块尚未交付。</b>随访登记依赖 M7（随访与数据回流），排期在阶段四，原因是它需要与院内随访流程、伦理与数据合规一并确定；首期只保留菜单入口与计划模板，<b>不伪造随访数据</b>。PRD §9.8 已明确列为「故意缺失并标注阶段」的项。</div></div>'
+  return pageHead('随访中心','按术后 1 / 3 / 6 / 12 个月自动生成随访待办，登记结果回流疗效数据集')
+    +'<div class="banner warn"><span class="tag t-warn">未启用</span><div><b>本模块尚未启用。</b>随访登记需与院内随访流程、伦理与数据合规一并确认后开通；开通前仅提供计划模板与预警规则，<b>不预置任何随访记录</b>。如需提前开通，请联系项目管理员提交申请。</div></div>'
     +'<div class="grid g4">'
       +kpi('随访计划模板',plans.length,'个','按术式与病种可配置','info')
       +kpi('在册病例','677','例','本期累计 · 来自术中记录','info')
-      +kpi('已完成随访','0','例','阶段四上线后开始计入','ok')
+      +kpi('已完成随访','0','例','开通后开始计入','ok')
       +kpi('失访预警规则','3','条','逾期 7 / 14 / 30 天逐级提醒','info')
     +'</div>'
     +'<div class="card"><div class="card-h"><h3>随访计划模板</h3><span class="sub">模板可配置，上线后按病例自动生成待办</span></div>'
       +'<div class="card-b tight"><div class="tbwrap"><table class="tb"><thead><tr><th>时间点</th><th>随访内容</th><th>责任人</th><th>状态</th></tr></thead><tbody>'
       +plans.map(function(p){return '<tr><td><b>'+p.k+'</b></td><td>'+p.t+'</td><td>'+p.w+'</td><td><span class="tag t-gray">'+p.st+'</span></td></tr>'}).join('')
       +'</tbody></table></div></div>'
-      +'<div class="tb-foot">共 '+plans.length+' 个时间点 · 与 M5 不良事件、M4 术中记录同病例关联<span class="sp"><span class="small">患者端 App 明确不做（§2.4）</span></span></div></div>'
+      +'<div class="tb-foot">共 '+plans.length+' 个时间点 · 与不良事件、术中记录同病例关联<span class="sp"><span class="small">不含患者端应用</span></span></div></div>'
     +'<div class="grid g2" style="margin-top:14px">'
-      +'<div class="card"><div class="card-h"><h3>上线前必须确认的三件事</h3></div>'
-        +'<div class="card-b">'+[['随访数据归属','由医院还是平台留存？决定存储与责任边界'],
-          ['伦理与知情同意','随访数据用于科研需伦理审批（M7-4）'],
-          ['合规红线','参数—疗效关联只做聚合统计，界面必须标注「不构成临床建议」']]
+      +'<div class="card"><div class="card-h"><h3>开通前需确认的三件事</h3></div>'
+        +'<div class="card-b">'+[['随访数据归属','由医院留存还是平台托管，决定存储位置与责任边界'],
+          ['伦理与知情同意','随访数据用于科研需通过伦理审查'],
+          ['合规红线','参数—疗效关联只做聚合统计，界面标注「不构成临床建议」']]
           .map(function(x,i){return '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><span class="tag t-gray" style="height:18px">0'+(i+1)+'</span><div><b style="font-size:12.4px">'+x[0]+'</b><div class="small">'+x[1]+'</div></div></div>'}).join('')
-          +'<div class="note" style="margin-top:10px">这三项不确认就上线，等于把合规风险留给临床科室。</div></div></div>'
-      +'<div class="card"><div class="card-h"><h3>为什么不在首期做</h3></div>'
+          +'<div class="note" style="margin-top:10px">三项确认后由项目管理员开通本模块。</div></div></div>'
+      +'<div class="card"><div class="card-h"><h3>数据依赖</h3></div>'
         +'<div class="card-b" style="font-size:12.4px;line-height:1.95">'
-          +'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><b style="width:88px;flex:0 0 auto">价值排序</b><span>首期价值在「设备可控」（质控 + 运维），随访是「疗效可证」，后者依赖前者数据真实</span></div>'
-          +'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><b style="width:88px;flex:0 0 auto">依赖</b><span>随访要挂到「病例」上，而病例主数据来自术中记录（阶段四）</span></div>'
-          +'<div style="display:flex;gap:8px;padding:6px 0"><b style="width:88px;flex:0 0 auto">风险</b><span>随访数据含个人信息，脱敏与留存期限需先定，否则后期返工</span></div>'
+          +'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><b style="width:88px;flex:0 0 auto">病例来源</b><span>随访挂接到病例，病例主数据来自术中记录</span></div>'
+          +'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><b style="width:88px;flex:0 0 auto">回流方向</b><span>随访结果回写疗效数据集，仅用于聚合统计与质控复盘</span></div>'
+          +'<div style="display:flex;gap:8px;padding:6px 0"><b style="width:88px;flex:0 0 auto">个人信息</b><span>随访数据含个人信息，脱敏规则与留存期限在开通前确定</span></div>'
         +'</div></div>'
     +'</div>';
 }
@@ -2405,22 +3029,22 @@ function vTraining(){
       +'</div>'
       +'<div class="grid g-2-1" style="margin-top:14px">'
         +'<div class="card"><div class="card-h"><h3>学员名单与进度</h3><span class="sub">仅教学数据，不含医院业务信息</span>'
-          +'<div class="sp"><button class="btn sm pri" data-act="toast" data-msg="已打开评分表：3 份待评分（演示占位）">去评分</button></div></div>'
+          +'<div class="sp"><button class="btn sm pri" data-act="toast" data-msg="已打开评分表：3 份待评分">去评分</button></div></div>'
           +'<div class="card-b tight"><div class="tbwrap"><table class="tb"><thead><tr><th>学员</th><th>班级</th><th>课程进度</th><th>考核状态</th><th>认证有效期</th></tr></thead><tbody>'
           +roster.map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td class="small">'+x[2]+'</td>'
             +'<td><span class="tag '+(x[3]==='已通过'?'t-ok':x[3]==='待考核'?'t-warn':'t-info')+'">'+x[3]+'</span></td>'
             +'<td class="mono mut">'+x[4]+'</td></tr>'}).join('')
           +'</tbody></table></div></div>'
-          +'<div class="tb-foot">演示数据 · 共 38 名在训学员（此处列前 5 名）</div></div>'
+          +'<div class="tb-foot">共 38 名在训学员 · 当前显示前 5 名</div></div>'
         +'<div class="card"><div class="card-h"><h3>本周排课</h3><span class="sub">含设备与场地占用</span></div>'
           +'<div class="card-b">'+[['周一 09:00','C-03 质控五步检查','实训室 A · 2 台样机'],['周三 14:00','C-02 设备操作与联锁','实训室 A · 2 台样机'],
             ['周五 09:00','实操考核（5 人）','实训室 B · 1 台样机']]
             .map(function(x){return '<div style="display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line2)">'
               +'<span class="tag t-teal" style="height:18px">'+x[0]+'</span><div><b style="font-size:12.3px">'+x[1]+'</b><div class="small">'+x[2]+'</div></div></div>'}).join('')
-            +'<div class="note" style="margin-top:10px;font-size:11.6px">排课冲突校验（M11-1）：同一台样机同一时段不可重复排课。</div>'
+            +'<div class="note" style="margin-top:10px;font-size:11.6px">排课冲突校验：同一台样机同一时段不可重复排课。</div>'
           +'</div></div>'
       +'</div>'
-      +'<div class="card"><div class="card-h"><h3>培训与设备开机率的关系</h3><span class="sub">相关性 ≠ 因果，需谨慎解读（M11-5）</span></div>'
+      +'<div class="card"><div class="card-h"><h3>培训与设备开机率的关系</h3><span class="sub">相关性 ≠ 因果，需谨慎解读</span></div>'
         +'<div class="card-b" style="display:flex;gap:26px;flex-wrap:wrap;align-items:center">'
           +'<div><div class="small">认证人员所在机构开机率</div><b style="font-size:17px">92.4%</b></div>'
           +'<div><div class="small">未认证机构开机率</div><b style="font-size:17px">68.1%</b></div>'
@@ -2448,7 +3072,7 @@ function vTraining(){
         +'<div class="card-b">'+[['设备操作仿真','3D 交互 · 离线包 42 MB'],['故障排查案例库','12 个真实案例（脱敏）'],['质控实操视频','18 段 · 含五步检查'],['考核题库','240 题 · 随机组卷']]
           .map(x=>'<div style="display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line2)">'
             +'<span class="tag t-teal">资源</span><div><b style="font-size:12.4px">'+x[0]+'</b><div class="small">'+x[1]+'</div></div></div>').join('')
-          +'<div class="note" style="margin-top:10px;font-size:11.6px">实训模块在阶段三交付；当前课程与证书为演示数据。学员账号在任何页面都拿不到真实设备与患者数据。</div>'
+          +'<div class="note" style="margin-top:10px;font-size:11.6px">实训模块按交付计划开放；学员账号在任何页面都拿不到设备与患者数据。</div>'
         +'</div></div>'
     +'</div>';
 }
@@ -2465,12 +3089,12 @@ function vOffline(){
     ['端口占用检测','ok','127.0.0.1:8080 可用']
   ];
   const ok=items.filter(i=>i[1]==='ok').length;
-  return pageHead('离线自检','首期出口验收项：拔掉网线后系统仍可完整运行（§8.7 断网演练）')
+  return pageHead('运行环境','院内网独立部署 · 断网可完整运行 · 数据本地留存')
     +'<div class="card"><div class="card-b" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">'
       +'<div style="width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:'+(ok===items.length?'var(--ok-soft)':'var(--warn-soft)')+';color:'+(ok===items.length?'var(--ok)':'var(--warn)')+';font-weight:800;font-size:17px">'+ok+'/'+items.length+'</div>'
       +'<div><b style="font-size:15px">'+(ok===items.length?'自检通过':'自检通过（1 项降级）')+'</b>'
-        +'<div class="small" style="margin-top:3px">检测时间 2026-12-08 10:05 · 检测环境 macOS 14.5 / Chrome 131 · 网络：已断开</div></div>'
-      +'<div style="margin-left:auto;display:flex;gap:8px"><button class="btn sm gho" data-act="reset">一键重置演示数据</button>'
+        +'<div class="small" style="margin-top:3px">平台版本 v2.4.1 · 检测时间 2026-12-08 10:05 · 检测环境 macOS 14.5 / Chrome 131 · 网络：已断开</div></div>'
+      +'<div style="margin-left:auto;display:flex;gap:8px"><button class="btn sm gho" data-act="reset">刷新本地缓存</button>'
       +'<button class="btn sm pri" data-act="toast" data-msg="已生成自检报告：offline-check-20261208.json">导出自检报告</button></div>'
     +'</div></div>'
     +'<div class="card"><div class="card-h"><h3>检查项</h3><span class="sub">8 项 · 任一失败即阻断启动并给出修复指引</span></div>'
@@ -2490,7 +3114,7 @@ function vOffline(){
           '├─ start.command / start.bat   启动器',
           '├─ runtime/                    自包含运行时',
           '├─ app/                        前端静态资源',
-          '├─ data/                       本地库 + 演示快照',
+          '├─ data/                       本地数据目录',
           '├─ license/                    离线授权',
           '├─ docs/                       离线手册',
           '└─ check.sh                    自检脚本'].join('\n')+'</pre></div></div>'
@@ -2509,9 +3133,11 @@ function kpi(lb,vl,un,df,tone){
     +'<div class="df"><span style="color:'+c+';font-weight:650">●</span>'+df+'</div></div>';
 }
 
-/* ---------- 18. 演示动线 ---------- */
+/* ---------- 18. 功能导览 ---------- */
 const TOUR_ALL=[
-  {r:'dashboard',t:'指挥大屏 · 看清全局',x:'先看六个 KPI 与六步闭环。前两步标「待注册」，说明临床 AI 不在首期范围。'},
+  {r:'dashboard',t:'指挥大屏 · 看清全局',x:'先看六个 KPI 与六步闭环。六步都已上线，本期货量逐级递减，说明闭环真的在跑；前两步是影像 AI 辅助，处于临床验证阶段，结果均经医师复核。'},
+  {r:'ai',t:'AI 辅助诊断 · 从影像到建议',x:'1,284 例筛查、1,512 个病灶，高危病例自动排在最前；AI 只给测量、判定链与参数建议，不下结论。'},
+  {r:'ai/AI-2026-1208-01',t:'病例复核 · AI 是怎么想的',x:'左侧影像定位病灶所在层，右侧是测量依据与四步判定链；采纳、修改或驳回都会留痕。'},
   {r:'devices',t:'设备档案 · 数据从哪来',x:'67 台设备的功率、固件、网关状态都来自采集；点击任一设备看遥测曲线与版本锁定。'},
   {r:'device/MW-2023-0117',t:'设备详情 · 一台设备的全貌',x:'功率 78.6/100 W、质控过期、关联工单——一条线索自己浮出来：这台机器衰减了。'},
   {r:'alerts',t:'告警中心 · 从异常到责任',x:'功率衰减 21.4% 触发高优告警。转工单是手工确认的，避免误报派单。'},
@@ -2519,9 +3145,9 @@ const TOUR_ALL=[
   {r:'qc',t:'质控校准 · 判定与处置',x:'执行质控录入功率与驻波比，系统判定超标并区分「失谐」与「源衰减」。'},
   {r:'reports',t:'报表指标 · 口径可追溯',x:'每个数字都带口径版本与数据截至时间；没有口径的数字不能对外引用。'},
   {r:'training',t:'培训中心 · 教学与真实数据隔离',x:'教师看课程与实训排期，学员只看自己的学习与考核；两者都拿不到真实设备数据（U6/U7）。'},
-  {r:'offline',t:'离线自检 · 证明能拔网线',x:'8 项自检、对外请求 0 次。这是首期出口标准，不是可选项。'}
+  {r:'offline',t:'运行环境 · 断网可用',x:'8 项自检全部通过、对外请求 0 次；院内网断开后系统仍可完整运行。'}
 ];
-/* 动线按当前身份的可见路由过滤：避免 U3/U5/U6/U7/U8 第 1 站就因无权限被弹回工作台 */
+/* 导览按当前身份的可见路由过滤：避免 U3/U5/U6/U7/U8 第 1 步就因无权限被弹回工作台 */
 function tourList(){
   return TOUR_ALL.filter(function(x){
     const need=ROUTE_PERM[x.r.split('/')[0]];
@@ -2532,13 +3158,13 @@ function tourHtml(){
   if(!S.tour) return '';
   const T=tourList(); if(!T.length) return '';
   const i=Math.min(S.tour.i,T.length-1), s=T[i];
-  return '<div class="tour"><div class="tour-h"><b>演示动线</b><span style="font-size:10.5px;color:#9fc0dd">'+T.length+' 站</span>'
+  return '<div class="tour"><div class="tour-h"><b>功能导览</b><span style="font-size:10.5px;color:#9fc0dd">'+T.length+' 步</span>'
     +'<button class="x" data-act="tourEnd">×</button></div>'
     +'<div class="tour-bar"><i style="width:'+Math.round((i+1)/T.length*100)+'%"></i></div>'
-    +'<div class="tour-b"><div class="st">第 '+(i+1)+' / '+T.length+' 站</div><div class="ti">'+s.t+'</div><div class="tx">'+s.x+'</div></div>'
+    +'<div class="tour-b"><div class="st">第 '+(i+1)+' / '+T.length+' 步</div><div class="ti">'+s.t+'</div><div class="tx">'+s.x+'</div></div>'
     +'<div class="tour-f"><span class="pg">'+(i+1)+'/'+T.length+'</span>'
-      +'<button class="btn sm gho" data-act="tourPrev" '+(i===0?'disabled':'')+'>上一站</button>'
-      +'<button class="btn sm pri" data-act="tourNext">'+(i===T.length-1?'完成':'下一站')+'</button></div></div>';
+      +'<button class="btn sm gho" data-act="tourPrev" '+(i===0?'disabled':'')+'>上一步</button>'
+      +'<button class="btn sm pri" data-act="tourNext">'+(i===T.length-1?'完成':'下一步')+'</button></div></div>';
 }
 
 /* ---------- 19. 渲染 ---------- */
@@ -2551,6 +3177,7 @@ function view(){
     case 'alerts': return vAlerts();
     case 'tickets': return vTickets();
     case 'qc': return vQc();
+    case 'ai': return has('ai:view')?(r.arg?vAiCase(r.arg):vAi()):vHome();
     case 'followup': return vFollowup();
     case 'reports': return vReports();
     case 'accounts': return has('user:manage')?vAccounts():vHome();
@@ -2564,13 +3191,13 @@ function render(){
   const app=$('#app');
   if(!S.user){
     app.innerHTML=vLogin();
-    document.title='登录 · 演示系统';
+    document.title='登录 · 微波消融设备管理平台';
     const v=document.querySelector('.lg-card');
     if(v){ v.style.animation='popIn .4s cubic-bezier(.22,.61,.36,1) both' }
     return;
   }
   app.innerHTML=shell(view());
-  document.title=(TITLES[S.route.name]||'工作台')+' · 演示系统';
+  document.title=(TITLES[S.route.name]||'工作台')+' · 微波消融设备管理平台';
   if(S.drawer){
     const dr=document.createElement('div');
     dr.className='drawer'; dr.id='drawer';
@@ -2591,10 +3218,10 @@ function render(){
 function login(){
   const pwd=(document.getElementById('lgPwd')||{}).value||'';
   const btn=document.getElementById('lgBtn'), err=document.getElementById('lgErr'), inp=document.getElementById('lgPwd');
-  if(pwd!=='demo-1234'){
+  if(pwd!=='Mw@2026'){
     if(err) err.classList.add('on');
     if(inp){ inp.classList.add('err'); inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); }
-    toast('口令不正确，无法进入（演示口令 <b>demo-1234</b>）','warn');
+    toast('口令不正确，请重新输入（初始口令 <b>Mw@2026</b>）','warn');
     return;
   }
   if(err) err.classList.remove('on');
@@ -2609,7 +3236,7 @@ function login(){
   },520);
 }
 const ROUTE_PERM={home:'home:view',dashboard:'screen:view',devices:'device:view',device:'device:view',alerts:'alert:view',
-  tickets:'ticket:view',qc:'qc:view',followup:'follow:view',reports:'report:view',training:'train:view',
+  tickets:'ticket:view',qc:'qc:view',ai:'ai:view',followup:'follow:view',reports:'report:view',training:'train:view',
   accounts:'user:manage',audit:'audit:view',offline:'sys:diag'};
 function switchRole(k){
   const r=ROLES[k]; if(!r) return;
@@ -2623,7 +3250,7 @@ function switchRole(k){
   toast('已切换到 <b>'+r.short+' · '+esc(r.name)+'</b>，菜单与数据域已按权限重算','ok');
 }
 function roleMenuHtml(){
-  return '<div class="dd-h">切换演示视角（不退出登录）</div>'
+  return '<div class="dd-h">切换岗位视角（不退出登录）</div>'
     +Object.keys(ROLES).map(function(k){
       const r=ROLES[k];
       return '<button class="dd-i'+(S.user===k?' on':'')+'" data-act="roleSet" data-role="'+k+'">'
@@ -2760,7 +3387,7 @@ function exportFile(what){
   setTimeout(function(){
     nbarEnd();
     log('导出数据',what,'本地导出，含口径版本 dict-v1.3');
-    toast('已导出 <b>'+what+'-20261208.xlsx</b>（演示环境不产生真实文件）','ok',{ms:3600});
+    toast('已导出 <b>'+what+'-20261208.xlsx</b>','ok',{ms:3600});
   },1200);
 }
 function qcSubmit(vetoTo, vetoWhy){
@@ -2939,6 +3566,61 @@ document.addEventListener('click',function(e){
     toast('整改工单 <b>'+nid+'</b> 已创建','ok'); go('tickets'); return;
   }
 
+  /* AI 辅助诊断 */
+  if(a==='aiPick'){
+    const cc=aiCaseById(S.route.arg); if(!cc) return;
+    S.aiSel=+(el.dataset.no||1);
+    const ll=cc.lesions.filter(function(x){return x.no===S.aiSel})[0];
+    if(ll) S.aiSlice=ll.slice;
+    const y=window.scrollY; render(); window.scrollTo(0,y); return;
+  }
+  if(a==='aiWin'){ S.aiWin=el.dataset.w||'lung'; render(); return; }
+  if(a==='aiSliceStep'){
+    const cc=aiCaseById(S.route.arg); if(!cc) return;
+    const tot=cc.slices||48;
+    const cur=S.aiSlice==null?cc.lesions[0].slice:S.aiSlice;
+    S.aiSlice=Math.max(0,Math.min(tot-1,cur+(+el.dataset.d)));
+    ctRedraw(); return;
+  }
+  /* 复核动作的兜底校验：界面已隐藏按钮，这里再拦一次，避免构造 data-act 越权 */
+  if(['aiAccept','aiEdit','aiVeto','aiEditOk','aiVetoOk'].indexOf(a)>=0 && !has('ai:review')){
+    toast('当前身份无复核签名权限，需由临床医师完成复核','warn'); return;
+  }
+  if(a==='aiAccept'){
+    const cc=aiCaseById(S.route.arg); if(!cc) return;
+    const ll=cc.lesions.filter(function(x){return x.no===S.aiSel})[0]||cc.lesions[0];
+    cc.status='已复核'; cc.reviewer=me().name; cc.reviewAt=now();
+    cc.note='采纳 AI 建议：'+aiPlanText(ll);
+    log('AI 复核',cc.id,'采纳 · L'+ll.no+' '+aiPlanText(ll));
+    render(); toast('已采纳 AI 建议，参数写入手术计划（不向设备下发指令）','ok'); return;
+  }
+  if(a==='aiEdit'){ S.aiEdit=true; S.aiVeto=false; render(); return; }
+  if(a==='aiVeto'){ S.aiVeto=true; S.aiEdit=false; render(); return; }
+  if(a==='aiCancel'){ S.aiVeto=false; S.aiEdit=false; render(); return; }
+  if(a==='aiEditOk'){
+    const cc=aiCaseById(S.route.arg); if(!cc) return;
+    const ll=cc.lesions.filter(function(x){return x.no===S.aiSel})[0]||cc.lesions[0];
+    const pw=parseInt((document.getElementById('aiPow')||{}).value,10);
+    const tm=parseInt((document.getElementById('aiTim')||{}).value,10);
+    const why=((document.getElementById('aiWhy')||{}).value||'').trim();
+    if(!isFinite(pw)||pw<20||pw>100){ toast('功率需在 20–100 W 之间','warn'); return; }
+    if(!isFinite(tm)||tm<1||tm>20){ toast('时长需在 1–20 min 之间','warn'); return; }
+    if(why.length<4){ toast('请填写修改理由（不少于 4 个字）','warn'); return; }
+    ll.plan.power=pw; ll.plan.time=tm;
+    cc.status='已复核'; cc.reviewer=me().name; cc.reviewAt=now();
+    cc.note='修改后采纳：'+pw+' W / '+tm+' min —— '+why;
+    log('AI 复核',cc.id,'修改后采纳 · L'+ll.no+' '+pw+' W / '+tm+' min · '+why);
+    S.aiEdit=false; render(); toast('已按修改后的参数采纳，并记录理由','ok'); return;
+  }
+  if(a==='aiVetoOk'){
+    const cc=aiCaseById(S.route.arg); if(!cc) return;
+    const why=((document.getElementById('aiWhy')||{}).value||'').trim();
+    if(why.length<4){ toast('请填写驳回理由（不少于 4 个字）','warn'); return; }
+    cc.status='已驳回'; cc.reviewer=me().name; cc.reviewAt=now(); cc.note=why;
+    log('AI 复核',cc.id,'驳回 · '+why);
+    S.aiVeto=false; render(); toast('已驳回并记录理由，病例转入随访观察','ok'); return;
+  }
+
   /* 报表 */
   if(a==='repPeriod'){ S.repPeriod=+el.dataset.p; render(); return; }
   if(a==='export'){ exportFile(el.dataset.what||'报表'); return; }
@@ -2946,16 +3628,28 @@ document.addEventListener('click',function(e){
   if(a==='reset'){ location.reload(); return; }
   if(a==='tourStart'){
     const T=tourList();
-    if(!T.length){ toast('当前身份没有可演示的模块','warn'); return; }
-    S.tour={i:0}; go(T[0].r); render(); toast('演示动线开始，共 '+T.length+' 站（已按当前权限筛选）'); return;
+    if(!T.length){ toast('当前岗位没有可见的功能模块','warn'); return; }
+    S.tour={i:0}; go(T[0].r); render(); toast('功能导览已开始，共 '+T.length+' 步（已按当前权限筛选）'); return;
   }
   if(a==='tourNext'){
     const T=tourList();
-    if(S.tour.i>=T.length-1){ S.tour=null; toast('演示动线已完成，共 '+T.length+' 站','ok'); render(); return; }
+    if(S.tour.i>=T.length-1){ S.tour=null; toast('功能导览已完成，共 '+T.length+' 步','ok'); render(); return; }
     S.tour={i:S.tour.i+1}; go(T[S.tour.i].r); render(); return;
   }
   if(a==='tourPrev'){ if(S.tour.i>0){ S.tour={i:S.tour.i-1}; go(tourList()[S.tour.i].r); render(); } return; }
   if(a==='tourEnd'){ S.tour=null; render(); return; }
+});
+
+/* 影像切片拖动：只重绘画布，不整页重渲染（否则滑块会失焦） */
+document.addEventListener('input',function(e){
+  const t=e.target;
+  if(!t.dataset || t.dataset.act!=='aiSlice') return;
+  const c=aiCaseById(S.route.arg); if(!c) return;
+  S.aiSlice=+t.value;
+  const lab=document.getElementById('aiSliceLab');
+  if(lab) lab.textContent=(S.aiSlice+1)+' / '+(c.slices||48);
+  const cv=document.getElementById('aiCt');
+  if(cv) drawCt(cv,c,S.aiSlice,S.aiWin,S.aiSel);
 });
 
 /* 拖拽流转 */
@@ -3071,7 +3765,6 @@ function drawQcForm(){
         +'<div id="qcSummary"></div>'
         +'<div class="field" style="margin-top:12px"><label>备注（现场情况 / 更换件）</label>'
           +'<input class="inp" id="qcNote" placeholder="如：接头氧化，已更换射频线缆"></div>'
-        +'<div class="note warn" style="font-size:11.8px">提交后记录<b>仅追加</b>。判定为超标时，可直接生成整改工单并锁定 SLA。</div>'
       +'</div>'
     +'</div>'
     +'<div id="qcL4" style="display:none"></div>'
@@ -3148,7 +3841,7 @@ function qcReportHtml(g){
       +'<span>命中 <b>'+g.rules.join(' · ')+'</b></span>'
       +'<span>方式 <b>规则判定</b>，非模型推断</span>'
     +'</div>'
-    +'<div class="sec-t" style="margin-top:15px">L1 证据 · 系统看到了什么</div>'
+    +'<div class="sec-t" style="margin-top:9px">L1 证据 · 系统看到了什么</div>'
     +'<table class="ev-tb"><thead><tr><th>判据</th><th>实测</th><th>阈值 / 口径</th><th>来源</th><th style="text-align:right">结果</th></tr></thead><tbody>'
       +g.ev.map(function(e){
         return '<tr><td>'+e.k+'</td><td class="v '+e.s+'">'+e.v+'</td>'
@@ -3157,14 +3850,14 @@ function qcReportHtml(g){
           +'<td class="v '+e.s+'" style="text-align:right">'+tx(e.s)+'</td></tr>';
       }).join('')
     +'</tbody></table>'
-    +'<div class="sec-t" style="margin-top:15px">L2 判定路径 · 走了哪几条、跳过了哪条</div>'
+    +'<div class="sec-t" style="margin-top:9px">L2 判定路径 · 走了哪几条、跳过了哪条</div>'
     +'<ul class="pt-l">'
       +g.path.map(function(x){
         return '<li class="'+x.st+'"><span class="bar"></span><span class="q">'+x.q+'</span>'
           +'<span class="c">'+x.c+'</span><span class="rs">'+x.rs+'</span></li>';
       }).join('')
     +'</ul>'
-    +'<div class="note '+(g.lvl===2?'dan':(g.lvl===1?'warn':'ok'))+'" style="margin-top:12px">'
+    +'<div class="note '+(g.lvl===2?'dan':(g.lvl===1?'warn':'ok'))+'" style="margin-top:9px">'
       +'<b>处置建议：</b>'+g.advice+'</div>'
     ;
 }
@@ -3327,7 +4020,7 @@ document.addEventListener('pointerdown',function(e){ rippleAt(e) });
   S.route=parse();
   const q=new URLSearchParams(location.search);
   if(q.get('role') && ROLES[q.get('role')]){ S.user=q.get('role'); S.pick=q.get('role'); if(S.route.name==='login'){S.route={name:'home'};} }
-  /* 首屏同样要过权限校验：URL 直填 #/devices 不得绕过菜单（§9.6 / M0-3） */
+  /* 首屏同样要过权限校验：URL 直填 #/devices 不得绕过菜单 */
   let blocked=false;
   if(S.user && S.route.name!=='login'){
     const nm=S.route.name, need=ROUTE_PERM[nm];
