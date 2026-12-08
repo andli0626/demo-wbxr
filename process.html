@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PRD 编写过程说明</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root{
+--bg:#f7f9fc;
+--paper:#ffffff;
+--ink:#1a2433;
+--ink-2:#4a5a70;
+--ink-3:#7c8ba1;
+--line:#e3e9f2;
+--line-2:#cfd9e6;
+--brand:#1f6feb;
+--brand-soft:#e8f1ff;
+--accent:#0f9d8f;
+--warn:#c2410c;
+--warn-soft:#fff4ec;
+--danger:#c0392b;
+--ok:#1a7f4b;
+--code-bg:#f2f5fa;
+--shadow:0 1px 3px rgba(16,32,56,.06),0 8px 24px rgba(16,32,56,.05);
+--mono:"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:var(--sans);font-size:15.5px;line-height:1.75;
+-webkit-font-smoothing:antialiased;
+}
+
+.wrap{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0;min-height:100vh;}
+nav.toc{
+position:sticky;top:0;height:100vh;overflow-y:auto;
+background:var(--paper);border-right:1px solid var(--line);
+padding:26px 18px 40px;
+}
+nav.toc .brand{
+display:flex;align-items:center;gap:10px;
+font-size:12px;letter-spacing:.14em;color:var(--ink-3);
+text-transform:uppercase;margin-bottom:6px;
+}
+nav.toc .brand i{
+width:8px;height:8px;border-radius:50%;
+background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;
+}
+nav.toc .doc-title{font-size:15px;font-weight:700;line-height:1.45;margin-bottom:4px;}
+nav.toc .doc-meta{font-size:11.5px;color:var(--ink-3);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+#TOC ul{list-style:none;margin:0;padding:0;}
+#TOC>ul>li{margin:2px 0;}
+#TOC a{
+display:block;padding:5px 10px;border-radius:6px;
+color:var(--ink-2);text-decoration:none;font-size:13px;line-height:1.5;
+border-left:2px solid transparent;transition:all .15s;
+}
+#TOC a:hover{background:var(--brand-soft);color:var(--brand);}
+#TOC>ul>li>a{font-weight:600;color:var(--ink);font-size:13.5px;}
+#TOC ul ul a{font-size:12.5px;color:var(--ink-3);padding-left:22px;}
+#TOC ul ul ul a{padding-left:34px;font-size:12px;}
+main{padding:0 0 80px;}
+article{
+max-width:1080px;margin:0 auto;padding:44px 52px 60px;
+background:var(--paper);box-shadow:var(--shadow);
+border-radius:0 0 4px 4px;
+}
+
+h1{
+font-size:30px;line-height:1.35;font-weight:800;letter-spacing:.01em;
+margin:0 0 22px;padding-bottom:20px;border-bottom:3px solid var(--brand);
+}
+h2{
+font-size:22px;font-weight:750;margin:56px 0 18px;padding-left:14px;
+border-left:5px solid var(--brand);line-height:1.4;
+scroll-margin-top:20px;
+}
+h3{font-size:17.5px;font-weight:700;margin:34px 0 12px;color:#16283f;scroll-margin-top:20px;}
+h4{font-size:15.5px;font-weight:700;margin:24px 0 10px;color:var(--ink-2);}
+h1,h2,h3,h4{scroll-margin-top:16px;}
+
+p{margin:0 0 14px;}
+strong{color:#0d1b2e;font-weight:700;}
+em{color:var(--ink-2);}
+a{color:var(--brand);}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0;}
+ul,ol{margin:0 0 16px;padding-left:22px;}
+li{margin:5px 0;}
+li>p{margin-bottom:6px;}
+blockquote{
+margin:18px 0;padding:14px 18px;
+background:var(--brand-soft);border-left:4px solid var(--brand);
+border-radius:0 6px 6px 0;color:#1c3a63;
+}
+blockquote p:last-child{margin-bottom:0;}
+blockquote strong{color:#12305a;}
+
+table{
+width:100%;border-collapse:collapse;margin:18px 0 22px;
+font-size:13.5px;line-height:1.6;background:var(--paper);
+border:1px solid var(--line);border-radius:8px;overflow:hidden;
+display:block;overflow-x:auto;
+}
+thead{display:table-header-group;}
+tbody{display:table-row-group;}
+tr{display:table-row;}
+th,td{display:table-cell;padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+thead th{
+background:#eef3fa;color:#20334d;font-weight:700;font-size:12.5px;
+letter-spacing:.02em;white-space:nowrap;border-bottom:2px solid var(--line-2);
+position:sticky;top:0;
+}
+tbody tr:nth-child(even){background:#fafcfe;}
+tbody tr:hover{background:var(--brand-soft);}
+tbody tr:last-child td{border-bottom:none;}
+td code{white-space:nowrap;}
+
+thead th:first-child,tbody td:first-child{min-width:92px;}
+
+code{
+font-family:var(--mono);font-size:.88em;
+background:var(--code-bg);padding:1.5px 5px;border-radius:4px;
+color:#0b4f8a;border:1px solid #e6ecf5;
+}
+pre{
+background:#0f1b2d;color:#dbe7f7;padding:18px 20px;border-radius:8px;
+overflow-x:auto;margin:18px 0 22px;font-size:12.5px;line-height:1.6;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:12.5px;white-space:pre;}
+
+@media (max-width:1100px){
+.wrap{grid-template-columns:1fr;}
+nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);}
+#TOC{max-height:260px;overflow-y:auto;}
+article{padding:32px 22px 44px;}
+h1{font-size:24px;} h2{font-size:19px;}
+}
+@media print{
+body{background:#fff;font-size:11pt;}
+nav.toc{display:none;}
+.wrap{display:block;}
+article{box-shadow:none;max-width:none;padding:0;}
+h2{page-break-after:avoid;} table,pre,blockquote{page-break-inside:avoid;}
+a{color:#000;text-decoration:none;}
+thead th{position:static;}
+}
+
+blockquote.brief{
+margin:14px 0 22px;padding:11px 16px;
+background:#f4f8fb;border-left:3px solid #0f9d8f;border-radius:0 6px 6px 0;
+color:#33506e;font-size:13px;line-height:1.75;
+}
+blockquote.brief p{margin:0;}
+blockquote.brief strong{color:#0b7d72;letter-spacing:.5px;}
+
+figure{margin:20px 0 26px;}
+figure img,p>img{
+display:block;width:100%;max-width:100%;height:auto;
+border:1px solid #dde5f0;border-radius:8px;
+box-shadow:0 2px 12px rgba(17,32,64,.07);
+}
+figcaption{
+margin-top:9px;font-size:12.3px;color:#6b7c93;text-align:center;line-height:1.6;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><div class="brand"><i></i><span>过程说明</span></div><div class="doc-title">PRD 编写过程<br>说明文档</div><div class="doc-meta">对应 PRD v1.4.1 · 2026-12-08<br>六轮迭代全过程复盘</div><div id="TOC">
+<ul>
+<li><a href="#ai精确微波消融仪全周期管理平台--prd-编写过程说明" id="toc-ai精确微波消融仪全周期管理平台--prd-编写过程说明">AI精确微波消融仪全周期管理平台
+· PRD 编写过程说明</a>
+<ul>
+<li><a href="#0-一句话概括" id="toc-0-一句话概括">0. 一句话概括</a></li>
+<li><a href="#1-起点一个-108-mb-的-html-文件" id="toc-1-起点一个-108-mb-的-html-文件">1. 起点：一个 1.08 MB 的 HTML
+文件</a>
+<ul>
+<li><a href="#11-输入是什么" id="toc-11-输入是什么">1.1
+输入是什么</a></li>
+<li><a href="#12-第一件事不是写文档是拆文件" id="toc-12-第一件事不是写文档是拆文件">1.2
+第一件事不是写文档，是拆文件</a></li>
+<li><a href="#13-拆出来的结论这是整份-prd-的地基" id="toc-13-拆出来的结论这是整份-prd-的地基">1.3 拆出来的结论（这是整份
+PRD 的地基）</a></li>
+<li><a href="#14-顺带做的三件环境核查" id="toc-14-顺带做的三件环境核查">1.4 顺带做的三件环境核查</a></li>
+</ul></li>
+<li><a href="#2-v10建立框架15-章--3-附录" id="toc-2-v10建立框架15-章--3-附录">2. v1.0：建立框架（15 章 + 3
+附录）</a>
+<ul>
+<li><a href="#21-先调研再动笔" id="toc-21-先调研再动笔">2.1
+先调研，再动笔</a></li>
+<li><a href="#22-调研结论如何变成产品判断" id="toc-22-调研结论如何变成产品判断">2.2
+调研结论如何变成产品判断</a></li>
+<li><a href="#23-v10-的核心主张" id="toc-23-v10-的核心主张">2.3 v1.0
+的核心主张</a></li>
+<li><a href="#24-v10-的文档结构" id="toc-24-v10-的文档结构">2.4 v1.0
+的文档结构</a></li>
+<li><a href="#25-v10-交付时明确列出的阻塞项" id="toc-25-v10-交付时明确列出的阻塞项">2.5 v1.0
+交付时明确列出的阻塞项</a></li>
+</ul></li>
+<li><a href="#3-v11补上管好的那一半" id="toc-3-v11补上管好的那一半">3.
+v1.1：补上「管好」的那一半</a>
+<ul>
+<li><a href="#31-用户的第二条诉求" id="toc-31-用户的第二条诉求">3.1
+用户的第二条诉求</a></li>
+<li><a href="#32-冲突识别" id="toc-32-冲突识别">3.2 冲突识别</a></li>
+<li><a href="#33-处理方式独立成章--全量重编号" id="toc-33-处理方式独立成章--全量重编号">3.3 处理方式：独立成章 +
+全量重编号</a></li>
+<li><a href="#34-7-的内容设计" id="toc-34-7-的内容设计">3.4 §7
+的内容设计</a></li>
+<li><a href="#35-v11-的五条关键设计判断" id="toc-35-v11-的五条关键设计判断">3.5 v1.1 的五条关键设计判断</a></li>
+<li><a href="#36-权限模型的落地细节" id="toc-36-权限模型的落地细节">3.6
+权限模型的落地细节</a></li>
+<li><a href="#37-联动更新清单" id="toc-37-联动更新清单">3.7
+联动更新清单</a></li>
+</ul></li>
+<li><a href="#4-v12把流程画出来" id="toc-4-v12把流程画出来">4.
+v1.2：把流程画出来</a>
+<ul>
+<li><a href="#41-用户的第三条诉求" id="toc-41-用户的第三条诉求">4.1
+用户的第三条诉求</a></li>
+<li><a href="#42-冲突识别" id="toc-42-冲突识别">4.2 冲突识别</a></li>
+<li><a href="#43-处理方式附录-d20-张图按视角组织" id="toc-43-处理方式附录-d20-张图按视角组织">4.3 处理方式：附录 D，20
+张图按视角组织</a></li>
+<li><a href="#44-图里承载的关键判断" id="toc-44-图里承载的关键判断">4.4
+图里承载的关键判断</a></li>
+<li><a href="#45-两个附加机制" id="toc-45-两个附加机制">4.5
+两个附加机制</a></li>
+<li><a href="#46-一次修正d51-状态机的歧义" id="toc-46-一次修正d51-状态机的歧义">4.6 一次修正：D.5.1
+状态机的歧义</a></li>
+</ul></li>
+<li><a href="#5-v13推翻部署假设" id="toc-5-v13推翻部署假设">5.
+v1.3：推翻部署假设</a>
+<ul>
+<li><a href="#51-用户的第四条诉求" id="toc-51-用户的第四条诉求">5.1
+用户的第四条诉求</a></li>
+<li><a href="#52-冲突识别这是四次里最严重的一次" id="toc-52-冲突识别这是四次里最严重的一次">5.2
+冲突识别：这是四次里最严重的一次</a></li>
+<li><a href="#53-处理方式重定义首期交付形态" id="toc-53-处理方式重定义首期交付形态">5.3
+处理方式：重定义首期交付形态</a></li>
+<li><a href="#54-三条硬底线" id="toc-54-三条硬底线">5.4
+三条硬底线</a></li>
+<li><a href="#55-一个意外收益" id="toc-55-一个意外收益">5.5
+一个意外收益</a></li>
+<li><a href="#56-v13-的联动修订改动面最广的一次" id="toc-56-v13-的联动修订改动面最广的一次">5.6 v1.3
+的联动修订（改动面最广的一次）</a></li>
+</ul></li>
+<li><a href="#6-四个版本的演进规律" id="toc-6-四个版本的演进规律">6.
+四个版本的演进规律</a>
+<ul>
+<li><a href="#61-诉求性质的变化" id="toc-61-诉求性质的变化">6.1
+诉求性质的变化</a></li>
+<li><a href="#62-文档规模演进" id="toc-62-文档规模演进">6.2
+文档规模演进</a></li>
+<li><a href="#63-最终交付物规模v13" id="toc-63-最终交付物规模v13">6.3
+最终交付物规模（v1.3）</a></li>
+<li><a href="#64-哪些判断被推翻过" id="toc-64-哪些判断被推翻过">6.4
+哪些判断被推翻过</a></li>
+</ul></li>
+<li><a href="#7-校验方法与踩坑记录" id="toc-7-校验方法与踩坑记录">7.
+校验方法与踩坑记录</a>
+<ul>
+<li><a href="#71-渲染校验截图看不靠猜" id="toc-71-渲染校验截图看不靠猜">7.1 渲染校验：截图看，不靠猜</a></li>
+<li><a href="#72-宽表与图宽的量化校验" id="toc-72-宽表与图宽的量化校验">7.2 宽表与图宽的量化校验</a></li>
+<li><a href="#73-踩坑一样式块只取到第一个重要" id="toc-73-踩坑一样式块只取到第一个重要">7.3
+踩坑一：样式块只取到第一个（重要）</a></li>
+<li><a href="#74-踩坑二ascii-图的中文对齐" id="toc-74-踩坑二ascii-图的中文对齐">7.4 踩坑二：ASCII
+图的中文对齐</a></li>
+<li><a href="#75-踩坑三html-转义造成的假性超宽" id="toc-75-踩坑三html-转义造成的假性超宽">7.5 踩坑三：HTML
+转义造成的假性超宽</a></li>
+<li><a href="#76-踩坑四重编号的连锁覆盖" id="toc-76-踩坑四重编号的连锁覆盖">7.6 踩坑四：重编号的连锁覆盖</a></li>
+<li><a href="#77-校验清单可复用" id="toc-77-校验清单可复用">7.7
+校验清单（可复用）</a></li>
+</ul></li>
+<li><a href="#8-工具链与可复用资产" id="toc-8-工具链与可复用资产">8.
+工具链与可复用资产</a>
+<ul>
+<li><a href="#81-生成链路" id="toc-81-生成链路">8.1 生成链路</a></li>
+<li><a href="#82-关键脚本" id="toc-82-关键脚本">8.2 关键脚本</a></li>
+<li><a href="#83-会话中的工具使用统计" id="toc-83-会话中的工具使用统计">8.3 会话中的工具使用统计</a></li>
+<li><a href="#84-项目记忆" id="toc-84-项目记忆">8.4 项目记忆</a></li>
+</ul></li>
+<li><a href="#9-这套方法可复用的部分" id="toc-9-这套方法可复用的部分">9.
+这套方法可复用的部分</a>
+<ul>
+<li><a href="#91-面对大文件输入" id="toc-91-面对大文件输入">9.1
+面对大文件输入</a></li>
+<li><a href="#92-面对补充型诉求" id="toc-92-面对补充型诉求">9.2
+面对「补充」型诉求</a></li>
+<li><a href="#93-面对推翻型诉求" id="toc-93-面对推翻型诉求">9.3
+面对「推翻」型诉求</a></li>
+<li><a href="#94-写-prd-的几条硬规矩" id="toc-94-写-prd-的几条硬规矩">9.4 写 PRD 的几条硬规矩</a></li>
+<li><a href="#95-画图的几条规矩" id="toc-95-画图的几条规矩">9.5
+画图的几条规矩</a></li>
+</ul></li>
+<li><a href="#10-遗留与下一步" id="toc-10-遗留与下一步">10.
+遗留与下一步</a>
+<ul>
+<li><a href="#101-文档状态" id="toc-101-文档状态">10.1 文档状态</a></li>
+<li><a href="#102-阻塞项需业务方拍板" id="toc-102-阻塞项需业务方拍板">10.2 阻塞项（需业务方拍板）</a></li>
+<li><a href="#103-建议的时间节点" id="toc-103-建议的时间节点">10.3
+建议的时间节点</a></li>
+<li><a href="#104-若继续迭代" id="toc-104-若继续迭代">10.4
+若继续迭代</a></li>
+</ul></li>
+<li><a href="#11-v14-补记从写文档到做能跑的东西" id="toc-11-v14-补记从写文档到做能跑的东西">11. v1.4
+补记：从「写文档」到「做能跑的东西」</a>
+<ul>
+<li><a href="#111-交付物与规模" id="toc-111-交付物与规模">11.1
+交付物与规模</a></li>
+<li><a href="#112-为什么坚持单文件--零外链" id="toc-112-为什么坚持单文件--零外链">11.2 为什么坚持&quot;单文件 +
+零外链&quot;</a></li>
+<li><a href="#113-界面反过来改了文档" id="toc-113-界面反过来改了文档">11.3 界面反过来改了文档</a></li>
+<li><a href="#114-这一轮踩的四个坑都与验证有关" id="toc-114-这一轮踩的四个坑都与验证有关">11.4
+这一轮踩的四个坑（都与&quot;验证&quot;有关）</a></li>
+<li><a href="#115-文档侧的结构优化" id="toc-115-文档侧的结构优化">11.5
+文档侧的结构优化</a></li>
+<li><a href="#116-这一轮的方法论增量" id="toc-116-这一轮的方法论增量">11.6 这一轮的方法论增量</a></li>
+</ul></li>
+<li><a href="#12-v141-补记从能看到能上手" id="toc-12-v141-补记从能看到能上手">12. v1.4.1
+补记：从「能看」到「能上手」</a>
+<ul>
+<li><a href="#121-交付物变化" id="toc-121-交付物变化">12.1
+交付物变化</a></li>
+<li><a href="#122-三个设计决定" id="toc-122-三个设计决定">12.2
+三个设计决定</a></li>
+<li><a href="#123-这一轮踩的五个坑" id="toc-123-这一轮踩的五个坑">12.3
+这一轮踩的五个坑</a></li>
+<li><a href="#124-方法论增量" id="toc-124-方法论增量">12.4
+方法论增量</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</div></nav>
+<main><article>
+<h1 id="ai精确微波消融仪全周期管理平台--prd-编写过程说明">AI精确微波消融仪全周期管理平台
+· PRD 编写过程说明</h1>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档名称</td>
+<td>PRD 编写过程说明（Process Documentation）</td>
+</tr>
+<tr>
+<td>对应交付物</td>
+<td>《AI精确微波消融仪全周期管理平台 PRD》v1.3</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>文档定位</td>
+<td>复盘「一份 PRD
+是怎么被写出来的」——含输入如何被拆解、每一版改了什么、为什么这样改、哪些判断被推翻过、踩了哪些坑</td>
+</tr>
+<tr>
+<td>读者</td>
+<td>项目负责人 / 研发 / 产品 / 需要复用这套方法的人</td>
+</tr>
+<tr>
+<td>性质</td>
+<td><strong>过程记录，不是需求文档</strong>。需求以 PRD
+正文为准；本文只解释过程与理由</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0-一句话概括">0. 一句话概括</h2>
+<p>四轮需求输入，四个版本，<strong>每一次输入都推翻了上一版的一个关键假设</strong>——这不是文档没写好，而是产品认知在推进：v1.0
+以为「把大屏做成真数据」就够了，v1.1 发现缺的是「管好」的一半，v1.2
+发现文字说不清流程，v1.3 发现前两版的部署假设从根上就错了。</p>
+<pre><code>v1.0  现有大屏 → 系统性 PRD          15 章 + 3 附录     建立五阶段路线图与差异化定位
+v1.1  + 后台管理系统（管理员/普通用户） 16 章 + 3 附录     补上「可写入口」与权限模型
+v1.2  + 分角色图集（架构/流程/交互图）   16 章 + 4 附录     20 张图，把流程画出来
+v1.3  + 离线优先与本地化运行           17 章 + 4 附录     重定义首期交付形态</code></pre>
+<hr />
+<h2 id="1-起点一个-108-mb-的-html-文件">1. 起点：一个 1.08 MB 的 HTML
+文件</h2>
+<h3 id="11-输入是什么">1.1 输入是什么</h3>
+<p>用户的第一条诉求只有一句话：把这个 HTML 输出为
+PRD，进行系统性规划。</p>
+<p>输入文件 <code>AI精确微波消融仪全周期管理平台.html</code>：1.08
+MB、892 行、内联 ECharts、1920×1080 固定舞台等比缩放、三列八面板 + 顶部
+4 KPI + 底部 5 成果数字。</p>
+<h3 id="12-第一件事不是写文档是拆文件">1.2
+第一件事不是写文档，是拆文件</h3>
+<p>这个文件太大（单行最长超过 100
+KB），直接读会失败。实际的处理顺序是：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做法</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Read</code> 全文</td>
+<td>确认规模与性质</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>wc -c</code> / <code>wc -l</code></td>
+<td>量化体积</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>awk &#39;{print NR&quot;: &quot;length($0)}&#39; | sort -rn</code></td>
+<td>找出超长行（定位内联数据）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>排除超长行后导出结构到 <code>/tmp/mw_structure.txt</code></td>
+<td>得到可读骨架</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sed -n &#39;437,700p&#39;</code> 读数据配置区</td>
+<td>看数据从哪来</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>grep -n &quot;panel-title|data-t=&quot;</code></td>
+<td>提取面板清单</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>sed -n &#39;780,892p&#39;</code> 读页面主体</td>
+<td>看交互与脚本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-拆出来的结论这是整份-prd-的地基">1.3 拆出来的结论（这是整份
+PRD 的地基）</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>现状</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形态</td>
+<td>单个 HTML，内联 ECharts，双击离线打开</td>
+<td>✅ 演示体验优秀</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>全部来自文件内 <code>DEFAULT_DATA</code> 常量 + localStorage JSON
+编辑弹窗</td>
+<td>⚠️ <strong>手工维护，无数据来源</strong></td>
+</tr>
+<tr>
+<td>术中曲线</td>
+<td>前端随机数模拟（<code>simulate: true</code>，2 秒刷新）</td>
+<td>⚠️ 假曲线</td>
+</tr>
+<tr>
+<td>账号权限</td>
+<td>无</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>无</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>工单流转</td>
+<td>无</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>移动端</td>
+<td>无</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>数字</td>
+<td>67 台设备 / 677 例 / 96.8% 敏感度 / 100% 闭环率</td>
+<td>⚠️ 页面自身已标「演示数据 · 可编辑」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这个结论决定了整份 PRD
+的第一优先级</strong>：不是做功能，是让数字有来源。</p>
+<h3 id="14-顺带做的三件环境核查">1.4 顺带做的三件环境核查</h3>
+<p>写之前先确认了三件事，避免返工：</p>
+<ul>
+<li><strong>历史上下文</strong>：<code>conversation_search</code>
+检索是否讨论过该项目 →
+<strong>无任何历史背景</strong>，说明这是从零开始，不能假设用户已有共识。</li>
+<li><strong>本机工具链</strong>：<code>which pandoc</code> +
+<code>python3 -c &quot;import markdown&quot;</code> → 确认可用 pandoc
+路线生成静态网页。</li>
+<li><strong>相关资料</strong>：<code>find</code>
+全盘搜索「消融/微波」相关文件 → 确认除该 HTML 外无其他输入。</li>
+</ul>
+<hr />
+<h2 id="2-v10建立框架15-章--3-附录">2. v1.0：建立框架（15 章 + 3
+附录）</h2>
+<h3 id="21-先调研再动笔">2.1 先调研，再动笔</h3>
+<p>在写任何一行之前，加载了 <code>feature-spec</code> 技能（PRD
+写作规范），并做了一次 <code>domain_search</code>
+深度调研，主题覆盖：市场格局、厂商产品线与技术参数、AI
+辅助规划现状、NMPA
+三类软件注册要求、基层配置与运维痛点、设备全生命周期管理实践。</p>
+<h3 id="22-调研结论如何变成产品判断">2.2 调研结论如何变成产品判断</h3>
+<p>这一步是 v1.0
+最有价值的部分——<strong>五条外部事实直接决定了路线图排序</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>调研到的事实</th>
+<th>转化为的产品判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用于「治疗计划制定」的 AI 软件按第三类管理；2021 年至 2026 年 6 月
+NMPA 批准的 127 张 AI 医用软件证中 126 张为三类</td>
+<td>AI 规划<strong>不排进前 18
+个月</strong>。注册周期以年计，不能当功能模块排期</td>
+</tr>
+<tr>
+<td>公开案例：某院 6 个月检测十余台微波消融仪，<strong>两台功率衰减超
+20%</strong> 需换微波源</td>
+<td>质控校准台账是<strong>最有差异化价值且合规门槛最低</strong>的模块 →
+提到阶段三 P0</td>
+</tr>
+<tr>
+<td>微波消融针集采中选均价 3,589.9 元/支（安徽降幅 65.48%）</td>
+<td>设备+耗材差价模式不可持续 → 平台支撑「按例服务、按质收费」</td>
+</tr>
+<tr>
+<td>公开调研称 85%
+县级医院无微波消融设备，但捐赠设备常因医生不会设参数而闲置；可做肿瘤微创介入的医生不足
+8,000 人</td>
+<td>「培训」不是加分项，是<strong>开机率的前置条件</strong> → M11
+保留</td>
+</tr>
+<tr>
+<td>2025 年中标金额：亿高 30.79%、康友 28.79%、德文 20.15%，TOP3 近
+80%</td>
+<td>不与头部比临床参数，差异化定位在<strong>设备侧运营</strong>（质控/运维/培训/开机率）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-v10-的核心主张">2.3 v1.0 的核心主张</h3>
+<p><strong>五阶段路线图，顺序不可颠倒</strong>：</p>
+<pre><code>阶段一  M0–M3 月    数据可信化    M0 底座 + M1 设备接入 + M9 大屏真实化
+阶段二  M4–M6 月    运维闭环      M6 告警工单 + M10 移动端
+阶段三  M7–M12 月   质控与运营    M5 质控校准 + M8 运营分析 + M11 培训实训
+阶段四  M13–M18 月  临床数据化    M4 术中监控真实化 + M7 随访回流
+阶段五  M19–M36 月  临床智能化    M2 AI 初筛 + M3 AI 规划（以注册获批为前提）</code></pre>
+<p>理由：临床智能的注册周期以年计，而运维与质控的数字化可以在 3–6
+个月内产生可量化收益。</p>
+<h3 id="24-v10-的文档结构">2.4 v1.0 的文档结构</h3>
+<p>15 章 + 3
+附录：阅读指引与结论摘要、背景与问题陈述、产品定位与目标、用户与角色、业务全景、产品架构与模块地图、功能需求详述（M0–M11）、非功能需求、数据模型与接口草案、合规注册与安全、指标体系、路线图与优先级、风险依赖、开放问题，加术语表
+/ 竞品对照 / 参考资料。</p>
+<h3 id="25-v10-交付时明确列出的阻塞项">2.5 v1.0
+交付时明确列出的阻塞项</h3>
+<p>文档没有假装什么都知道，而是把 4 个必须拍板的问题放在最前面：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>为什么阻塞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设备遥测协议与点表能否授权？</td>
+<td>拿不到原始点表，M1 无法开工，是最大单点风险</td>
+</tr>
+<tr>
+<td>M4 术中监控 / M7 随访的医疗器械属性，书面结论是什么？</td>
+<td>决定设计边界（只读、不建议、不决策）</td>
+</tr>
+<tr>
+<td>项目主体是院校产教融合还是厂商内部系统？</td>
+<td>决定 M11 培训模块做不做</td>
+</tr>
+<tr>
+<td>67 台 / 28 家 / 677 例是规划目标还是实装？</td>
+<td>决定是否立刻启动真实数据接入</td>
+</tr>
+</tbody>
+</table>
+<p>另外主动提了一条反对意见：<strong>大屏上的「到场闭环 30
+min」在县域医共体场景下不现实</strong>（跨乡镇、含交通），必须按区域分级设
+SLA，否则上线后必然违约、然后数据开始变形。</p>
+<hr />
+<h2 id="3-v11补上管好的那一半">3. v1.1：补上「管好」的那一半</h2>
+<h3 id="31-用户的第二条诉求">3.1 用户的第二条诉求</h3>
+<blockquote>
+<p>除了大屏以外，还需要对应的后台管理系统，包括：管理员、普通用户（含角色分类）</p>
+</blockquote>
+<h3 id="32-冲突识别">3.2 冲突识别</h3>
+<p>v1.0 把大屏当成产品主体来规划，只在 §5.1 表现层提了一句「运营 Web
+端」。但用户的诉求暴露了一个结构性问题：<strong>大屏是只读的，没有它就无法配置系统、无法管理账号、无法录入数据</strong>。也就是说，v1.0
+规划的所有模块（M0–M11）都缺少落地入口。</p>
+<h3 id="33-处理方式独立成章--全量重编号">3.3 处理方式：独立成章 +
+全量重编号</h3>
+<p>新增 <strong>§7 后台管理系统（管理端）</strong>，原 §7–§13 顺延为
+§8–§14。这里有一个必须小心的技术细节：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 章节号整体后移 1 位：13→14, 12→13, ... 7→8</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 必须从高到低，否则 7→8 后再处理 8→9 会连锁覆盖</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> old <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">13</span>, <span class="dv">6</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    new <span class="op">=</span> old <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, ln <span class="kw">in</span> <span class="bu">enumerate</span>(lines):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> re.match(<span class="vs">rf&#39;</span><span class="dv">^</span><span class="vs">## </span><span class="sc">{</span>old<span class="sc">}</span><span class="ch">\.</span><span class="vs"> &#39;</span>, ln):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            lines[i] <span class="op">=</span> ln.replace(<span class="ss">f&#39;## </span><span class="sc">{</span>old<span class="sc">}</span><span class="ss">. &#39;</span>, <span class="ss">f&#39;## </span><span class="sc">{</span>new<span class="sc">}</span><span class="ss">. &#39;</span>, <span class="dv">1</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> re.match(<span class="vs">rf&#39;</span><span class="dv">^</span><span class="vs">### </span><span class="sc">{</span>old<span class="sc">}</span><span class="ch">\.</span><span class="dv">\d</span><span class="op">+</span><span class="vs"> &#39;</span>, ln):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            lines[i] <span class="op">=</span> re.sub(<span class="vs">rf&#39;</span><span class="dv">^</span><span class="vs">### </span><span class="sc">{</span>old<span class="sc">}</span><span class="ch">\.</span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> &#39;</span>, <span class="vs">rf&#39;### </span><span class="sc">{</span>new<span class="sc">}</span><span class="dv">.</span><span class="ch">\1</span><span class="vs"> &#39;</span>, ln)</span></code></pre></div>
+<p><strong>交叉引用也要同步</strong>：先 <code>Grep</code> 全文
+<code>§\d+</code> 摸清所有引用点，再逐个修正。实际结果是：原先指向
+§10/§11 的引用在顺延后恰好全部正确，只有 <code>§10.2 中的目标值</code>
+需要手工改为 <code>§11.2</code>。</p>
+<h3 id="34-7-的内容设计">3.4 §7 的内容设计</h3>
+<p>12
+小节：定位与边界、账号分层、管理员分类、普通用户角色分类、权限模型、菜单结构、各角色工作台、管理员专属需求、普通用户通用能力、账号生命周期与安全策略、与大屏/移动端关系、交付节奏。</p>
+<p><strong>账号分层</strong>：</p>
+<pre><code>后台账号
+├─ 管理员类（可配置系统、可管理他人账号）
+│   ├─ A1 超级管理员（平台级，建议 ≤3 人）
+│   ├─ A2 机构管理员（租户级，每家医院/院校 1–2 人）
+│   └─ A3 运维管理员（技术运维）
+└─ 普通用户类（只做业务）
+    ├─ U1 设备科  ├─ U2 临床  ├─ U3 运维工程师  ├─ U4 服务调度
+    ├─ U5 质控与注册  ├─ U6 院校教师  ├─ U7 学员  └─ U8 只读观察者</code></pre>
+<h3 id="35-v11-的五条关键设计判断">3.5 v1.1 的五条关键设计判断</h3>
+<table>
+<thead>
+<tr>
+<th>判断</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分类依据是「是否配置系统、是否管理他人」，<strong>不是职级高低</strong></td>
+<td>一线工程师的设备可见范围可能比医院主管更广</td>
+</tr>
+<tr>
+<td><strong>禁止直接给单个用户授权</strong></td>
+<td>权限不可追溯，离职审计困难；唯一例外是限时紧急授权</td>
+</tr>
+<tr>
+<td><strong>机构管理员 A2 不能自定义角色</strong>，仅超级管理员 A1
+可</td>
+<td>避免各机构权限口径不一</td>
+</tr>
+<tr>
+<td><strong>运维管理员 A3 只能看技术元数据，不得看业务内容</strong></td>
+<td>最小必要原则的落地，也是医疗审计的高频问题点</td>
+</tr>
+<tr>
+<td><strong>离职强制交接</strong>：仍是设备责任人、持有未闭环工单或待执行质控时<strong>阻止停用</strong></td>
+<td>防止停用后出现无人负责的设备与工单</td>
+</tr>
+</tbody>
+</table>
+<h3 id="36-权限模型的落地细节">3.6 权限模型的落地细节</h3>
+<ul>
+<li>权限点固定命名 <code>模块:资源:动作</code>，动作集固定为
+<code>view / create / update / approve / export / disable</code> ——
+便于审计检索与权限盘点。</li>
+<li><strong>三层校验缺一不可</strong>：前端隐藏只是体验，接口鉴权是主防线，数据层过滤是兜底。</li>
+<li><strong>后台是唯一可写入口</strong>：现有大屏的「JSON
+编辑数据」弹窗在生产环境必须移除。</li>
+</ul>
+<h3 id="37-联动更新清单">3.7 联动更新清单</h3>
+<p>§0.1 结论（点明「缺的那一半是管好」）、§0.3 假设（+A13/A14，共 14
+项）、§3 角色映射、§5.1 表现层分工、§5.2 模块表、§12.2 RICE（后台框架
+54.0、审计与高危权限 80.0）、§12.3
+阶段一范围（账号权限必须同期落地）、§13 风险（+R13–R16）、§14
+开放问题（+Q13–Q18）、附录 A 术语（+11 条）。</p>
+<p>其中一条判断值得单独留档：<strong>账号与权限必须与数据接入同期落地</strong>，否则第一批真实数据进来就是「谁都能看、谁都能改」——医疗场景下这个口子一旦开了就再也收不回来。</p>
+<hr />
+<h2 id="4-v12把流程画出来">4. v1.2：把流程画出来</h2>
+<h3 id="41-用户的第三条诉求">4.1 用户的第三条诉求</h3>
+<blockquote>
+<p>分别从不同用户视角，补充：架构图、流程图、交互图等</p>
+</blockquote>
+<h3 id="42-冲突识别">4.2 冲突识别</h3>
+<p>v1.1
+写完后，权限模型与角色分类在文字上是完整的，但<strong>说不清「谁在什么时候做什么、异常了怎么办」</strong>。例如
+§7
+写了「离职强制交接」，但交接的具体步骤、阻塞点、谁来确认，全在字里行间，评审时无法快速对齐。</p>
+<h3 id="43-处理方式附录-d20-张图按视角组织">4.3 处理方式：附录 D，20
+张图按视角组织</h3>
+<table>
+<thead>
+<tr>
+<th>视角</th>
+<th>图</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全局</td>
+<td>系统分层与部署拓扑 / 数据血缘与口径链路 / 三端协同关系</td>
+<td>系统由什么组成、数字从哪来、三端怎么分工</td>
+</tr>
+<tr>
+<td>A1/A2 管理员</td>
+<td>权限治理闭环 / 账号生命周期 / 高危操作拦截时序</td>
+<td>权限怎么生效、账号怎么走、导出怎么被拦</td>
+</tr>
+<tr>
+<td>A3 运维</td>
+<td>采集链路与断网补传 / 网关部署与安全边界</td>
+<td>断网会不会丢数据、医院内网怎么接</td>
+</tr>
+<tr>
+<td>U1 设备科</td>
+<td>设备全生命周期状态机 / 扫码报修时序</td>
+<td>一台设备的全貌、报修到验收</td>
+</tr>
+<tr>
+<td>U2 临床</td>
+<td>手术日流程 / 术中异常时序</td>
+<td>术前术中术后、异常时平台做什么</td>
+</tr>
+<tr>
+<td>U3 工程师</td>
+<td>工单状态机 / 现场作业时序（含离线）</td>
+<td>工单怎么流转、没网怎么办</td>
+</tr>
+<tr>
+<td>U4 调度</td>
+<td>派单决策与 SLA 升级</td>
+<td>派给谁、超时怎么办</td>
+</tr>
+<tr>
+<td>U5 质控</td>
+<td>质控闭环流程 / 功率衰减判定决策树</td>
+<td>计划到复测、什么算超标</td>
+</tr>
+<tr>
+<td>U6/U7 师生</td>
+<td>培训与认证流程</td>
+<td>学员从入学到拿证</td>
+</tr>
+<tr>
+<td>U8 观察者</td>
+<td>指标下钻路径</td>
+<td>一个数字怎么追到底</td>
+</tr>
+<tr>
+<td>跨角色</td>
+<td>端到端时序：功率衰减超标</td>
+<td>一条完整链路的全貌</td>
+</tr>
+</tbody>
+</table>
+<p>类型覆盖：架构图 4 张、流程图 9 张、交互时序 6 张、状态机 2
+张、决策树 1 张。</p>
+<h3 id="44-图里承载的关键判断">4.4 图里承载的关键判断</h3>
+<p>图不只是文字的重复，它承载了一些<strong>写在文字里容易被忽略、画在图上就绕不过去</strong>的判断：</p>
+<ul>
+<li><strong>D.2.2
+数据血缘</strong>：大屏数字只能来自「报表与指标服务」，且必须携带<strong>数据截至时间</strong>与<strong>口径版本</strong>。这是「数据真实率
+100%」的技术兑现方式。</li>
+<li><strong>D.6.2
+术中异常</strong>：降功率是<strong>设备自身安全联锁</strong>，不是平台下发——平台只记录。这是
+M4 不构成医疗器械的关键论据。</li>
+<li><strong>D.4.1
+断网补传</strong>：数据缺失就<strong>如实标记缺失，不伪造不插值</strong>。补传数据带「补传」质量位，指标统计时可区分。</li>
+<li><strong>D.9.2
+决策树</strong>：用<strong>驻波比</strong>区分「匹配失谐」与「微波源衰减」——两者处置成本和停机时间完全不同。</li>
+<li><strong>D.3.3
+高危操作</strong>：审计记两次，<strong>意图</strong>与<strong>结果</strong>。即使导出中途失败，也能证明谁在什么时候试图导出什么。</li>
+</ul>
+<h3 id="45-两个附加机制">4.5 两个附加机制</h3>
+<p><strong>D.1 全景索引</strong>：20
+张图一表看完，含类型与「回答的问题」，方便评审时按角色挑图。</p>
+<p><strong>D.13 追溯矩阵</strong>：每张图 → 需求编号（20
+行）。并附一条<strong>反向检查</strong>规则：若某条 P0
+需求没有出现在任何一张图中，说明它缺少流程支撑，需补图或确认是否真的必要——建议每次范围评审执行一次。</p>
+<h3 id="46-一次修正d51-状态机的歧义">4.6 一次修正：D.5.1
+状态机的歧义</h3>
+<p>初版把「维修完成」画成第 4
+条分支向下流动，与「回到在用」的原意冲突，容易被读成两条路径。改为三条离开路径（质控不合格
+/ 告警 / 闲置）汇合后统一经「校准/维修/调拨完成」回流，消除歧义。</p>
+<p><strong>这次修正的触发方式是截图检查</strong>，不是自己读代码发现的——见第
+7 节。</p>
+<hr />
+<h2 id="5-v13推翻部署假设">5. v1.3：推翻部署假设</h2>
+<h3 id="51-用户的第四条诉求">5.1 用户的第四条诉求</h3>
+<blockquote>
+<p>首期，要求能够完全本地运行，离线可用，因为现场演示汇报的时候没有网络，再完善PRD文档</p>
+</blockquote>
+<h3 id="52-冲突识别这是四次里最严重的一次">5.2
+冲突识别：这是四次里最严重的一次</h3>
+<p>前三次诉求都是「补充」——加一章、加一附录，方向不变。<strong>这一次是「推翻」</strong>：</p>
+<p>v1.2 的假设 A5 明确写着「平台部署为云端多租户 +
+院内边缘网关混合架构」，而 §9
+非功能写着「可移植：云端多租户；支持私有化部署（为后续医院本地化需求预留）」——<strong>私有化是「以后再说」，不是首期</strong>。</p>
+<p>如果只是加几条「要能离线」的需求，会出现大量自相矛盾：登录要短信验证码（无网不可用）、告警要短信推送（无网不可用）、地图用在线底图（无网空白）、License
+在线校验（无网拒绝启动）。</p>
+<h3 id="53-处理方式重定义首期交付形态">5.3
+处理方式：重定义首期交付形态</h3>
+<p>新增 <strong>§8 离线优先与本地化运行（首期硬约束）</strong>，原
+§8–§14 顺延为 §9–§15。</p>
+<h4 id="第一步区分三种没网">第一步：区分三种「没网」</h4>
+<p>把「离线可用」当成一个需求会导致设计失误，因为现场至少存在三种不同的无网场景：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>现场情况</th>
+<th>真正的约束</th>
+<th>首期是否必须</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1 演示断网</strong></td>
+<td>会场无 Wi-Fi、4G 被屏蔽、投影电脑不联网</td>
+<td>单机可启动、全功能可演示、演示数据可复现</td>
+<td><strong>必须</strong></td>
+</tr>
+<tr>
+<td><strong>S2 院内隔离网</strong></td>
+<td>医院内网与外网物理隔离</td>
+<td>服务、数据库、账号、License、消息、文件全部本地自洽</td>
+<td><strong>必须</strong></td>
+</tr>
+<tr>
+<td><strong>S3 设备侧断链</strong></td>
+<td>设备—网关—平台之间网络中断</td>
+<td>采集不丢、恢复补传、时序不乱</td>
+<td>已由 M1-2/M1-9 覆盖</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键判断</strong>：S1 与 S2
+的技术后果高度重叠，所以<strong>只做一套本地化架构同时满足两者</strong>，不做「演示版
++
+生产版」两套。理由是：两套代码必然分叉，分叉后演示时展示的就不是将来要交付的东西——这恰恰是本项目当前最大的信任风险（现有交付物正是一个与产品无关的演示壳）。</p>
+<h4 id="第二步定义三种形态">第二步：定义三种形态</h4>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>用途</th>
+<th>网络</th>
+<th>数据</th>
+<th>首期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 演示态</td>
+<td>汇报、评审、参赛、路演</td>
+<td><strong>完全无网</strong></td>
+<td>固定演示快照（带水印）</td>
+<td>✅ 交付</td>
+</tr>
+<tr>
+<td>B 试点态</td>
+<td>1–2 家医院真实上线</td>
+<td>院内局域网，无公网</td>
+<td>真实遥测 + 真实业务</td>
+<td>✅ 交付</td>
+</tr>
+<tr>
+<td>C 云端态</td>
+<td>多院汇聚、跨院分析、AI 数据池</td>
+<td>公网</td>
+<td>多租户</td>
+<td>❌ 不交付，但架构必须预留</td>
+</tr>
+</tbody>
+</table>
+<h4 id="第三步12-项技术约束逐项可验证">第三步：12
+项技术约束（逐项可验证）</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>约束</th>
+<th>具体要求</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>零外链</td>
+<td>前端不引用任何远程资源；构建期扫描并在 CI 阻断</td>
+<td>断网时外链资源挂起，页面白块、字体回退、图表不渲染</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>零运行时下载</td>
+<td>运行时不对外发任何请求（含遥测、License、错误上报、更新检查）</td>
+<td>「能启动但偷偷要联网」在隔离网医院会被信息科直接否决</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>自包含运行时</td>
+<td>数据库与服务随包交付，无需安装 Docker/Java/Python/Node</td>
+<td>演示电脑通常没有管理员权限，也没时间装环境</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>字体本地化</td>
+<td>字体文件随包内置，不依赖系统字体回退</td>
+<td>字体回退改变排版宽度，导致现有大屏布局错位</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>地图底图离线</td>
+<td>须使用合规审图号的离线底图包；无法取得则改为区域统计表</td>
+<td>在线地图断网即空白；离线底图仍须满足地图合规</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>账号不依赖短信</td>
+<td>本地口令 + 首次强制改密，可选离线 TOTP</td>
+<td>无网时短信与企微均不可用，这是登录链路单点</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>消息离线降级</td>
+<td>降级为站内 + 浏览器通知 + 本地声音，状态显式标注</td>
+<td>告警触达是安全相关能力，静默失败比明确降级危险</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>License 离线校验</td>
+<td>本地签名文件，含机器指纹、有效期、功能范围</td>
+<td>演示当天断网导致无法启动是不可接受的事故</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>时间源</td>
+<td>本机时钟 + 服务端单调时钟保护；检测时间回拨</td>
+<td>离线环境时间不可信，影响 SLA 计时与数据时序</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>文件存储本地</td>
+<td>本地磁盘 + 统一抽象层；不暴露静态目录直链</td>
+<td>无对象存储可用；本地文件同样需要访问鉴权</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>更新离线导入</td>
+<td>离线更新包 + 签名校验 + 回滚</td>
+<td>隔离网不存在在线更新通道</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>端口与证书</td>
+<td>只监听本机或指定内网地址；自签证书 + 一键信任引导</td>
+<td>无公网域名与 CA，但登录口令仍应加密传输</td>
+</tr>
+</tbody>
+</table>
+<h4 id="第四步16-条-off-需求--断网演练">第四步：16 条 OFF 需求 +
+断网演练</h4>
+<p>**断网演练（Air-gapped
+Drill）**是这一章最重要的验收方式——<strong>不是看文档，而是拔网线跑一遍</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>动作</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>全新电脑，全程不连任何网络</td>
+<td>确认对外请求为 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>拷入交付包，运行自检</td>
+<td>全部检查项通过</td>
+</tr>
+<tr>
+<td>3</td>
+<td>双击启动</td>
+<td>5 分钟内可登录后台与打开大屏</td>
+</tr>
+<tr>
+<td>4</td>
+<td>走完整汇报动线</td>
+<td>无资源加载失败、无白块、无字体回退、无图表不渲染</td>
+</tr>
+<tr>
+<td>5</td>
+<td>抓包复核</td>
+<td>对外请求数为 0（含 DNS 查询）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>一键重置</td>
+<td>2 分钟内恢复初始快照</td>
+</tr>
+<tr>
+<td>7</td>
+<td>备份 → 破坏数据 → 恢复</td>
+<td>数据完整一致（含审计日志）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>改为院内局域网，第二台电脑访问</td>
+<td>功能一致、权限隔离生效</td>
+</tr>
+</tbody>
+</table>
+<p><strong>演练频率</strong>：首期交付前至少完整跑 2
+次（不同电脑、不同操作系统）；每次版本发布前重跑第 1–6
+步。<strong>未通过不得对外演示。</strong></p>
+<h3 id="54-三条硬底线">5.4 三条硬底线</h3>
+<ol type="1">
+<li><strong>License
+过期必须保留只读访问</strong>——锁死历史数据意味着质控与审计记录无法查阅，医疗合规上不可接受。</li>
+<li><strong>降级必须显式</strong>——任何因无网降级的链路都要在界面说明原因。静默失败比明确降级危险得多，用户会以为通知已经发出去了。</li>
+<li><strong>演示数据固定快照 + 不可关闭水印 +
+一键重置</strong>——离线包便于传播，误用风险随之上升。</li>
+</ol>
+<h3 id="55-一个意外收益">5.5 一个意外收益</h3>
+<p>R4（医院网络与信息安全审批周期长）<strong>概率由「高」降为「中」</strong>——纯本地部署无公网出口，审批面大幅收窄。离线能力意外解决了阶段一最大的实施障碍。</p>
+<h3 id="56-v13-的联动修订改动面最广的一次">5.6 v1.3
+的联动修订（改动面最广的一次）</h3>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>§0.3 假设</td>
+<td>A5 由「云端多租户 + 边缘网关」改为「首期纯本地离线」；新增
+A15–A17（共 17 项）</td>
+</tr>
+<tr>
+<td>§2.4 非目标</td>
+<td>新增「首期不做任何公网依赖」</td>
+</tr>
+<tr>
+<td>§5.1 分层架构</td>
+<td>新增首期实际部署图（形态 A/B 同机或同局域网）</td>
+</tr>
+<tr>
+<td>§6.1 M0</td>
+<td>M0-2 登录改本地口令；M0-5 消息加离线降级；M0-6 文件改本地 +
+抽象层；新增 M0-10 离线 License、M0-11 时间异常检测</td>
+</tr>
+<tr>
+<td>§6.2 M1</td>
+<td>新增 M1-11 演示数据源（形态 A 下替代网关）</td>
+</tr>
+<tr>
+<td>§6.3 M9</td>
+<td>M9-6 细化快照/水印/重置；新增 M9-9 零外链、M9-10 离线地图、M9-11
+字体本地化</td>
+</tr>
+<tr>
+<td>§9 非功能</td>
+<td>新增离线可用性、启动时长、资源占用三项</td>
+</tr>
+<tr>
+<td>§11.4 网络安全</td>
+<td>新增自签证书、更新包签名、License 防篡改、交付包校验</td>
+</tr>
+<tr>
+<td>§13 路线图</td>
+<td>阶段一加「离线出口标准」；阶段二加「迁移标准」；RICE 新增 3
+行离线项</td>
+</tr>
+<tr>
+<td>§14 风险</td>
+<td>新增 R17–R20；R4 概率下调</td>
+</tr>
+<tr>
+<td>§15 开放问题</td>
+<td>新增 Q19–Q24（共 24 项）</td>
+</tr>
+<tr>
+<td>附录 A</td>
+<td>新增 8 条术语</td>
+</tr>
+<tr>
+<td>附录 D</td>
+<td>新增 D.14 三张图；D.1 索引与 D.13 追溯矩阵各加 3 行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-四个版本的演进规律">6. 四个版本的演进规律</h2>
+<h3 id="61-诉求性质的变化">6.1 诉求性质的变化</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>诉求</th>
+<th>性质</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>输出 PRD，系统性规划</td>
+<td>从零建立</td>
+<td>调研 → 框架 → 全量撰写</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>还需要后台管理系统</td>
+<td><strong>补充</strong>（方向不变）</td>
+<td>独立成章 + 重编号</td>
+</tr>
+<tr>
+<td>v1.2</td>
+<td>从不同用户视角补充图</td>
+<td><strong>补充</strong>（表达方式）</td>
+<td>新增附录 + 追溯矩阵</td>
+</tr>
+<tr>
+<td>v1.3</td>
+<td>首期必须本地离线运行</td>
+<td><strong>推翻</strong>（假设错误）</td>
+<td>重定义形态 + 全量联动修订</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规律</strong>：越往后，改动面越广。v1.1 改了 10 处，v1.3 改了
+12 个章节 + 2 个附录。原因是后期的诉求会触及早期写死的假设。</p>
+<h3 id="62-文档规模演进">6.2 文档规模演进</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>章节</th>
+<th>附录</th>
+<th>假设</th>
+<th>风险</th>
+<th>开放问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0</td>
+<td>15</td>
+<td>3</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>16</td>
+<td>3</td>
+<td>14</td>
+<td>16</td>
+<td>18</td>
+</tr>
+<tr>
+<td>v1.2</td>
+<td>16</td>
+<td>4</td>
+<td>14</td>
+<td>16</td>
+<td>18</td>
+</tr>
+<tr>
+<td>v1.3</td>
+<td>17</td>
+<td>4</td>
+<td>17</td>
+<td>20</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-最终交付物规模v13">6.3 最终交付物规模（v1.3）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown 行数</td>
+<td>2,348</td>
+</tr>
+<tr>
+<td>字符数</td>
+<td>88,853</td>
+</tr>
+<tr>
+<td>二级章节</td>
+<td>20（含 4 个附录）</td>
+</tr>
+<tr>
+<td>三级小节</td>
+<td>77</td>
+</tr>
+<tr>
+<td>四级小节</td>
+<td>23</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>59</td>
+</tr>
+<tr>
+<td>图（代码块）</td>
+<td>34</td>
+</tr>
+<tr>
+<td>需求条目（M/ADM/USR/OFF）</td>
+<td>130</td>
+</tr>
+<tr>
+<td>Given/When/Then 验收标准</td>
+<td>115 处</td>
+</tr>
+<tr>
+<td>HTML 单文件</td>
+<td>约 240 KB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-哪些判断被推翻过">6.4 哪些判断被推翻过</h3>
+<table>
+<thead>
+<tr>
+<th>原判断</th>
+<th>被什么推翻</th>
+<th>现在的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大屏是产品主体</td>
+<td>用户提出需要后台管理系统</td>
+<td>大屏只解决「看清」，后台是唯一可写入口</td>
+</tr>
+<tr>
+<td>云端多租户 + 边缘网关</td>
+<td>用户提出首期必须离线</td>
+<td>首期纯本地，云端是阶段二目标</td>
+</tr>
+<tr>
+<td>私有化部署「为后续预留」</td>
+<td>同上</td>
+<td>私有化是首期唯一形态</td>
+</tr>
+<tr>
+<td>D.5.1 状态机四分支</td>
+<td>截图检查发现歧义</td>
+<td>三分支汇合后统一回流</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-校验方法与踩坑记录">7. 校验方法与踩坑记录</h2>
+<p>这一节是过程文档最有复用价值的部分——<strong>文档质量不是靠写得细，是靠验得狠</strong>。</p>
+<h3 id="71-渲染校验截图看不靠猜">7.1 渲染校验：截图看，不靠猜</h3>
+<p>生成静态网页后，用 headless Chrome 截图 + 视觉模型检查。共做了
+<strong>30 次截图检查</strong>，覆盖：首屏、架构章节、11
+列权限矩阵、账号分层树、菜单树、各角色工作台、6
+张多角色时序图、状态机、决策树、三形态图、部署拓扑、OFF 需求表。</p>
+<p><strong>截图检查发现的问题（自己读代码发现不了的）</strong>：</p>
+<ul>
+<li><strong>D.5.1
+状态机歧义</strong>：「维修完成」被读成向下流动，与原意冲突 →
+改为三分支汇合。</li>
+<li><strong>8.2 三形态图框线错位</strong>：中文双宽字符导致右侧框线不齐
+→ 改为按显示宽度脚本对齐。</li>
+<li><strong>表头换行误判</strong>：详见 7.3。</li>
+</ul>
+<h3 id="72-宽表与图宽的量化校验">7.2 宽表与图宽的量化校验</h3>
+<p>不只看截图，还用脚本量化：</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> unicodedata</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> w(s):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(<span class="dv">2</span> <span class="cf">if</span> unicodedata.east_asian_width(c) <span class="kw">in</span> <span class="st">&#39;WF&#39;</span> <span class="cf">else</span> <span class="dv">1</span> <span class="cf">for</span> c <span class="kw">in</span> s)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 逐个代码块计算最宽行，估算像素 = 宽度 × 7.6</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 阈值 1000px，超过即判定为横向溢出风险</span></span></code></pre></div>
+<p>最终结果：34 个图块宽度全部 ≤1000px，无横向溢出。</p>
+<h3 id="73-踩坑一样式块只取到第一个重要">7.3
+踩坑一：样式块只取到第一个（重要）</h3>
+<p><strong>现象</strong>：单独渲染表格做验证时，误判「表头换行」「表格被挤压」。</p>
+<p><strong>原因</strong>：验证脚本用正则
+<code>&lt;style[^&gt;]*&gt;(.*?)&lt;/style&gt;</code>
+只取到<strong>第一个</strong>样式块（pandoc 默认样式，495
+字符），漏掉了自定义 CSS（5,037 字符）。</p>
+<p><strong>正确做法</strong>：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 合并全部 style 块</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>css <span class="op">=</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(re.findall(<span class="vs">r&#39;&lt;style</span><span class="pp">[^&gt;]</span><span class="op">*</span><span class="vs">&gt;</span><span class="kw">(</span><span class="dv">.</span><span class="op">*?</span><span class="kw">)</span><span class="vs">&lt;/style&gt;&#39;</span>, h, re.S))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 测试页必须补 &lt;nav class=&quot;toc&quot;&gt;&lt;/nav&gt; 占位</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 否则 main 会落进 288px 的第一栅格列</span></span></code></pre></div>
+<p><strong>教训</strong>：验证工具本身会出错。误判比漏判更危险——它会让人去「修」一个不存在的问题。这次连续做了
+5 轮验证才定位到根因。</p>
+<h3 id="74-踩坑二ascii-图的中文对齐">7.4 踩坑二：ASCII 图的中文对齐</h3>
+<p><strong>现象</strong>：手写对齐的方框图，渲染后右侧框线全部错位。</p>
+<p><strong>原因</strong>：中文是双宽字符（<code>east_asian_width in &#39;WF&#39;</code>），按字符数补空格必然错位。</p>
+<p><strong>正确做法</strong>：用脚本按显示宽度填充，并断言每行宽度集合只有一个值。</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> col(title, items, inner):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    full <span class="op">=</span> inner <span class="op">+</span> <span class="dv">2</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    head <span class="op">=</span> <span class="st">&quot;┌─ &quot;</span> <span class="op">+</span> title <span class="op">+</span> <span class="st">&quot; &quot;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    fill <span class="op">=</span> full <span class="op">-</span> w(head) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> [head <span class="op">+</span> <span class="st">&quot;─&quot;</span> <span class="op">*</span> fill <span class="op">+</span> <span class="st">&quot;┐&quot;</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> it <span class="kw">in</span> items:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        pad <span class="op">=</span> full <span class="op">-</span> <span class="dv">2</span> <span class="op">-</span> w(it) <span class="op">-</span> <span class="dv">2</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        L.append(<span class="st">&quot;│ &quot;</span> <span class="op">+</span> it <span class="op">+</span> <span class="st">&quot; &quot;</span> <span class="op">*</span> <span class="bu">max</span>(<span class="dv">0</span>, pad) <span class="op">+</span> <span class="st">&quot; │&quot;</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    L.append(<span class="st">&quot;└&quot;</span> <span class="op">+</span> <span class="st">&quot;─&quot;</span> <span class="op">*</span> (full <span class="op">-</span> <span class="dv">2</span>) <span class="op">+</span> <span class="st">&quot;┘&quot;</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> L</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [ca[i] <span class="op">+</span> <span class="st">&quot;  &quot;</span> <span class="op">+</span> cb[i] <span class="op">+</span> <span class="st">&quot;  &quot;</span> <span class="op">+</span> cc[i] <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(ca))]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>widths <span class="op">=</span> {w(r) <span class="cf">for</span> r <span class="kw">in</span> rows}</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(widths) <span class="op">==</span> <span class="dv">1</span>, <span class="st">&quot;宽度不一致&quot;</span></span></code></pre></div>
+<h3 id="75-踩坑三html-转义造成的假性超宽">7.5 踩坑三：HTML
+转义造成的假性超宽</h3>
+<p><strong>现象</strong>：校验脚本报告 D.14.1 图有两行宽度 63（其余为
+60），判定为超宽。</p>
+<p><strong>原因</strong>：读取 HTML 中 <code>&lt;pre&gt;</code>
+内容时，<code>&gt;</code> / <code>&lt;</code> 已被转义为
+<code>&amp;gt;</code> / <code>&amp;lt;</code>，多算了字符数。</p>
+<p><strong>正确做法</strong>：按反转义后的原文判断宽度，不能直接量 HTML
+源码。</p>
+<h3 id="76-踩坑四重编号的连锁覆盖">7.6 踩坑四：重编号的连锁覆盖</h3>
+<p><strong>现象</strong>：章节顺延时如果从低到高处理（7→8、8→9……），7
+变成 8 后会被后续的 8→9 再次覆盖。</p>
+<p><strong>正确做法</strong>：</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 必须从高到低</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> old <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">14</span>, <span class="dv">7</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    new <span class="op">=</span> old <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> re.sub(<span class="vs">rf&#39;</span><span class="dv">^</span><span class="vs">## </span><span class="sc">{</span>old<span class="sc">}</span><span class="ch">\.</span><span class="vs"> &#39;</span>, <span class="ss">f&#39;## </span><span class="sc">{</span>new<span class="sc">}</span><span class="ss">. &#39;</span>, t, flags<span class="op">=</span>re.M)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> re.sub(<span class="vs">rf&#39;</span><span class="dv">^</span><span class="vs">### </span><span class="sc">{</span>old<span class="sc">}</span><span class="ch">\.</span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> &#39;</span>, <span class="vs">rf&#39;### </span><span class="sc">{</span>new<span class="sc">}</span><span class="dv">.</span><span class="ch">\1</span><span class="vs"> &#39;</span>, t, flags<span class="op">=</span>re.M)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> re.sub(<span class="vs">rf&#39;§</span><span class="sc">{</span>old<span class="sc">}</span><span class="ex">(</span><span class="fu">?!</span><span class="dv">\d</span><span class="ex">)</span><span class="vs">&#39;</span>, <span class="ss">f&#39;§</span><span class="sc">{</span>new<span class="sc">}</span><span class="ss">&#39;</span>, t)   <span class="co"># 交叉引用同步，注意负向先行断言</span></span></code></pre></div>
+<p>注意 <code>(?!\d)</code> 负向先行断言——否则 <code>§1</code> 会误匹配
+<code>§14</code> 的前缀。</p>
+<h3 id="77-校验清单可复用">7.7 校验清单（可复用）</h3>
+<p>每轮交付前执行：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查项</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HTML 结构完整</td>
+<td><code>nav.toc</code> / <code>&lt;main&gt;</code> /
+<code>&lt;article&gt;</code> 各出现 1 次</td>
+</tr>
+<tr>
+<td>2</td>
+<td>章节数与预期一致</td>
+<td>统计 <code>&lt;h2 id=</code> / <code>&lt;h3 id=</code> /
+<code>&lt;h4 id=</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>目录覆盖新增章节</td>
+<td>检查 <code>&lt;main&gt;</code> 之前是否含新章节关键词</td>
+</tr>
+<tr>
+<td>4</td>
+<td>图块无横向溢出</td>
+<td>脚本量化最宽行 ≤1000px</td>
+</tr>
+<tr>
+<td>5</td>
+<td>宽表无裁切</td>
+<td>单独渲染该表，按真实正文宽度截图</td>
+</tr>
+<tr>
+<td>6</td>
+<td>关键图语义无歧义</td>
+<td>截图 + 视觉模型读图，问「这几条分支是否清晰」</td>
+</tr>
+<tr>
+<td>7</td>
+<td>交叉引用无失效</td>
+<td><code>grep -o &#39;§\d+(\.\d+)?&#39; | sort -u</code> 核对编号范围</td>
+</tr>
+<tr>
+<td>8</td>
+<td>计数与文档头声明一致</td>
+<td>假设数 / 风险数 / 开放问题数逐一核对</td>
+</tr>
+<tr>
+<td>9</td>
+<td>版本号四处同步</td>
+<td>文档信息表、侧栏标签、状态行、文末标记</td>
+</tr>
+<tr>
+<td>10</td>
+<td>交付前渲染全流程</td>
+<td>重新 pandoc + layout，勿用旧 HTML</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-工具链与可复用资产">8. 工具链与可复用资产</h2>
+<h3 id="81-生成链路">8.1 生成链路</h3>
+<pre><code>Markdown（唯一源文件）
+   │  pandoc -f gfm -t html5 --standalone --toc --toc-depth=3
+   │         --css=/tmp/prd_style.css --embed-resources
+   ▼
+原始 HTML（含 pandoc 默认样式 + 自定义 CSS 两个 style 块）
+   │  python3 /tmp/prd_layout.py（重排为侧边目录 + 阅读区）
+   ▼
+单文件离线 HTML（约 240 KB，无外部依赖）</code></pre>
+<h3 id="82-关键脚本">8.2 关键脚本</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/tmp/prd_style.css</code></td>
+<td>自定义样式（约 5 KB）：侧栏、表格、代码块、打印友好</td>
+</tr>
+<tr>
+<td><code>/tmp/prd_layout.py</code></td>
+<td>把 pandoc 输出重排为侧边目录布局；剥离
+title-block；注入侧栏头部</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-会话中的工具使用统计">8.3 会话中的工具使用统计</h3>
+<p>整个过程共 <strong>206 次工具调用</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>次数</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bash</td>
+<td>88</td>
+<td>拆解 HTML、重编号、生成网页、量化校验、截图</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>40</td>
+<td>联动修订正文</td>
+</tr>
+<tr>
+<td>ViewImage</td>
+<td>30</td>
+<td>渲染校验（读截图）</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>22</td>
+<td>读取文档片段确认上下文</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>8</td>
+<td>写正文、CSS、布局脚本、章节草稿</td>
+</tr>
+<tr>
+<td>present_files</td>
+<td>4</td>
+<td>每版交付</td>
+</tr>
+<tr>
+<td>TaskUpdate / TaskCreate</td>
+<td>5</td>
+<td>任务跟踪</td>
+</tr>
+<tr>
+<td>Grep</td>
+<td>3</td>
+<td>查交叉引用与结构</td>
+</tr>
+<tr>
+<td>DeferExecuteTool</td>
+<td>2</td>
+<td><code>conversation_search</code>、<code>domain_search</code></td>
+</tr>
+<tr>
+<td>ToolSearch / Skill / show_widget</td>
+<td>各 1</td>
+<td>检索历史、加载 PRD 规范、路线图可视化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>观察</strong>：Bash 占 43%，Edit 占 19%，ViewImage 占
+15%——<strong>校验类操作（截图 + 量化 +
+结构检查）约占三分之一</strong>，这与「写得细不如验得狠」是一致的。</p>
+<h3 id="84-项目记忆">8.4 项目记忆</h3>
+<p>在 <code>.workbuddy/memory/2026-12-08.md</code> 记录了三件事：</p>
+<ol type="1">
+<li>现状核查结论（后续所有规划的基线）</li>
+<li>每版的核心主张、关键判断、联动改动清单</li>
+<li><strong>校验教训</strong>（样式块、中文对齐、HTML
+转义、重编号顺序）</li>
+</ol>
+<p>记忆的作用是让下一轮不必重新踩坑。</p>
+<hr />
+<h2 id="9-这套方法可复用的部分">9. 这套方法可复用的部分</h2>
+<h3 id="91-面对大文件输入">9.1 面对大文件输入</h3>
+<ol type="1">
+<li>先量化规模（<code>wc</code>、找最长行），不要直接读</li>
+<li>排除超长数据行，导出可读骨架</li>
+<li>分区读：数据配置区 / 结构区 / 脚本区</li>
+<li>用 <code>grep</code>
+提取关键结构（面板标题、数据字段、状态标记）</li>
+</ol>
+<h3 id="92-面对补充型诉求">9.2 面对「补充」型诉求</h3>
+<ol type="1">
+<li>先 <code>Grep</code> 全文交叉引用，摸清改动波及面</li>
+<li>新章节内容先写到临时文件，再一次性插入</li>
+<li>重编号用脚本，<strong>从高到低</strong>，注意 <code>(?!\d)</code>
+负向先行断言</li>
+<li>改完核对小节编号与全部 <code>§</code> 引用</li>
+</ol>
+<h3 id="93-面对推翻型诉求">9.3 面对「推翻」型诉求</h3>
+<ol type="1">
+<li>先明确指出<strong>被推翻的是哪条假设</strong>，写在最前面</li>
+<li>不要局部打补丁——列出受影响的全部章节，逐个联动修订</li>
+<li>在文档头留下「本次修订推翻了什么」的记录，避免后人误读</li>
+</ol>
+<h3 id="94-写-prd-的几条硬规矩">9.4 写 PRD 的几条硬规矩</h3>
+<table>
+<thead>
+<tr>
+<th>规矩</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每条需求带 Given/When/Then</td>
+<td>可独立测试，避免「差不多实现了」</td>
+</tr>
+<tr>
+<td>所有目标值标注为「初判假设」</td>
+<td>未经校准的数字会被当成承诺</td>
+</tr>
+<tr>
+<td>明确写出「不做」什么</td>
+<td>防范围蔓延；非目标比目标更能约束范围</td>
+</tr>
+<tr>
+<td>阻塞项放在最前面</td>
+<td>让人先拍板，而不是读完 20 章才发现卡住</td>
+</tr>
+<tr>
+<td>每个数字都要能下钻到明细</td>
+<td>汇报时必然被追问</td>
+</tr>
+<tr>
+<td>主动提反对意见</td>
+<td>例如「到场闭环 30 min 在县域不现实」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-画图的几条规矩">9.5 画图的几条规矩</h3>
+<table>
+<thead>
+<tr>
+<th>规矩</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图按<strong>视角</strong>组织，不按模块</td>
+<td>评审时按角色挑图最快</td>
+</tr>
+<tr>
+<td>每张图配「读图要点」</td>
+<td>写清该图承载的判断与红线</td>
+</tr>
+<tr>
+<td>图 → 需求追溯矩阵</td>
+<td>验证图不是装饰</td>
+</tr>
+<tr>
+<td>反向检查：P0 需求是否都出现在某张图中</td>
+<td>缺流程支撑的需求要么补图、要么删掉</td>
+</tr>
+<tr>
+<td>合规红线画在图上</td>
+<td>比写在文字里更难被忽略</td>
+</tr>
+<tr>
+<td>用脚本对齐中文方框图</td>
+<td>手工对齐必然错位</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-遗留与下一步">10. 遗留与下一步</h2>
+<h3 id="101-文档状态">10.1 文档状态</h3>
+<p>v1.3 仍是<strong>初稿</strong>。文档头明确写着：待确认假设 17
+项、开放问题 24 项，确认后转 v1.4 冻结范围。</p>
+<h3 id="102-阻塞项需业务方拍板">10.2 阻塞项（需业务方拍板）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>阻塞级别</th>
+<th>需谁回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>设备遥测协议与点表能否授权？</td>
+<td><strong>阻塞</strong></td>
+<td>商务 / 研发</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>M4/M7 医疗器械属性书面结论？</td>
+<td><strong>阻塞</strong></td>
+<td>注册顾问</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>项目主体是院校产教融合还是厂商内部系统？</td>
+<td><strong>阻塞</strong></td>
+<td>项目负责人</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>67 台 / 28 家 / 677 例是规划目标还是实装？</td>
+<td><strong>阻塞</strong></td>
+<td>项目负责人</td>
+</tr>
+<tr>
+<td>Q19</td>
+<td>演示电脑的具体环境？</td>
+<td><strong>阻塞</strong>（v1.3 新增）</td>
+<td>项目负责人</td>
+</tr>
+<tr>
+<td>Q20</td>
+<td>离线 License 的商务形态？</td>
+<td><strong>阻塞</strong>（v1.3 新增）</td>
+<td>商务 / 项目负责人</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-建议的时间节点">10.3 建议的时间节点</h3>
+<table>
+<thead>
+<tr>
+<th>事项</th>
+<th>建议时间</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q19 / Q20 / Q23 定稿</td>
+<td>阶段一第 1 个月</td>
+<td>直接决定交付包形态与工期</td>
+</tr>
+<tr>
+<td>离线技术选型锁定</td>
+<td>阶段一第 1 个月</td>
+<td>选错会波及 M0 与 M9 全部工作</td>
+</tr>
+<tr>
+<td>协议授权谈判完成</td>
+<td>阶段一第 1 个月</td>
+<td>M1 全部阻塞于此</td>
+</tr>
+<tr>
+<td>注册顾问书面分类界定</td>
+<td>阶段一第 1 个月</td>
+<td>M4/M7 设计定稿前提</td>
+</tr>
+<tr>
+<td>演示数据集口径审定</td>
+<td>阶段一第 2 个月</td>
+<td>避免演示数字与规划目标打架</td>
+</tr>
+<tr>
+<td>首次断网演练</td>
+<td>阶段一第 2 个月</td>
+<td>尽早暴露交付包问题</td>
+</tr>
+</tbody>
+</table>
+<h3 id="104-若继续迭代">10.4 若继续迭代</h3>
+<ul>
+<li><strong>v1.4 冻结范围</strong>：17 项假设与 24
+个开放问题逐条确认后冻结。</li>
+<li><strong>阶段一完成后</strong>：用真实数据建基线，回头调整 §13.2
+中的全部目标值（文档已注明当前值均为假设）。</li>
+<li><strong>图集可选增强</strong>：附录 D 的 23
+张图如需在汇报中修改，可转为 draw.io / Mermaid
+可编辑格式（纯文本图结构可直接映射）。</li>
+</ul>
+<hr />
+<h2 id="11-v14-补记从写文档到做能跑的东西">11. v1.4
+补记：从「写文档」到「做能跑的东西」</h2>
+<p>第 5
+次输入要求三件事：搭一个静态演示系统、把整个功能流程串起来、并把这个过程补回文档。这一次的工作性质与前四轮不同——前四轮是<strong>改文字</strong>，这一轮是<strong>写代码，再用代码反过来校验文字</strong>。</p>
+<h3 id="111-交付物与规模">11.1 交付物与规模</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>演示系统</td>
+<td><code>demo/index.html</code>，单文件约 107
+KB，零外链、零依赖、双击即开</td>
+</tr>
+<tr>
+<td>页面</td>
+<td>13 个（登录 / 工作台 / 大屏 / 设备列表 / 设备详情 / 告警 / 工单 /
+质控 / 报表 / 账号 / 审计 / 培训 / 离线自检）</td>
+</tr>
+<tr>
+<td>交互</td>
+<td>告警转工单、派单、接单、到场、完工、验收、质控提交与判定、质控转整改工单、角色切换、审计实时写入</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>折线、柱状全部手写 SVG（无图表库，避免外链）</td>
+</tr>
+<tr>
+<td>截图</td>
+<td>13 张，1440×1000 无头渲染 → JPEG（1240px / q78）→ base64 内联进
+PRD</td>
+</tr>
+<tr>
+<td>代码量</td>
+<td>单文件约 2,050 行（CSS 约 460 行、JS 约 1,500 行、数据约 90
+行）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-为什么坚持单文件--零外链">11.2 为什么坚持&quot;单文件 +
+零外链&quot;</h3>
+<p>这不是洁癖，是 §8 的硬约束在演示层的直接投影：</p>
+<ul>
+<li>现场断网是既定事实，任何 CDN 依赖都会在投影仪上变成白屏；</li>
+<li>单文件意味着&quot;拷进 U
+盘就能带走&quot;，也意味着汇报时不会因为路径错误丢样式；</li>
+<li>反过来，它逼出了一条更严格的实现纪律：<strong>不能用现成图表库，就自己画
+SVG；不能用外部字体，就用系统栈</strong>。</li>
+</ul>
+<p>最终用 <code>grep</code> 验证：文件中不存在任何 <code>http://</code>
+/ <code>https://</code>、<code>src=</code> 属性与
+<code>@import</code>。这条验证写进了 §9.9 的验收清单（Network
+面板对外请求为 0）。</p>
+<h3 id="113-界面反过来改了文档">11.3 界面反过来改了文档</h3>
+<p>做界面的过程中，有四处文字判断被界面逼着改了：</p>
+<table>
+<thead>
+<tr>
+<th>原文字判断</th>
+<th>界面暴露的问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;工单状态机：创建 → 受理 → 派单 → …&quot;</td>
+<td>9 个状态做进看板需要 9 列，屏幕上放不下也没法讲</td>
+<td>界面收敛为 4 列（待派单 / 处理中 / 待验收 /
+已闭环），文档明确&quot;看板列是聚合视图，底层状态不合并&quot;</td>
+</tr>
+<tr>
+<td>&quot;质控合格/不合格&quot;</td>
+<td>二分会丢掉最有价值的信息：<strong>为什么不合格</strong></td>
+<td>改为三段判定（合格 / 关注 / 超标）+ 判定树（失谐 vs
+源衰减），反向补进 §6.6</td>
+</tr>
+<tr>
+<td>&quot;设备状态：在用 / 维修 / 停用&quot;</td>
+<td>与质控状态混在一起，导致派错工单</td>
+<td>拆成&quot;设备状态&quot;与&quot;质控状态&quot;两套标记，写进 §9.5.4</td>
+</tr>
+<tr>
+<td>&quot;学员可查看设备信息&quot;</td>
+<td>学员账号能看到真实设备数据，与 §12 的分类界定冲突</td>
+<td>改为学员账号不可见任何真实设备数据，写进 §9.6 并加粗</td>
+</tr>
+</tbody>
+</table>
+<p>第 4
+条最值得记：<strong>文字上&quot;方便教学&quot;是合理的，落到界面上就是合规风险。</strong></p>
+<h3 id="114-这一轮踩的四个坑都与验证有关">11.4
+这一轮踩的四个坑（都与&quot;验证&quot;有关）</h3>
+<ol type="1">
+<li><strong>多行字符串导致的整页白屏</strong>：在单引号 JS
+字符串里直接换行写 ASCII 图，语法错误，整页空白。截图是纯背景色、13
+张图字节数完全相同（5854 B）——这个&quot;完全相同&quot;就是最强的错误信号。</li>
+<li><strong>类名不匹配</strong>：抽屉 HTML 写
+<code>class=&quot;drawer-h&quot;</code>，CSS 定义
+<code>.dr-h</code>，于是标题与关闭按钮各占一行。肉眼一眼能看出，但只看代码很难发现——<strong>因为两处都&quot;看起来对&quot;</strong>。</li>
+<li><strong>转义泄漏</strong>：判定理由里含
+<code>&lt;b&gt;</code>，渲染时用了
+<code>esc()</code>，页面上直接显示成文本标签。</li>
+<li><strong>伪随机生成的非法日期</strong>：用字符编码算月份，算出
+<code>2026-15-02</code>、<code>2026-19-06</code>。这类错误在代码里完全&quot;合法&quot;，只有看渲染结果才会发现。</li>
+</ol>
+<p>四条的共同点：<strong>都不是逻辑错，而是&quot;看结果才能发现&quot;的错</strong>。所以这一轮的验证方式是&quot;改一处
+→ 截图 → 读图&quot;，共渲染约 30 次。</p>
+<h3 id="115-文档侧的结构优化">11.5 文档侧的结构优化</h3>
+<p>用户同时要求&quot;优化结构、提升可读性&quot;。做了三件事，都不动原有编号（避免
+40 多处交叉引用连锁出错）：</p>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>内容</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增 §0.4 文档地图</td>
+<td>8 行层次表 + 3 条阅读路径（决策者 15 min / 研发 60 min / 合规 30
+min）</td>
+<td>2,600 行的文档有了入口</td>
+</tr>
+<tr>
+<td>每章加「本章速览」</td>
+<td>17 条，每条一句话：回答什么 / 关键结论 / 关联章节</td>
+<td>可以只读速览判断是否要细读</td>
+</tr>
+<tr>
+<td>截图用 figure + 图注</td>
+<td>13 张图统一宽度、边框、图注居中</td>
+<td>图不再是&quot;贴上去的图片&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>代价是文件体积：内联 13 张截图后，PRD 从 240 KB 涨到 2.25
+MB。这是个明确的取舍——<strong>换&quot;单文件可发送、离线可看&quot;，接受&quot;打开稍慢&quot;</strong>。如果不接受，把
+<code>demo/shots/</code> 目录一起发即可，图片可改为外链引用。</p>
+<h3 id="116-这一轮的方法论增量">11.6 这一轮的方法论增量</h3>
+<p>前四轮验证的是&quot;文档内部是否自洽&quot;，这一轮验证的是&quot;文档与实现是否一致&quot;。后者更狠：</p>
+<blockquote>
+<p><strong>文字可以含糊，界面不能。</strong>
+一个流程在文档里写成&quot;支持多种处置方式&quot;，看不出问题；做成界面就必须回答&quot;到底几个按钮、谁点、点了之后状态变成什么&quot;。凡是回答不上来的地方，就是需求没想清楚的地方。</p>
+</blockquote>
+<p>这也是 §9.1
+那条「界面即需求」原则的由来——它不是设计口号，是这一轮实际被逼出来的验收标准。</p>
+<hr />
+<h2 id="12-v141-补记从能看到能上手">12. v1.4.1
+补记：从「能看」到「能上手」</h2>
+<p>第 6
+次输入只有一句话：「演示的更加逼真，有必要的用户交互与动效」。</p>
+<p>这句话看着像&quot;加点动画&quot;，落到实现上有明确的技术含义：<strong>当前的演示系统只有&quot;跳转&quot;这一种交互</strong>。筛选框是装饰、翻页按钮是死链、状态只能靠按钮按顺序推、点一下只弹一个
+Toast。评审人只要把鼠标放到筛选框里敲两个字，就会立刻判断&quot;这是静态页面&quot;。</p>
+<p>所以这一轮的目标不是&quot;更好看&quot;，而是<strong>把每一处&quot;看起来能点&quot;的地方变成真的能点</strong>，并且让动效只做一件事：解释系统正在发生什么。</p>
+<h3 id="121-交付物变化">12.1 交付物变化</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>v1.4</th>
+<th>v1.4.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件规模</td>
+<td>107 KB / 约 2,050 行</td>
+<td>162 KB / 约 2,460 行</td>
+</tr>
+<tr>
+<td>可执行动作</td>
+<td>约 20 类（跳转 + 状态推进）</td>
+<td><strong>45
+类</strong>（含筛选、排序、分页、勾选、拖拽、向导、命令面板、二次确认）</td>
+</tr>
+<tr>
+<td>截图</td>
+<td>13 张</td>
+<td>16 张（新增视角菜单、质控向导、命令面板）</td>
+</tr>
+<tr>
+<td>动效</td>
+<td>抽屉滑入、Toast</td>
+<td>三层反馈体系 + 静帧开关（§9.5.10）</td>
+</tr>
+<tr>
+<td>PRD 变化</td>
+<td>—</td>
+<td>新增 §9.5.10，§9.2 增补第 6 条原则，验收清单加 4 项</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-三个设计决定">12.2 三个设计决定</h3>
+<p><strong>一、动效按&quot;三层反馈&quot;设计，而不是按&quot;好看&quot;设计。</strong></p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>回答的问题</th>
+<th>手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>即时（≤200 ms）</td>
+<td>我点到了吗</td>
+<td>涟漪、按下位移、悬停描边</td>
+</tr>
+<tr>
+<td>过程</td>
+<td>系统在算吗</td>
+<td>顶部进度条、错峰入场、描边生长、数字滚动、SLA 逐秒</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>改了什么</td>
+<td>卡片落列、角标 ±1、审计新增高亮、Toast 说明</td>
+</tr>
+</tbody>
+</table>
+<p>按这个框架下来，动画的时长就有了依据：<strong>单次 ≤400 ms，错峰 ≤260
+ms</strong>。超过就不是反馈而是表演。也因此明确列了&quot;不做&quot;清单：3D
+翻转、粒子、视差——医疗场景里这些会让专业感受损。</p>
+<p><strong>二、拖拽必须带&quot;拒绝理由&quot;。</strong></p>
+<p>工单看板允许把卡片从「待派单」拖到「处理中」，但不允许从「待派单」直接拖到「已闭环」。如果只是静默失败，用户会以为界面坏了；所以落位失败时给出的是具体原因：<em>&quot;看板列只做聚合，不能跳过接单→到场直接完工&quot;</em>、<em>&quot;当前身份无验收权限，请切换
+U1 设备科&quot;</em>。</p>
+<p>这条把 §6.4
+的状态机从文档约束变成了<strong>用户能感知的约束</strong>——评审时不用讲，拖一下就看到。</p>
+<p><strong>三、质控从&quot;一张表单&quot;改成&quot;三步向导 + 实时仪表&quot;。</strong></p>
+<p>原实现是弹窗里三个输入框，提交后才出结论。改成分步后：第一步独立出&quot;前置检查&quot;（任一项不通过就该终止，而不是带病判定）；第二步的仪表把
+0–10%–20%–30% 四段区间与指针同时摊开，输入 78.6 W
+的瞬间指针落进红区、结论变「超标」、理由写成&quot;驻波比 1.18 正常 →
+微波源衰减&quot;。</p>
+<p><strong>同一套判定逻辑，从&quot;提交后才知道&quot;变成&quot;边输边看见&quot;，说服力差一个量级。</strong></p>
+<h3 id="123-这一轮踩的五个坑">12.3 这一轮踩的五个坑</h3>
+<ol type="1">
+<li><strong>动画让截图看起来&quot;页面缺了一半&quot;</strong>。<code>reveal</code>
+动画带 <code>animation-fill-mode:both</code>，截图若落在 100 ms
+处，下半屏 opacity 仍是 0；KPI 数字也停在 56.5 而不是
+88.6。第一反应是&quot;布局塌了&quot;，实际是<strong>抓拍时机问题</strong>。解法：加
+<code>?still=1</code>
+静帧模式，关动效、关数字滚动、直接给终态——顺带也解决了低配投影机掉帧。</li>
+<li><strong><code>new Event(&#39;input&#39;)</code>
+不冒泡，导致&quot;筛选没生效&quot;的误判</strong>。自动化脚本里用它触发输入，而监听挂在
+<code>document</code>
+上，事件根本到不了。差点去改一段本来正确的筛选代码。教训与 v1.4 第 1
+条同源：<strong>验证工具本身会出错，而且比代码更隐蔽</strong>。</li>
+<li><strong>抽屉的滑入动画不触发</strong>。整页 <code>innerHTML</code>
+重渲染时，抽屉元素是&quot;带着 <code>.on</code>
+类被创建&quot;的，浏览器没有起始态可过渡。改为创建后连等两帧
+<code>requestAnimationFrame</code> 再加类。</li>
+<li><strong>SLA 倒计时缓存了工单号而不是「工单号 +
+状态」</strong>。同一张工单从「待派单」推到「已到场」后，抽屉里仍显示按初始状态算出的
+6 h 33 m，而正确值应是 2 h 24 m。缓存键必须包含状态。</li>
+<li><strong>表格最后一列两个按钮被裁掉半个</strong>。8 列 +
+两个按钮超出容器宽度，视觉上&quot;忽略&quot;被切在卡片边缘。改法不是硬压宽度，而是<strong>主操作
++ ⋯
+更多菜单</strong>——既解决溢出，也更像真实后台（不常用动作收进溢出菜单）。</li>
+</ol>
+<h3 id="124-方法论增量">12.4 方法论增量</h3>
+<p>v1.4 得出的结论是&quot;界面即需求&quot;；这一轮补上后半句：</p>
+<blockquote>
+<p><strong>能看只证明想清楚了，能上手才证明做完了。</strong></p>
+<p>判别方法很土：把鼠标交给对方，看他会不会去点筛选框、会不会拖卡片、会不会按
+ESC。<strong>他尝试的第一个动作，就是这个页面在他心里的真实定位</strong>——是&quot;PPT
+的一页&quot;，还是&quot;能用的系统&quot;。</p>
+</blockquote>
+<p>也正因为如此，本轮把验收清单从&quot;截图是否齐全&quot;改成了可操作项：筛选时焦点不能丢、拖拽跳步要给理由、质控指针要随输入动、静帧模式下必须是完整终态。</p>
+<hr />
+<p><strong>文档结束 · 过程说明 · 对应 PRD v1.4.1</strong></p>
+</article></main>
+</div>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI精确微波消融仪全周期管理平台 · 需求交付物</title>
+<meta name="description" content="AI精确微波消融仪全周期管理平台 需求交付物导航：产品需求文档、平台概览、可交互演示系统、PRD 编写过程说明。">
+<style>
+:root{
+  --bg:#030816;
+  --bg-2:#050d20;
+  --panel:rgba(13,32,64,.55);
+  --panel-hi:rgba(20,48,92,.72);
+  --line:rgba(74,158,255,.20);
+  --line-hi:rgba(94,196,255,.55);
+  --txt:#e8f2ff;
+  --txt-2:#9db6d8;
+  --txt-3:#6b83a8;
+  --cyan:#27d6ff;
+  --blue:#3b82f6;
+  --green:#34d399;
+  --orange:#fbbf24;
+  --purple:#a78bfa;
+  --red:#fb6b6b;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:var(--bg);color:var(--txt);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 620px at 8% -8%, rgba(39,214,255,.13) 0%, transparent 62%),
+    radial-gradient(900px 560px at 96% 6%, rgba(59,130,246,.16) 0%, transparent 60%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(52,211,153,.09) 0%, transparent 64%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+/* 网格底纹 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(74,158,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(74,158,255,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 22%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 22%,#000 20%,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 72px}
+
+/* ===== 顶栏 ===== */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px 0 0;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:40px;height:40px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(39,214,255,.22),rgba(59,130,246,.14));
+  border:1px solid rgba(94,196,255,.42);
+  box-shadow:0 0 0 4px rgba(39,214,255,.05),0 8px 22px rgba(0,0,0,.35);
+  position:relative;overflow:hidden;
+}
+.mark svg{width:21px;height:21px}
+.brand-t{font-size:14.5px;font-weight:650;letter-spacing:.2px}
+.brand-s{font-size:11.5px;color:var(--txt-3);font-family:var(--mono);letter-spacing:.6px;margin-top:1px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  font-size:11.5px;color:var(--txt-2);padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(9,22,46,.6);
+  display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(8px);
+}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* ===== Hero ===== */
+.hero{padding:64px 0 46px}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;letter-spacing:2.4px;color:var(--cyan);
+  font-family:var(--mono);text-transform:uppercase;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(39,214,255,.32);background:rgba(39,214,255,.07);
+}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+h1{
+  margin:24px 0 0;font-size:clamp(30px,4.4vw,50px);line-height:1.22;font-weight:750;
+  letter-spacing:-.5px;
+  background:linear-gradient(96deg,#ffffff 6%,#bfe4ff 42%,#7fd4ff 68%,#5ee2c8 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{
+  margin-top:20px;max-width:760px;font-size:15px;line-height:1.85;color:var(--txt-2);
+}
+.sub b{color:#cfe8ff;font-weight:600}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.m-item{display:flex;flex-direction:column;gap:3px}
+.m-v{font-family:var(--mono);font-size:19px;font-weight:600;color:#dff1ff;letter-spacing:.4px}
+.m-k{font-size:11.5px;color:var(--txt-3);letter-spacing:.6px}
+.m-item+.m-item{padding-left:26px;border-left:1px solid rgba(74,158,255,.16)}
+
+/* ===== 卡片区 ===== */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
+.sec-head h2{font-size:15px;font-weight:650;letter-spacing:.4px}
+.sec-head span{font-size:11.5px;color:var(--txt-3);font-family:var(--mono);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{
+  position:relative;display:block;overflow:hidden;
+  padding:24px 24px 22px;border-radius:16px;
+  background:linear-gradient(165deg,var(--panel),rgba(6,16,36,.72));
+  border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 38px rgba(2,8,20,.45);
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,box-shadow .28s;
+  text-decoration:none;color:inherit;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(420px 220px at var(--mx,20%) var(--my,0%),color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{
+  transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 52%,transparent);
+  box-shadow:0 2px 4px rgba(0,0,0,.35),0 22px 52px rgba(2,8,20,.6),0 0 0 1px color-mix(in srgb,var(--ac) 18%,transparent) inset;
+}
+.card:hover::after{opacity:1}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.c-ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:color-mix(in srgb,var(--ac) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac) 34%,transparent);
+  color:var(--ac);
+  transition:transform .3s,box-shadow .3s;
+}
+.c-ico svg{width:21px;height:21px}
+.card:hover .c-ico{transform:scale(1.06) rotate(-3deg);box-shadow:0 0 20px color-mix(in srgb,var(--ac) 34%,transparent)}
+.c-no{font-family:var(--mono);font-size:12px;color:var(--txt-3);letter-spacing:1.2px;padding-top:3px}
+.c-title{margin:18px 0 0;font-size:17.5px;font-weight:650;letter-spacing:.1px;display:flex;align-items:center;gap:8px}
+.c-title .arw{
+  font-size:13px;color:var(--ac);opacity:0;transform:translateX(-5px);
+  transition:opacity .25s,transform .25s;
+}
+.card:hover .c-title .arw{opacity:1;transform:translateX(0)}
+.c-desc{margin-top:9px;font-size:13.2px;line-height:1.75;color:var(--txt-2)}
+.c-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.tag{
+  font-size:10.8px;color:var(--txt-2);padding:3.5px 9px;border-radius:6px;
+  background:rgba(74,158,255,.07);border:1px solid rgba(74,158,255,.16);
+  font-family:var(--mono);letter-spacing:.2px;
+}
+.card .file{
+  position:absolute;right:20px;bottom:16px;font-family:var(--mono);font-size:10.5px;
+  color:rgba(107,131,168,.55);letter-spacing:.3px;
+}
+
+/* ===== 说明条 ===== */
+.note{
+  margin-top:34px;padding:18px 22px;border-radius:13px;
+  background:rgba(9,22,46,.5);border:1px solid var(--line);
+  border-left:2px solid rgba(39,214,255,.55);
+  font-size:12.8px;line-height:1.9;color:var(--txt-2);
+}
+.note b{color:#cfe8ff;font-weight:600}
+.note code{
+  font-family:var(--mono);font-size:11.6px;padding:1.5px 6px;border-radius:5px;
+  background:rgba(39,214,255,.09);color:#8fe3ff;border:1px solid rgba(39,214,255,.16);
+}
+footer{
+  margin-top:40px;padding-top:22px;border-top:1px solid rgba(74,158,255,.13);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:11.8px;color:var(--txt-3);font-family:var(--mono);letter-spacing:.4px;
+}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:44px 0 34px}
+  .hero-meta{gap:18px}
+  .m-item+.m-item{padding-left:18px}
+  .wrap{padding:0 18px 56px}
+  .top{flex-direction:column;align-items:flex-start;gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.7" stroke-linecap="round">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7fe9ff"/><stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient></defs>
+          <path d="M3 13h3l2-6 3.2 12 2.6-8 1.6 4h5.6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-t">AI精确微波消融仪 · 全周期管理平台</div>
+        <div class="brand-s">MICROWAVE ABLATION PLATFORM / DELIVERABLES</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><i class="dot"></i>静态站点 · 离线可用</span>
+      <span class="badge">GitHub Pages Ready</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">Requirements Package</div>
+    <h1>需求分析与产品设计<br>交付物总览</h1>
+    <p class="sub">
+      覆盖 <b>产品需求文档</b>、<b>平台能力概览</b>、<b>可交互演示系统</b> 与 <b>PRD 编写过程说明</b> 四部分。
+      所有页面均为单文件自包含 HTML，图片内嵌、无外部依赖，可离线打开，也可直接作为静态站点发布。
+    </p>
+    <div class="hero-meta">
+      <div class="m-item"><span class="m-v">4</span><span class="m-k">交付物</span></div>
+      <div class="m-item"><span class="m-v">11</span><span class="m-k">角色视角</span></div>
+      <div class="m-item"><span class="m-v">26</span><span class="m-k">界面截图</span></div>
+      <div class="m-item"><span class="m-v">0</span><span class="m-k">外部依赖</span></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>交付内容</h2>
+    <span>/ CONTENTS</span>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="prd.html" style="--ac:var(--cyan)">
+      <div class="c-top">
+        <div class="c-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>
+          </svg>
+        </div>
+        <div class="c-no">01</div>
+      </div>
+      <div class="c-title">产品需求文档 <span class="arw">→</span></div>
+      <p class="c-desc">完整 PRD：业务背景与目标、角色与权限矩阵、11 类演示身份、设备全生命周期闭环、告警与工单、质控校准、报表指标、审计合规，含 26 张高保真界面截图与字段级定义。</p>
+      <div class="c-tags"><span class="tag">PRD</span><span class="tag">字段规格</span><span class="tag">权限矩阵</span><span class="tag">状态机</span></div>
+      <span class="file">prd.html</span>
+    </a>
+
+    <a class="card" href="demo/index.html" style="--ac:var(--green)">
+      <div class="c-top">
+        <div class="c-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="3.5" width="19" height="14" rx="2.5"/>
+            <path d="M8 21h8M12 17.5V21"/><path d="M7.5 10.5l2 2 3.5-4 3 3"/>
+          </svg>
+        </div>
+        <div class="c-no">02</div>
+      </div>
+      <div class="c-title">可交互演示系统 <span class="arw">→</span></div>
+      <p class="c-desc">纯前端离线演示：登录与角色切换、指挥大屏、设备档案、遥测详情、告警中心、工单看板与抽屉、质控向导、报表、权限审计。可点击、可操作，无需后端。</p>
+      <div class="c-tags"><span class="tag">Prototype</span><span class="tag">10+ 模块</span><span class="tag">可点击</span><span class="tag">离线</span></div>
+      <span class="file">demo/index.html</span>
+    </a>
+
+    <a class="card" href="overview.html" style="--ac:var(--purple)">
+      <div class="c-top">
+        <div class="c-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="M7 15l3.5-4.5 3 2.5L20 6"/>
+          </svg>
+        </div>
+        <div class="c-no">03</div>
+      </div>
+      <div class="c-title">平台能力概览 <span class="arw">→</span></div>
+      <p class="c-desc">单页演示型总览：平台定位、核心能力图谱、六步业务闭环、数据与集成架构、价值指标，适合汇报与评审场景快速传达整体方案。</p>
+      <div class="c-tags"><span class="tag">Overview</span><span class="tag">汇报页</span><span class="tag">能力图谱</span></div>
+      <span class="file">overview.html</span>
+    </a>
+
+    <a class="card" href="process.html" style="--ac:var(--orange)">
+      <div class="c-top">
+        <div class="c-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3.5 2"/>
+          </svg>
+        </div>
+        <div class="c-no">04</div>
+      </div>
+      <div class="c-title">PRD 编写过程说明 <span class="arw">→</span></div>
+      <p class="c-desc">梳理需求来源、信息采集与验证方法、文档结构与取舍依据、评审迭代记录，说明结论是如何得出、边界是如何划定，便于交接与复用。</p>
+      <div class="c-tags"><span class="tag">方法论</span><span class="tag">过程留痕</span><span class="tag">可复用</span></div>
+      <span class="file">process.html</span>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <b>使用说明</b> · 四个页面均为单文件自包含 HTML（样式、脚本、截图全部内嵌），双击即可在浏览器打开，无需服务器与网络。
+    Markdown 源文档位于 <code>docs/</code> 目录，界面截图位于 <code>demo/shots/</code>。
+    部署为静态站点时，将仓库根目录作为站点根即可，入口为 <code>index.html</code>。
+  </div>
+
+  <footer>
+    <span>AI 精确微波消融仪全周期管理平台 · 需求分析交付物</span>
+    <span>STATIC / SELF-CONTAINED / v1.0</span>
+  </footer>
+
+</div>
+
+<script>
+/* 卡片跟随光斑 */
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('mousemove',function(e){
+    var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+</script>
+</body>
+</html>
