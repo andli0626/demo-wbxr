@@ -211,13 +211,13 @@ footer{
     <h1>需求分析与产品设计<br>交付物总览</h1>
     <p class="sub">
       覆盖 <b>产品需求文档</b>、<b>平台能力概览</b>、<b>可交互演示系统</b> 与 <b>PRD 编写过程说明</b> 四部分。
-      正文均为单文件自包含 HTML（图片与样式内嵌），可离线打开；右下角的 <b>评审意见</b> 面板接入云数据库，
+      门户、概览与编写过程三页为单文件自包含 HTML；PRD 正文与样式内嵌、44 张截图以相对路径引用 <code>demo/shots/</code>，整仓可离线打开；右下角的 <b>评审意见</b> 面板接入云数据库，
       供评审人逐条留意见、跨设备同步，断网时自动降级为提示，不影响正文阅读。
     </p>
     <div class="hero-meta">
       <div class="m-item"><span class="m-v">4</span><span class="m-k">交付物</span></div>
       <div class="m-item"><span class="m-v">11</span><span class="m-k">角色视角</span></div>
-      <div class="m-item"><span class="m-v">30</span><span class="m-k">界面截图</span></div>
+      <div class="m-item"><span class="m-v">44</span><span class="m-k">界面截图</span></div>
       <div class="m-item"><span class="m-v">云端</span><span class="m-k">评审意见同步</span></div>
     </div>
   </section>
@@ -240,7 +240,7 @@ footer{
         <div class="c-no">01</div>
       </div>
       <div class="c-title">产品需求文档 <span class="arw">→</span></div>
-      <p class="c-desc">完整 PRD：业务背景与目标、角色与权限矩阵、11 类演示身份、设备全生命周期闭环、告警与工单、质控校准、报表指标、审计合规，含 26 张高保真界面截图与字段级定义。</p>
+      <p class="c-desc">完整 PRD：业务背景与目标、角色与权限矩阵、11 类演示身份、设备全生命周期闭环、告警与工单、质控校准、AI 辅助诊断、报表指标、审计合规，含 44 张高保真界面截图与字段级定义。</p>
       <div class="c-tags"><span class="tag">PRD</span><span class="tag">字段规格</span><span class="tag">权限矩阵</span><span class="tag">状态机</span></div>
       <span class="file">prd.html</span>
     </a>
@@ -295,7 +295,7 @@ footer{
   </div>
 
   <div class="note">
-    <b>使用说明</b> · 四个页面正文均为单文件自包含 HTML（样式、脚本、截图全部内嵌），双击即可在浏览器打开，无需服务器与网络。
+    <b>使用说明</b> · 门户、概览、编写过程三页为单文件自包含 HTML；PRD 正文与样式内嵌，44 张截图以相对路径引用 <code>demo/shots/</code>。全部页面双击即可在浏览器打开，无需服务器与网络。
     <b style="color:#8fe3ff">评审意见</b>面板的数据存在云数据库 <code>review_comments</code>，需联网使用；离线时面板会提示不可用，正文照常阅读。
     Markdown 源文档位于 <code>docs/</code> 目录，界面截图位于 <code>demo/shots/</code>。
     部署为静态站点时，将仓库根目录作为站点根即可，入口为 <code>index.html</code>。

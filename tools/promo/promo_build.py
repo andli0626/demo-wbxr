@@ -7,14 +7,17 @@
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 
-ROOT   = '/Users/lilin/我的待办/需求分析-微波消融'
-WORK   = ROOT + '/promo'
+# 所有路径相对脚本自身解析，换机器 / 换目录后无需改代码
+HERE   = os.path.dirname(os.path.abspath(__file__))
+ROOT   = os.path.dirname(os.path.dirname(HERE))   # 仓库根：tools/promo -> tools -> .
+WORK   = HERE
 DSHOT  = ROOT + '/demo/shots'          # 现有干净截图(31-44)
 NSHOT  = WORK + '/shots'               # 新截干净截图(p01-p16)
 AUD    = WORK + '/audio'
 FGD    = WORK + '/fg'
 BGD    = WORK + '/bg'
 SEG    = WORK + '/segs'
+MEDIA  = ROOT + '/media'               # 成片交付目录
 FONT   = '/System/Library/Fonts/STHeiti Medium.ttc'
 FIDX   = 1                              # Heiti SC Medium
 EDGE_VOICE = 'zh-CN-XiaoxiaoNeural'       # 微软神经语音·晓晓(流畅自然)
@@ -117,8 +120,8 @@ def make_title_card(kind):
         center_line(d, cx, 830, '在线体验  ·  microwave-ablation-prd.app.workbuddy.host',
                     font(26), (110,150,195))
         center_line(d, cx, 884, '界面与数据为演示环境虚构样例', font(20), (90,120,160))
-    out = WORK + ('/title_open.png' if kind=='open' else '/title_end.png')
-    img.convert('RGB').save(out, quality=95)
+    out = 'title_open.png' if kind=='open' else 'title_end.png'
+    img.convert('RGB').save(WORK + '/' + out, quality=95)
     return out
 
 # ---------------------------------------------------------------- 字幕图 & 背景图
@@ -130,8 +133,8 @@ def make_fg_bg(sid, kind, img_path, sub_text):
         fg = im.resize((CW, CH), Image.LANCZOS)
         bg = fg.filter(ImageFilter.GaussianBlur(20))
         bg = ImageEnhance.Brightness(bg).enhance(0.55)
-        fg_p, bg_p = FGD+f'/{sid}.jpg', BGD+f'/{sid}.jpg'
-        fg.save(fg_p, quality=95); bg.save(bg_p, quality=92)
+        fg_p, bg_p = f'fg/{sid}.jpg', f'bg/{sid}.jpg'
+        fg.save(WORK+'/'+fg_p, quality=95); bg.save(WORK+'/'+bg_p, quality=92)
         return fg_p, bg_p, True
     fg = im.resize((FW, FH), Image.LANCZOS)
     if sub_text:
@@ -157,8 +160,8 @@ def make_fg_bg(sid, kind, img_path, sub_text):
     bg = bg.filter(ImageFilter.GaussianBlur(18))
     bg = ImageEnhance.Brightness(bg).enhance(0.60)
     bg = ImageEnhance.Contrast(bg).enhance(1.05)
-    fg_p, bg_p = FGD+f'/{sid}.jpg', BGD+f'/{sid}.jpg'
-    fg.save(fg_p, quality=95); bg.save(bg_p, quality=92)
+    fg_p, bg_p = f'fg/{sid}.jpg', f'bg/{sid}.jpg'
+    fg.save(WORK+'/'+fg_p, quality=95); bg.save(WORK+'/'+bg_p, quality=92)
     return fg_p, bg_p, False
 
 # ---------------------------------------------------------------- stage1
@@ -214,6 +217,10 @@ def stage1():
     print('TOTAL %.1fs' % sum(m['dur'] for m in meta))
 
 # ---------------------------------------------------------------- stage2
+def _asset(p):
+    """meta.json 存相对 WORK 的路径；兼容历史留下的绝对路径。"""
+    return p if os.path.isabs(p) else WORK + '/' + p
+
 def render_seg(m):
     sid, d = m['id'], m['dur']
     out = SEG + f'/{sid}.mp4'
@@ -227,7 +234,7 @@ def render_seg(m):
     if m['full']:
         fc = (f"[0:v]zoompan=z='min(1+0.00025*on,1.03)':d={frames}:s={CW}x{CH}:fps={FPS},"
               f"format=yuv420p[vo]")
-        cmd = ['ffmpeg','-y','-loop','1','-i',m['fg'],
+        cmd = ['ffmpeg','-y','-loop','1','-i',_asset(m['fg']),
                '-f','lavfi','-t',str(d),'-i','anullsrc=r=44100:cl=stereo',
                '-filter_complex',fc,'-map','[vo]','-map','1:a',
                '-af',af,'-t',str(d),'-r',str(FPS),
@@ -239,7 +246,7 @@ def render_seg(m):
         fc = (f"[1:v]zoompan=z='{z}':d={frames}:s={FW}x{FH}:fps={FPS}[zf];"
               f"[0:v][zf]overlay={OX}:0,format=yuv420p[vo]")
         mpath = AUD + f'/{sid}.mp3'
-        cmd = ['ffmpeg','-y','-loop','1','-i',m['bg'],'-loop','1','-i',m['fg'],
+        cmd = ['ffmpeg','-y','-loop','1','-i',_asset(m['bg']),'-loop','1','-i',_asset(m['fg']),
                '-i',mpath,'-filter_complex',fc,'-map','[vo]','-map','2:a',
                '-af',af,'-t',str(d),'-r',str(FPS),
                '-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',
@@ -249,6 +256,7 @@ def render_seg(m):
 
 def stage2():
     import json
+    os.makedirs(MEDIA, exist_ok=True)
     meta = json.load(open(WORK+'/meta.json'))
     for m in meta:
         render_seg(m)
@@ -266,7 +274,7 @@ def stage2():
     fg.append(f'[v{n-1}]fade=t=out:st={sum(x["dur"] for x in meta)-XF*(n-1)-0.7:.2f}:d=0.7,'
               f'scale=out_range=tv[vout];')
     fg.append(f'[a{n-1}]aformat=channel_layouts=stereo[aout]')
-    final = ROOT + '/产品推广介绍视频.mp4'
+    final = MEDIA + '/产品推广.mp4'
     sh(['ffmpeg','-y'] + inputs +
        ['-filter_complex', ''.join(fg),
         '-map','[vout]','-map','[aout]',

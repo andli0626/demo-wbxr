@@ -1,0 +1,218 @@
+[
+ {
+  "id": "s00",
+  "kind": "open",
+  "fg": "fg/s00.jpg",
+  "bg": "bg/s00.jpg",
+  "full": true,
+  "dur": 3.95,
+  "vd": 3.6
+ },
+ {
+  "id": "s01",
+  "kind": "shot",
+  "fg": "fg/s01.jpg",
+  "bg": "bg/s01.jpg",
+  "full": false,
+  "dur": 8.706,
+  "vd": 8.256
+ },
+ {
+  "id": "s02",
+  "kind": "shot",
+  "fg": "fg/s02.jpg",
+  "bg": "bg/s02.jpg",
+  "full": false,
+  "dur": 6.714,
+  "vd": 6.264
+ },
+ {
+  "id": "s03",
+  "kind": "shot",
+  "fg": "fg/s03.jpg",
+  "bg": "bg/s03.jpg",
+  "full": false,
+  "dur": 6.834,
+  "vd": 6.384
+ },
+ {
+  "id": "s04",
+  "kind": "shot",
+  "fg": "fg/s04.jpg",
+  "bg": "bg/s04.jpg",
+  "full": false,
+  "dur": 7.746,
+  "vd": 7.296
+ },
+ {
+  "id": "s05",
+  "kind": "shot",
+  "fg": "fg/s05.jpg",
+  "bg": "bg/s05.jpg",
+  "full": false,
+  "dur": 7.554,
+  "vd": 7.104
+ },
+ {
+  "id": "s06",
+  "kind": "shot",
+  "fg": "fg/s06.jpg",
+  "bg": "bg/s06.jpg",
+  "full": false,
+  "dur": 7.05,
+  "vd": 6.6
+ },
+ {
+  "id": "s07",
+  "kind": "shot",
+  "fg": "fg/s07.jpg",
+  "bg": "bg/s07.jpg",
+  "full": false,
+  "dur": 7.674,
+  "vd": 7.224
+ },
+ {
+  "id": "s08",
+  "kind": "shot",
+  "fg": "fg/s08.jpg",
+  "bg": "bg/s08.jpg",
+  "full": false,
+  "dur": 5.658,
+  "vd": 5.208
+ },
+ {
+  "id": "s09",
+  "kind": "shot",
+  "fg": "fg/s09.jpg",
+  "bg": "bg/s09.jpg",
+  "full": false,
+  "dur": 4.674,
+  "vd": 4.224
+ },
+ {
+  "id": "s10",
+  "kind": "shot",
+  "fg": "fg/s10.jpg",
+  "bg": "bg/s10.jpg",
+  "full": false,
+  "dur": 5.418,
+  "vd": 4.968
+ },
+ {
+  "id": "s11",
+  "kind": "shot",
+  "fg": "fg/s11.jpg",
+  "bg": "bg/s11.jpg",
+  "full": false,
+  "dur": 8.226,
+  "vd": 7.776
+ },
+ {
+  "id": "s12",
+  "kind": "shot",
+  "fg": "fg/s12.jpg",
+  "bg": "bg/s12.jpg",
+  "full": false,
+  "dur": 5.25,
+  "vd": 4.8
+ },
+ {
+  "id": "s13",
+  "kind": "shot",
+  "fg": "fg/s13.jpg",
+  "bg": "bg/s13.jpg",
+  "full": false,
+  "dur": 4.818,
+  "vd": 4.368
+ },
+ {
+  "id": "s14",
+  "kind": "shot",
+  "fg": "fg/s14.jpg",
+  "bg": "bg/s14.jpg",
+  "full": false,
+  "dur": 5.754,
+  "vd": 5.304
+ },
+ {
+  "id": "s15",
+  "kind": "shot",
+  "fg": "fg/s15.jpg",
+  "bg": "bg/s15.jpg",
+  "full": false,
+  "dur": 5.85,
+  "vd": 5.4
+ },
+ {
+  "id": "s16",
+  "kind": "shot",
+  "fg": "fg/s16.jpg",
+  "bg": "bg/s16.jpg",
+  "full": false,
+  "dur": 4.986,
+  "vd": 4.536
+ },
+ {
+  "id": "s17",
+  "kind": "shot",
+  "fg": "fg/s17.jpg",
+  "bg": "bg/s17.jpg",
+  "full": false,
+  "dur": 7.122,
+  "vd": 6.672
+ },
+ {
+  "id": "s18",
+  "kind": "shot",
+  "fg": "fg/s18.jpg",
+  "bg": "bg/s18.jpg",
+  "full": false,
+  "dur": 5.97,
+  "vd": 5.52
+ },
+ {
+  "id": "s19",
+  "kind": "shot",
+  "fg": "fg/s19.jpg",
+  "bg": "bg/s19.jpg",
+  "full": false,
+  "dur": 5.322,
+  "vd": 4.872
+ },
+ {
+  "id": "s20",
+  "kind": "shot",
+  "fg": "fg/s20.jpg",
+  "bg": "bg/s20.jpg",
+  "full": false,
+  "dur": 4.794,
+  "vd": 4.344
+ },
+ {
+  "id": "s21",
+  "kind": "shot",
+  "fg": "fg/s21.jpg",
+  "bg": "bg/s21.jpg",
+  "full": false,
+  "dur": 5.514,
+  "vd": 5.064
+ },
+ {
+  "id": "s22",
+  "kind": "shot",
+  "fg": "fg/s22.jpg",
+  "bg": "bg/s22.jpg",
+  "full": false,
+  "dur": 6.426,
+  "vd": 5.976
+ },
+ {
+  "id": "s23",
+  "kind": "end",
+  "fg": "fg/s23.jpg",
+  "bg": "bg/s23.jpg",
+  "full": true,
+  "dur": 5.0,
+  "vd": 0.0
+ }
+]
