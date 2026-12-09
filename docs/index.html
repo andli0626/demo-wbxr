@@ -292,18 +292,35 @@ footer{
       <span class="file">prd-process.html</span>
     </a>
 
+    <a class="card" href="doc/" style="--ac:var(--blue)">
+      <div class="c-top">
+        <div class="c-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M9 7h6M9 11h6M9 15h4"/>
+          </svg>
+        </div>
+        <div class="c-no">05</div>
+      </div>
+      <div class="c-title">文档中心 <span class="arw">→</span></div>
+      <p class="c-desc">按编号集中归档 7 份文档源：PRD 母本与大赛新功能 PRD、demo 改造计划与验收报告、云服务与部署计费、代码实现过程、推广片制作说明，附访问快捷方式。</p>
+      <div class="c-tags"><span class="tag">文档源</span><span class="tag">编号归档</span><span class="tag">可检索</span></div>
+      <span class="file">doc/</span>
+    </a>
+
   </div>
 
   <div class="note">
     <b>使用说明</b> · 门户、概览、编写过程三页为单文件自包含 HTML；PRD 正文与样式内嵌，44 张截图以相对路径引用 <code>../demo/shots/</code>。全部页面双击即可在浏览器打开，无需服务器与网络。
     <b style="color:#8fe3ff">评审意见</b>面板的数据存在云数据库 <code>review_comments</code>，需联网使用；离线时面板会提示不可用，正文照常阅读。
-    Markdown 源文档与本页面同在 <code>docs/</code> 目录，界面截图位于 <code>../demo/shots/</code>。
+    Markdown 源文档统一归档在 <code>docs/doc/</code>（01–08 编号），界面截图位于 <code>../demo/shots/</code>。
     部署为静态站点时，将 <code>docs/</code> 目录作为站点根即可，入口为 <code>docs/index.html</code>。
   </div>
 
   <footer>
     <span>AI 精确微波消融仪全周期管理平台 · 需求分析交付物</span>
-    <span>STATIC + CLOUD / v1.1</span>
+    <span>STATIC + CLOUD / v1.2</span>
   </footer>
 
 </div>
